@@ -1,1 +1,29 @@
-{"background_color":"#f7f4ec","description":"Muse AI Skill 目錄：每日掃描、繁簡英三語、安全標示","display":"standalone","icons":[{"sizes":"any","src":"icons/icon.svg","type":"image/svg+xml"},{"sizes":"192x192","src":"icons/icon-192.png","type":"image/png"},{"purpose":"any maskable","sizes":"512x512","src":"icons/icon-512.png","type":"image/png"}],"lang":"zh-Hant","name":"技能寶庫 SkillVault HK","scope":".","short_name":"技能寶庫","start_url":".","theme_color":"#0b3b39"}
+{
+ "background_color": "#faf9f5",
+ "description": "Muse AI Skill 目錄：每日掃描、繁簡英三語、安全標示",
+ "display": "standalone",
+ "icons": [
+  {
+   "sizes": "any",
+   "src": "icons/icon.svg",
+   "type": "image/svg+xml"
+  },
+  {
+   "sizes": "192x192",
+   "src": "icons/icon-192.png",
+   "type": "image/png"
+  },
+  {
+   "sizes": "512x512",
+   "src": "icons/icon-512.png",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "lang": "zh-Hant",
+ "name": "技能寶庫 SkillVault HK",
+ "scope": ".",
+ "short_name": "技能寶庫",
+ "start_url": ".",
+ "theme_color": "#0a3d36"
+}

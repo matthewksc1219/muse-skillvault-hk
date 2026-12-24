@@ -1,6 +1,6 @@
 "use strict";
 const I18N = {
-"zh-Hant":{skip:"跳去目錄",brand:"技能寶庫",navHome:"首頁",navPicks:"精選",navCatalog:"目錄",navCats:"分類",navSources:"來源",navInstalled:"已裝",navLearn:"教學",navLog:"掃描日誌",navFav:"收藏",
+"zh-Hant":{skip:"跳去目錄",brand:"技能寶庫",heroEyebrow:"Muse AI 技能目錄 · 每日掃描更新",heroPicks:"睇按用途精選",heroLearn:"點安裝先安全？",picksEyebrow:"編輯精選",catalogEyebrow:"全部技能",catsEyebrow:"索引",sourcesEyebrow:"數據來源",installedEyebrow:"本地對照",learnEyebrow:"入門指南",logEyebrow:"透明紀錄",compareEyebrow:"定位",faqEyebrow:"答疑",favEyebrow:"個人清單",settingsEyebrow:"無障礙",navHome:"首頁",navPicks:"精選",navCatalog:"目錄",navCats:"分類",navSources:"來源",navInstalled:"已裝",navLearn:"教學",navLog:"掃描日誌",navFav:"收藏",
 heroTitle:"搵啱用嘅 Muse 技能，一處睇晒",heroSub:"每日掃描多個公開來源，整理成可搜尋目錄。只做目錄同安全標示，唔會自動安裝任何第三方技能。",
 searchLabel:"搜尋技能",searchBtn:"搜尋",searchPh:"例如：video、考試、保安…",offlineNote:"首次開啟需要網絡載入目錄；之後可離線睇已載入內容。",
 picksTitle:"按用途精選",picksSub:"按常用範疇分組；每項都係目錄入面真實存在嘅技能。",catalogTitle:"技能目錄",
@@ -28,7 +28,7 @@ safety:{"installed-local":"已裝本地版","source-curated":"來源策展（未
 logDate:"日期",logTotal:"總數",logAdded:"新增",logRemoved:"移除",logSources:"各來源",baselineTag:"基準日",
 exported:"收藏清單已匯出",updateReady:"有新版本，撳呢度更新",loading:"載入目錄中…",loadFail:"載入目錄失敗，請檢查網絡後重新整理。",
 pickWhy:"點解揀：",cats:{}},
-"zh-Hans":{skip:"跳到目录",brand:"技能宝库",navHome:"首页",navPicks:"精选",navCatalog:"目录",navCats:"分类",navSources:"来源",navInstalled:"已装",navLearn:"教学",navLog:"扫描日志",navFav:"收藏",
+"zh-Hans":{skip:"跳到目录",brand:"技能宝库",heroEyebrow:"Muse AI 技能目录 · 每日扫描更新",heroPicks:"看按用途精选",heroLearn:"怎样安装才安全？",picksEyebrow:"编辑精选",catalogEyebrow:"全部技能",catsEyebrow:"索引",sourcesEyebrow:"数据来源",installedEyebrow:"本地对照",learnEyebrow:"入门指南",logEyebrow:"透明纪录",compareEyebrow:"定位",faqEyebrow:"答疑",favEyebrow:"个人清单",settingsEyebrow:"无障碍",navHome:"首页",navPicks:"精选",navCatalog:"目录",navCats:"分类",navSources:"来源",navInstalled:"已装",navLearn:"教学",navLog:"扫描日志",navFav:"收藏",
 heroTitle:"找对用的 Muse 技能，一处看完",heroSub:"每日扫描多个公开来源，整理成可搜索目录。只做目录和安全标示，不会自动安装任何第三方技能。",
 searchLabel:"搜索技能",searchBtn:"搜索",searchPh:"例如：video、考试、保安…",offlineNote:"首次打开需要网络载入目录；之后可离线看已载入内容。",
 picksTitle:"按用途精选",picksSub:"按常用范畴分组；每项都是目录里真实存在的技能。",catalogTitle:"技能目录",
@@ -56,7 +56,7 @@ safety:{"installed-local":"已装本地版","source-curated":"来源策展（未
 logDate:"日期",logTotal:"总数",logAdded:"新增",logRemoved:"移除",logSources:"各来源",baselineTag:"基准日",
 exported:"收藏清单已导出",updateReady:"有新版本，按这里更新",loading:"载入目录中…",loadFail:"载入目录失败，请检查网络后重新整理。",
 pickWhy:"为何选：",cats:{}},
-"en":{skip:"Skip to catalog",brand:"SkillVault",navHome:"Home",navPicks:"Picks",navCatalog:"Catalog",navCats:"Categories",navSources:"Sources",navInstalled:"Installed",navLearn:"Guide",navLog:"Scan log",navFav:"Favorites",
+"en":{skip:"Skip to catalog",brand:"SkillVault",heroEyebrow:"Muse AI skill catalog · scanned daily",heroPicks:"Browse picks by use case",heroLearn:"How to install safely",picksEyebrow:"Editor’s picks",catalogEyebrow:"All skills",catsEyebrow:"Index",sourcesEyebrow:"Data sources",installedEyebrow:"Local comparison",learnEyebrow:"Getting started",logEyebrow:"Transparency",compareEyebrow:"Positioning",faqEyebrow:"Questions",favEyebrow:"Your list",settingsEyebrow:"Accessibility",navHome:"Home",navPicks:"Picks",navCatalog:"Catalog",navCats:"Categories",navSources:"Sources",navInstalled:"Installed",navLearn:"Guide",navLog:"Scan log",navFav:"Favorites",
 heroTitle:"Find the right Muse skill, all in one place",heroSub:"A searchable catalog scanned daily from multiple public sources. Catalog and safety labels only — nothing is auto-installed.",
 searchLabel:"Search skills",searchBtn:"Search",searchPh:"e.g. video, exam, security…",offlineNote:"First open needs a network connection to load the catalog; afterwards loaded content works offline.",
 picksTitle:"Picks by use case",picksSub:"Grouped by common needs; every pick is a real skill in the catalog.",catalogTitle:"Skill catalog",
@@ -209,13 +209,16 @@ function buildFilters(){
   fillSelect($("#fLicense"),lics,v=>v);
   fillSelect($("#fSafety"),Object.keys(t().safety),v=>t().safety[v]);
 }
+function safetyClass(s){return s.safety==="caution-keywords"?"warn":s.safety==="installed-local"?"":"neutral"}
 function cardHTML(s){
   const fav=favs.has(keyOf(s));
   const isNew=DATA.meta&&!DATA.meta.baseline&&s.first_seen===DATA.meta.date;
-  return `<article class="card"><h3>${esc(s.name)}</h3><p>${esc(s.description||"—")}</p>
-  <div class="tags"><span class="tag">${esc(catLabel(s.category))}</span><span class="tag">${esc(s.repo)}</span>
+  return `<article class="card">
+  <div class="card-top"><span class="card-cat">${esc(catLabel(s.category))}</span>
+  <span class="safety-dot ${safetyClass(s)}">${esc(t().safety[s.safety]||s.safety)}</span></div>
+  <h3>${esc(s.name)}</h3><p>${esc(s.description||"—")}</p>
+  <div class="tags"><span class="tag">${esc(s.repo)}</span><span class="tag">${esc(s.license)}</span>
   ${s.installed?`<span class="tag gold">${esc(t().installedTag)}</span>`:""}
-  ${s.safety==="caution-keywords"?`<span class="tag warn">${esc(t().cautionTag)}</span>`:""}
   ${isNew?`<span class="tag gold">${esc(t().newTag)}</span>`:""}</div>
   <div class="card-actions"><button class="primary" data-detail="${esc(keyOf(s))}">${esc(t().detail)}</button>
   <button data-fav="${esc(keyOf(s))}" aria-pressed="${fav}">${esc(fav?t().favRemove:t().favAdd)}</button></div></article>`;
@@ -249,7 +252,7 @@ function renderResults(){
   const page=mode==="general"?24:48;
   shown=Math.min(filtered.length,shown+page);
   const slice=filtered.slice(0,shown);
-  $("#results").innerHTML=slice.length?slice.map(cardHTML).join(""):`<p class="muted">${esc(t().noResults)}</p>`;
+  $("#results").innerHTML=slice.length?slice.map(cardHTML).join(""):`<div class="empty">${esc(t().noResults)}</div>`;
   bindCards($("#results"));
   $("#resultInfo").textContent=t().results(filtered.length)+" · "+t().showing(shown,filtered.length);
   $("#moreBtn").style.display=shown<filtered.length?"":"none";
@@ -271,24 +274,26 @@ function renderPicks(){
       if(g.keys.some(k=>text.includes(k))&&!seen.has(s.name.toLowerCase())){
         seen.add(s.name.toLowerCase());picks.push(s);}
       if(picks.length>=4)break;}
-    return `<div class="pick-group"><h3>${esc(g.title[langIdx()])}</h3>
-    <p class="muted">${esc(t().pickWhy)}${esc(g.why[langIdx()])}</p>
+    return `<div class="pick-group"><div><h3>${esc(g.title[langIdx()])}</h3>
+    <p class="why"><b>${esc(t().pickWhy)}</b>${esc(g.why[langIdx()])}</p></div>
     <div class="cards">${picks.map(cardHTML).join("")}</div></div>`;}).join("");
   bindCards($("#pickGroups"));
 }
 function renderCats(){
   $("#catGrid").innerHTML=Object.entries(DATA.meta.categories).map(([c,n])=>
-    `<button class="cat-btn" data-cat="${esc(c)}"><b>${esc(catLabel(c))}</b><span>${esc(c)} · ${n}</span></button>`).join("");
+    `<button class="cat-btn" data-cat="${esc(c)}"><span><b>${esc(catLabel(c))}</b><span class="cat-en">${esc(c)}</span></span><span class="cat-n">${n}</span></button>`).join("");
   $$("#catGrid .cat-btn").forEach(b=>b.onclick=()=>{
     $("#fCat").value=b.dataset.cat;applyFilters();
     document.getElementById("catalog").scrollIntoView({behavior:"smooth"});});
 }
 function renderSources(){
-  $("#sourceGrid").innerHTML=DATA.meta.sources.map(s=>`<article class="card"><h3>${esc(s.label)}</h3>
-    <p>${esc(s.repo)}<br>${esc(t().srcCount(s.count))} · ${esc(s.status==="ok"?t().srcOk:t().srcFail+(s.error?": "+s.error:""))}<br>
-    ${esc(t().srcLicense)}: ${esc(s.license)}<br>${esc(t().srcReview)}: ${esc(t().safety[s.review]||s.review)}</p>
-    ${s.repo!=="local"?`<div class="card-actions"><a href="https://github.com/${esc(s.repo)}" target="_blank" rel="noopener"><button type="button">${esc(t().openSource)}</button></a></div>`:""}
-    </article>`).join("");
+  $("#sourceGrid").innerHTML=DATA.meta.sources.map(s=>`<div class="source-row">
+    <div><h3>${esc(s.label)}</h3><span class="repo">${esc(s.repo)}</span></div>
+    <div class="source-meta"><b>${esc(t().srcCount(s.count))}</b> ·
+    <span class="${s.status==="ok"?"status-ok":"status-fail"}">${esc(s.status==="ok"?t().srcOk:t().srcFail+(s.error?": "+s.error:""))}</span><br>
+    ${esc(t().srcLicense)}: ${esc(s.license)} · ${esc(t().srcReview)}: ${esc(t().safety[s.review]||s.review)}</div>
+    ${s.repo!=="local"?`<a href="https://github.com/${esc(s.repo)}" target="_blank" rel="noopener"><button type="button" class="open-btn">${esc(t().openSource)}</button></a>`:"<span></span>"}
+    </div>`).join("");
 }
 function renderInstalled(){
   const local=DATA.skills.filter(s=>s.source==="local-installed");
@@ -306,17 +311,20 @@ function renderLog(){
 }
 function renderFavs(){
   const list=DATA.skills.filter(s=>favs.has(keyOf(s)));
-  $("#favGrid").innerHTML=list.length?list.map(cardHTML).join(""):`<p class="muted">${esc(t().noFav)}</p>`;
+  $("#favGrid").innerHTML=list.length?list.map(cardHTML).join(""):`<div class="empty">${esc(t().noFav)}</div>`;
   bindCards($("#favGrid"));
 }
 function openDetail(k){
   const s=DATA.skills.find(x=>keyOf(x)===k);if(!s)return;
   const src=DATA.meta.sources.find(x=>x.id===s.source);
   const npx=s.repo&&s.repo!=="local"?`npx skills add ${s.repo} --skill ${s.name}`:"";
-  $("#dBody").innerHTML=`<h3 id="dName">${esc(s.name)}</h3><p>${esc(s.description||"—")}</p>
-  <div class="tags"><span class="tag">${esc(catLabel(s.category))}</span>
-  ${s.installed?`<span class="tag gold">${esc(t().installedTag)}</span>`:""}
-  <span class="tag${s.safety==="caution-keywords"?" warn":""}">${esc(t().safety[s.safety]||s.safety)}</span></div>
+  const calloutCls=s.safety==="caution-keywords"?"warn":s.safety==="installed-local"?"ok":"";
+  $("#dBody").innerHTML=`<div class="d-head"><span class="card-cat">${esc(catLabel(s.category))} · ${esc(s.repo)}</span>
+  <h3 id="dName">${esc(s.name)}</h3><p>${esc(s.description||"—")}</p></div>
+  <div class="d-body">
+  <div class="tags">${s.installed?`<span class="tag gold">${esc(t().installedTag)}</span>`:""}
+  <span class="tag${s.safety==="caution-keywords"?" warn":""}">${esc(t().safety[s.safety]||s.safety)}</span>
+  <span class="tag">${esc(s.license)}</span></div>
   <table>
   <tr><th>${esc(t().dSource)}</th><td>${esc(src?src.label:s.source)} (${esc(s.repo)})</td></tr>
   <tr><th>${esc(t().dAuthor)}</th><td>${esc(s.author)}</td></tr>
@@ -324,11 +332,11 @@ function openDetail(k){
   <tr><th>${esc(t().dCategory)}</th><td>${esc(catLabel(s.category))} (${esc(s.category)})</td></tr>
   <tr><th>${esc(t().dSafety)}</th><td>${esc(t().safety[s.safety]||s.safety)}${s.caution&&s.caution.length?" — "+esc(s.caution.join(", ")):""}</td></tr>
   <tr><th>${esc(t().dFirstSeen)}</th><td>${esc(s.first_seen||"")}</td></tr></table>
-  <p class="muted">${esc(t().safetyNote)}</p>
+  <div class="safety-callout ${calloutCls}">${esc(t().safetyNote)}</div>
   <div class="row"><button class="primary" id="dCopyPrompt">${esc(t().copyPrompt)}</button>
   ${npx?`<button id="dCopyNpx">${esc(t().copyNpx)}</button>`:""}
   ${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(t().openSource)}</a>`:""}
-  <button id="dFav">${esc(favs.has(k)?t().favRemove:t().favAdd)}</button></div>`;
+  <button id="dFav">${esc(favs.has(k)?t().favRemove:t().favAdd)}</button></div></div>`;
   $("#dCopyPrompt").onclick=()=>copyText(t().installPrompt(s));
   const nb=$("#dCopyNpx");if(nb)nb.onclick=()=>copyText(npx);
   $("#dFav").onclick=()=>{favs.has(k)?favs.delete(k):favs.add(k);store.set("favs",[...favs]);renderAll(false);openDetail(k)};
