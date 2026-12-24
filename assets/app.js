@@ -13,12 +13,12 @@ favTitle:"我嘅收藏",favSub:"收藏只存喺你部裝置，唔會上傳。",e
 bigText:"大字體",contrast:"高對比",reduceMotion:"減少動畫",
 footer1:"技能寶庫 SkillVault HK — 免費、冇廣告、開源（MIT）。非 Meta 官方產品；「Muse」商標屬 Meta Platforms, Inc.。",
 footer2:"引入嘅技能各自保留原授權，安裝前請睇清楚來源頁同授權。安全標示係 metadata 層面提示，唔等於深度安全審核。",
-modeGeneral:"一般模式",modeAdvanced:"進階模式",modeGeneralShort:"一般",modeAdvancedShort:"進階",clearFilters:"清除篩選",filterBtn:"篩選",backTop:"返去頂部",clearSearch:"清除搜尋",all:"全部",results:n=>`搵到 ${n} 個技能`,showing:(a,b)=>`顯示緊 ${a} / ${b}`,
+modeGeneral:"一般模式",modeAdvanced:"進階模式",modeGeneralShort:"一般",modeAdvancedShort:"進階",clearFilters:"清除篩選",filterBtn:"篩選",backTop:"返去頂部",clearSearch:"清除搜尋",all:"全部",results:n=>`搵到 ${fmtNum(n)} 個技能`,showing:(a,b)=>`顯示緊 ${fmtNum(a)} / ${fmtNum(b)}`,
 noResults:"搵唔到符合嘅技能，試下改關鍵字或清除篩選。",noFav:"未有收藏。喺技能卡撳「收藏」就會加到呢度。",
-detail:"詳情",favAdd:"☆ 收藏",favRemove:"★ 已收藏",installedTag:"已裝",cautionTag:"需留意",newTag:"今日新增",
+detail:"詳情",favAdd:"☆ 收藏",favRemove:"★ 已收藏",installedTag:"已裝",localTag:"本地",cautionTag:"需留意",newTag:"今日新增",
 statTotal:"技能總數",statUnique:"不重複名稱",statSources:"掃描來源",statCats:"分類",statInstalled:"我哋已裝",statAdded:"今日新增",
 lastScan:t=>`最後掃描 ${t} HKT`,baseline:"· 今日基準日，新增/移除聽日開始計",
-srcCount:n=>`${n} 個技能`,srcOk:"掃描成功",srcFail:"掃描失敗",srcLicense:"授權",srcReview:"標示級別",
+srcCount:n=>`${fmtNum(n)} 個技能`,srcOk:"掃描成功",srcFail:"掃描失敗",srcLicense:"授權",srcReview:"標示級別",
 installedInfo:n=>`本地已裝 ${n} 個自訂技能；目錄入面同名嘅會標示「已裝」。`,
 dSource:"來源",dAuthor:"作者",dLicense:"授權",dCategory:"分類",dSafety:"安全標示",dFirstSeen:"首次掃描到",
 copyPrompt:"複製安裝指示（貼俾 Muse）",copyNpx:"複製 npx 指令",openSource:"開來源頁",copied:"已複製，去貼上啦",copyFail:"複製失敗，請手動選取文字。",
@@ -41,12 +41,12 @@ favTitle:"我的收藏",favSub:"收藏只存在你的装置，不会上传。",e
 bigText:"大字体",contrast:"高对比",reduceMotion:"减少动画",
 footer1:"技能宝库 SkillVault HK — 免费、无广告、开源（MIT）。非 Meta 官方产品；「Muse」商标属 Meta Platforms, Inc.。",
 footer2:"引入的技能各自保留原授权，安装前请看清来源页和授权。安全标示是 metadata 层面提示，不等于深度安全审核。",
-modeGeneral:"一般模式",modeAdvanced:"进阶模式",modeGeneralShort:"一般",modeAdvancedShort:"进阶",clearFilters:"清除筛选",filterBtn:"筛选",backTop:"回到顶部",clearSearch:"清除搜索",all:"全部",results:n=>`找到 ${n} 个技能`,showing:(a,b)=>`显示中 ${a} / ${b}`,
+modeGeneral:"一般模式",modeAdvanced:"进阶模式",modeGeneralShort:"一般",modeAdvancedShort:"进阶",clearFilters:"清除筛选",filterBtn:"筛选",backTop:"回到顶部",clearSearch:"清除搜索",all:"全部",results:n=>`找到 ${fmtNum(n)} 个技能`,showing:(a,b)=>`显示中 ${fmtNum(a)} / ${fmtNum(b)}`,
 noResults:"找不到符合的技能，试试改关键词或清除筛选。",noFav:"未有收藏。在技能卡按「收藏」就会加到这里。",
-detail:"详情",favAdd:"☆ 收藏",favRemove:"★ 已收藏",installedTag:"已装",cautionTag:"需留意",newTag:"今日新增",
+detail:"详情",favAdd:"☆ 收藏",favRemove:"★ 已收藏",installedTag:"已装",localTag:"本地",cautionTag:"需留意",newTag:"今日新增",
 statTotal:"技能总数",statUnique:"不重复名称",statSources:"扫描来源",statCats:"分类",statInstalled:"我们已装",statAdded:"今日新增",
 lastScan:t=>`最后扫描 ${t} HKT`,baseline:"· 今日基准日，新增/移除明天开始计",
-srcCount:n=>`${n} 个技能`,srcOk:"扫描成功",srcFail:"扫描失败",srcLicense:"授权",srcReview:"标示级别",
+srcCount:n=>`${fmtNum(n)} 个技能`,srcOk:"扫描成功",srcFail:"扫描失败",srcLicense:"授权",srcReview:"标示级别",
 installedInfo:n=>`本地已装 ${n} 个自订技能；目录里同名的会标示「已装」。`,
 dSource:"来源",dAuthor:"作者",dLicense:"授权",dCategory:"分类",dSafety:"安全标示",dFirstSeen:"首次扫描到",
 copyPrompt:"复制安装指示（贴给 Muse）",copyNpx:"复制 npx 指令",openSource:"开来源页",copied:"已复制，去贴上吧",copyFail:"复制失败，请手动选取文字。",
@@ -69,12 +69,12 @@ favTitle:"My favorites",favSub:"Favorites stay on your device and are never uplo
 bigText:"Large text",contrast:"High contrast",reduceMotion:"Reduce motion",
 footer1:"SkillVault HK — free, no ads, open source (MIT). Not an official Meta product; “Muse” is a trademark of Meta Platforms, Inc.",
 footer2:"Imported skills keep their own licenses — check the source page before installing. Safety labels are metadata-level hints, not a deep security audit.",
-modeGeneral:"Simple mode",modeAdvanced:"Advanced mode",modeGeneralShort:"Simple",modeAdvancedShort:"Advanced",clearFilters:"Clear filters",filterBtn:"Filters",backTop:"Back to top",clearSearch:"Clear search",all:"All",results:n=>`${n} skills found`,showing:(a,b)=>`Showing ${a} / ${b}`,
+modeGeneral:"Simple mode",modeAdvanced:"Advanced mode",modeGeneralShort:"Simple",modeAdvancedShort:"Advanced",clearFilters:"Clear filters",filterBtn:"Filters",backTop:"Back to top",clearSearch:"Clear search",all:"All",results:n=>`${fmtNum(n)} skills found`,showing:(a,b)=>`Showing ${fmtNum(a)} / ${fmtNum(b)}`,
 noResults:"No matching skills. Try another keyword or clear filters.",noFav:"No favorites yet. Tap “Favorite” on a skill card to add one.",
-detail:"Details",favAdd:"☆ Favorite",favRemove:"★ Favorited",installedTag:"Installed",cautionTag:"Caution",newTag:"New today",
+detail:"Details",favAdd:"☆ Favorite",favRemove:"★ Favorited",installedTag:"Installed",localTag:"Local",cautionTag:"Caution",newTag:"New today",
 statTotal:"Total skills",statUnique:"Unique names",statSources:"Sources scanned",statCats:"Categories",statInstalled:"Installed here",statAdded:"Added today",
 lastScan:t=>`Last scan ${t} HKT`,baseline:"· baseline day; changes counted from tomorrow",
-srcCount:n=>`${n} skills`,srcOk:"Scan OK",srcFail:"Scan failed",srcLicense:"License",srcReview:"Label level",
+srcCount:n=>`${fmtNum(n)} skills`,srcOk:"Scan OK",srcFail:"Scan failed",srcLicense:"License",srcReview:"Label level",
 installedInfo:n=>`${n} custom skills installed locally; same-name catalog entries are marked “Installed”.`,
 dSource:"Source",dAuthor:"Author",dLicense:"License",dCategory:"Category",dSafety:"Safety label",dFirstSeen:"First seen",
 copyPrompt:"Copy install prompt (paste to Muse)",copyNpx:"Copy npx command",openSource:"Open source page",copied:"Copied — ready to paste",copyFail:"Copy failed; please select the text manually.",
@@ -172,6 +172,7 @@ const langIdx=()=>lang==="zh-Hant"?0:lang==="zh-Hans"?1:2;
 const catLabel=c=>(CAT_LABELS[c]||[c,c,c])[langIdx()];
 const keyOf=s=>s.source+"::"+s.name.toLowerCase();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtNum=n=>typeof n==="number"?n.toLocaleString("en-US"):n;
 function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)}
 async function copyText(txt){try{await navigator.clipboard.writeText(txt);toast(t().copied)}
 catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
@@ -208,7 +209,7 @@ function fillSelect(el,values,labelFn){
 function buildFilters(){
   const cats=Object.keys(DATA.meta.categories);
   fillSelect($("#fCat"),cats,c=>`${catLabel(c)} (${DATA.meta.categories[c]})`);
-  fillSelect($("#fSource"),DATA.meta.sources.map(s=>s.id),id=>{const s=DATA.meta.sources.find(x=>x.id===id);return `${s.label} (${s.count})`});
+  fillSelect($("#fSource"),DATA.meta.sources.map(s=>s.id),id=>{const s=DATA.meta.sources.find(x=>x.id===id);return `${s.label} (${fmtNum(s.count)})`});
   const lics=[...new Set(DATA.skills.map(s=>s.license))].sort();
   fillSelect($("#fLicense"),lics,v=>v);
   fillSelect($("#fSafety"),Object.keys(t().safety),v=>t().safety[v]);
@@ -225,7 +226,7 @@ function cardHTML(s){
   <div class="card-top"><span class="card-cat">${esc(catLabel(s.category))}</span>
   <span class="safety-dot ${safetyClass(s)}">${esc(t().safety[s.safety]||s.safety)}</span></div>
   <h3>${esc(s.name)}</h3><p>${esc(s.description||"—")}</p>
-  <div class="tags"><span class="tag">${esc(s.repo)}</span><span class="tag">${esc(s.license)}</span>
+  <div class="tags"><span class="tag">${esc(s.repo==="local"?t().localTag:s.repo)}</span>${s.license&&s.license.toLowerCase()!==String(s.repo).toLowerCase()?`<span class="tag">${esc(s.license)}</span>`:""}
   ${s.installed?`<span class="tag gold">${esc(t().installedTag)}</span>`:""}
   ${isNew?`<span class="tag gold">${esc(t().newTag)}</span>`:""}</div>
   <div class="card-actions"><button class="primary" data-detail="${esc(keyOf(s))}">${esc(t().detail)}</button>
@@ -264,7 +265,7 @@ function renderResults(){
   bindCards($("#results"));
   $("#resultInfo").textContent=t().results(filtered.length)+" · "+t().showing(shown,filtered.length);
   $("#moreBtn").style.display=shown<filtered.length?"":"none";
-  $("#moreBtn").textContent=t().more+`（${shown} / ${filtered.length}）`;
+  $("#moreBtn").textContent=t().more+`（${fmtNum(shown)} / ${fmtNum(filtered.length)}）`;
   updateMiniSummary();
 }
 function updateMiniSummary(){
@@ -276,14 +277,14 @@ function updateMiniSummary(){
     if($("#fInstalled").value==="1")parts.push(t().fInstalled);
     if($("#fFav").value==="1")parts.push(t().fFav);
   }
-  $("#miniSummary").textContent=(parts.length?parts.join(" · ")+" · ":"")+filtered.length;
+  $("#miniSummary").textContent=(parts.length?parts.join(" · ")+" · ":"")+fmtNum(filtered.length);
 }
 function renderStats(){
   const m=DATA.meta;
-  const stats=[[m.total,t().statTotal],[m.unique_names,t().statUnique],
+  const stats=[[fmtNum(m.total),t().statTotal],[fmtNum(m.unique_names),t().statUnique],
     [m.sources.filter(s=>s.status==="ok").length+"/"+m.sources.length,t().statSources],
-    [Object.keys(m.categories).length,t().statCats],[m.installed_count,t().statInstalled],
-    [m.baseline?"—":m.added_today,t().statAdded]];
+    [Object.keys(m.categories).length,t().statCats],[fmtNum(m.installed_count),t().statInstalled],
+    [m.baseline?"—":fmtNum(m.added_today),t().statAdded]];
   $("#stats").innerHTML=stats.map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
   $("#scanInfo").textContent=t().lastScan(m.generated_at.replace("T"," ").slice(0,16))+(m.baseline?" "+t().baseline:"");
 }
@@ -302,7 +303,7 @@ function renderPicks(){
 }
 function renderCats(){
   $("#catGrid").innerHTML=Object.entries(DATA.meta.categories).map(([c,n])=>
-    `<button class="cat-btn" data-cat="${esc(c)}"><span><b>${esc(catLabel(c))}</b><span class="cat-en">${esc(c)}</span></span><span class="cat-n">${n}</span></button>`).join("");
+    `<button class="cat-btn" data-cat="${esc(c)}"><span><b>${esc(catLabel(c))}</b><span class="cat-en">${esc(c)}</span></span><span class="cat-n">${fmtNum(n)}</span></button>`).join("");
   $$("#catGrid .cat-btn").forEach(b=>b.onclick=()=>{
     $("#fCat").value=b.dataset.cat;applyFilters();
     document.getElementById("catalog").scrollIntoView({behavior:"smooth"});});
@@ -325,7 +326,7 @@ function renderInstalled(){
 function renderLog(){
   if(!HISTORY.length){$("#logBody").innerHTML="";return}
   const rows=[...HISTORY].reverse().slice(0,14).map(h=>`<tr><td>${esc(h.date)}${h.baseline?" ("+esc(t().baselineTag)+")":""}</td>
-    <td>${h.total}</td><td>${h.baseline?"—":h.added}</td><td>${h.baseline?"—":h.removed}</td>
+    <td>${fmtNum(h.total)}</td><td>${h.baseline?"—":fmtNum(h.added)}</td><td>${h.baseline?"—":fmtNum(h.removed)}</td>
     <td>${h.sources.map(s=>`${esc(s.id)}: ${s.status==="ok"?s.count:esc(t().srcFail)}`).join("<br>")}</td></tr>`).join("");
   $("#logBody").innerHTML=`<div class="table-wrap"><table><tr><th>${esc(t().logDate)}</th><th>${esc(t().logTotal)}</th>
     <th>${esc(t().logAdded)}</th><th>${esc(t().logRemoved)}</th><th>${esc(t().logSources)}</th></tr>${rows}</table></div>`;
@@ -340,14 +341,14 @@ function openDetail(k){
   const src=DATA.meta.sources.find(x=>x.id===s.source);
   const npx=s.repo&&s.repo!=="local"?`npx skills add ${s.repo} --skill ${s.name}`:"";
   const calloutCls=s.safety==="caution-keywords"?"warn":s.safety==="installed-local"?"ok":"";
-  $("#dBody").innerHTML=`<div class="d-head"><span class="card-cat">${esc(catLabel(s.category))} · ${esc(s.repo)}</span>
+  $("#dBody").innerHTML=`<div class="d-head"><span class="card-cat">${esc(catLabel(s.category))} · ${esc(s.repo==="local"?t().localTag:s.repo)}</span>
   <h3 id="dName">${esc(s.name)}</h3><p>${esc(s.description||"—")}</p></div>
   <div class="d-body">
   <div class="tags">${s.installed?`<span class="tag gold">${esc(t().installedTag)}</span>`:""}
   <span class="tag${s.safety==="caution-keywords"?" warn":""}">${esc(t().safety[s.safety]||s.safety)}</span>
-  <span class="tag">${esc(s.license)}</span></div>
+  ${s.license&&s.license.toLowerCase()!==String(s.repo).toLowerCase()?`<span class="tag">${esc(s.license)}</span>`:""}</div>
   <table>
-  <tr><th>${esc(t().dSource)}</th><td>${esc(src?src.label:s.source)} (${esc(s.repo)})</td></tr>
+  <tr><th>${esc(t().dSource)}</th><td>${esc(src?src.label:s.source)}${s.repo!=="local"?` (${esc(s.repo)})`:""}</td></tr>
   <tr><th>${esc(t().dAuthor)}</th><td>${esc(s.author)}</td></tr>
   <tr><th>${esc(t().dLicense)}</th><td>${esc(s.license)}</td></tr>
   <tr><th>${esc(t().dCategory)}</th><td>${esc(catLabel(s.category))} (${esc(s.category)})</td></tr>
