@@ -13,11 +13,11 @@ favTitle:"我嘅收藏",favSub:"收藏只存喺你部裝置，唔會上傳。",e
 bigText:"大字體",contrast:"高對比",reduceMotion:"減少動畫",
 footer1:"技能寶庫 SkillVault HK — 免費、冇廣告、開源（MIT）。非 Meta 官方產品；「Muse」商標屬 Meta Platforms, Inc.。",
 footer2:"引入嘅技能各自保留原授權，安裝前請睇清楚來源頁同授權。安全標示係 metadata 層面提示，唔等於深度安全審核。",
-modeGeneral:"一般模式",modeAdvanced:"進階模式",all:"全部",results:n=>`搵到 ${n} 個技能`,showing:(a,b)=>`顯示緊 ${a} / ${b}`,
+modeGeneral:"一般模式",modeAdvanced:"進階模式",modeGeneralShort:"一般",modeAdvancedShort:"進階",clearFilters:"清除篩選",filterBtn:"篩選",backTop:"返去頂部",clearSearch:"清除搜尋",all:"全部",results:n=>`搵到 ${n} 個技能`,showing:(a,b)=>`顯示緊 ${a} / ${b}`,
 noResults:"搵唔到符合嘅技能，試下改關鍵字或清除篩選。",noFav:"未有收藏。喺技能卡撳「收藏」就會加到呢度。",
 detail:"詳情",favAdd:"☆ 收藏",favRemove:"★ 已收藏",installedTag:"已裝",cautionTag:"需留意",newTag:"今日新增",
 statTotal:"技能總數",statUnique:"不重複名稱",statSources:"掃描來源",statCats:"分類",statInstalled:"我哋已裝",statAdded:"今日新增",
-lastScan:t=>`最後掃描：${t}（香港時間）`,baseline:"今日係基準日，新增/移除由聽日開始計。",
+lastScan:t=>`最後掃描 ${t} HKT`,baseline:"· 今日基準日，新增/移除聽日開始計",
 srcCount:n=>`${n} 個技能`,srcOk:"掃描成功",srcFail:"掃描失敗",srcLicense:"授權",srcReview:"標示級別",
 installedInfo:n=>`本地已裝 ${n} 個自訂技能；目錄入面同名嘅會標示「已裝」。`,
 dSource:"來源",dAuthor:"作者",dLicense:"授權",dCategory:"分類",dSafety:"安全標示",dFirstSeen:"首次掃描到",
@@ -41,11 +41,11 @@ favTitle:"我的收藏",favSub:"收藏只存在你的装置，不会上传。",e
 bigText:"大字体",contrast:"高对比",reduceMotion:"减少动画",
 footer1:"技能宝库 SkillVault HK — 免费、无广告、开源（MIT）。非 Meta 官方产品；「Muse」商标属 Meta Platforms, Inc.。",
 footer2:"引入的技能各自保留原授权，安装前请看清来源页和授权。安全标示是 metadata 层面提示，不等于深度安全审核。",
-modeGeneral:"一般模式",modeAdvanced:"进阶模式",all:"全部",results:n=>`找到 ${n} 个技能`,showing:(a,b)=>`显示中 ${a} / ${b}`,
+modeGeneral:"一般模式",modeAdvanced:"进阶模式",modeGeneralShort:"一般",modeAdvancedShort:"进阶",clearFilters:"清除筛选",filterBtn:"筛选",backTop:"回到顶部",clearSearch:"清除搜索",all:"全部",results:n=>`找到 ${n} 个技能`,showing:(a,b)=>`显示中 ${a} / ${b}`,
 noResults:"找不到符合的技能，试试改关键词或清除筛选。",noFav:"未有收藏。在技能卡按「收藏」就会加到这里。",
 detail:"详情",favAdd:"☆ 收藏",favRemove:"★ 已收藏",installedTag:"已装",cautionTag:"需留意",newTag:"今日新增",
 statTotal:"技能总数",statUnique:"不重复名称",statSources:"扫描来源",statCats:"分类",statInstalled:"我们已装",statAdded:"今日新增",
-lastScan:t=>`最后扫描：${t}（香港时间）`,baseline:"今日是基准日，新增/移除由明天开始计。",
+lastScan:t=>`最后扫描 ${t} HKT`,baseline:"· 今日基准日，新增/移除明天开始计",
 srcCount:n=>`${n} 个技能`,srcOk:"扫描成功",srcFail:"扫描失败",srcLicense:"授权",srcReview:"标示级别",
 installedInfo:n=>`本地已装 ${n} 个自订技能；目录里同名的会标示「已装」。`,
 dSource:"来源",dAuthor:"作者",dLicense:"授权",dCategory:"分类",dSafety:"安全标示",dFirstSeen:"首次扫描到",
@@ -69,11 +69,11 @@ favTitle:"My favorites",favSub:"Favorites stay on your device and are never uplo
 bigText:"Large text",contrast:"High contrast",reduceMotion:"Reduce motion",
 footer1:"SkillVault HK — free, no ads, open source (MIT). Not an official Meta product; “Muse” is a trademark of Meta Platforms, Inc.",
 footer2:"Imported skills keep their own licenses — check the source page before installing. Safety labels are metadata-level hints, not a deep security audit.",
-modeGeneral:"Simple mode",modeAdvanced:"Advanced mode",all:"All",results:n=>`${n} skills found`,showing:(a,b)=>`Showing ${a} / ${b}`,
+modeGeneral:"Simple mode",modeAdvanced:"Advanced mode",modeGeneralShort:"Simple",modeAdvancedShort:"Advanced",clearFilters:"Clear filters",filterBtn:"Filters",backTop:"Back to top",clearSearch:"Clear search",all:"All",results:n=>`${n} skills found`,showing:(a,b)=>`Showing ${a} / ${b}`,
 noResults:"No matching skills. Try another keyword or clear filters.",noFav:"No favorites yet. Tap “Favorite” on a skill card to add one.",
 detail:"Details",favAdd:"☆ Favorite",favRemove:"★ Favorited",installedTag:"Installed",cautionTag:"Caution",newTag:"New today",
 statTotal:"Total skills",statUnique:"Unique names",statSources:"Sources scanned",statCats:"Categories",statInstalled:"Installed here",statAdded:"Added today",
-lastScan:t=>`Last scan: ${t} (HKT)`,baseline:"Today is the baseline day; added/removed counts start tomorrow.",
+lastScan:t=>`Last scan ${t} HKT`,baseline:"· baseline day; changes counted from tomorrow",
 srcCount:n=>`${n} skills`,srcOk:"Scan OK",srcFail:"Scan failed",srcLicense:"License",srcReview:"Label level",
 installedInfo:n=>`${n} custom skills installed locally; same-name catalog entries are marked “Installed”.`,
 dSource:"Source",dAuthor:"Author",dLicense:"License",dCategory:"Category",dSafety:"Safety label",dFirstSeen:"First seen",
@@ -188,10 +188,14 @@ function applySettings(){
   $("#contrast").checked=!!store.get("contrast",false);
   $("#reduceMotion").checked=!!store.get("reduceMotion",false);
   $$(".lang-btn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
-  const mb=$("#modeBtn");mb.textContent=mode==="general"?t().modeAdvanced:t().modeGeneral;
+  const mb=$("#modeBtn");
+  mb.innerHTML=`<span class="mode-full">${esc(mode==="general"?t().modeAdvanced:t().modeGeneral)}</span><span class="mode-short">${esc(mode==="general"?t().modeAdvancedShort:t().modeGeneralShort)}</span>`;
   mb.setAttribute("aria-pressed",mode==="advanced"?"true":"false");
+  mb.setAttribute("aria-label",mode==="general"?t().modeAdvanced:t().modeGeneral);
   $$("[data-i18n]").forEach(el=>{const v=t()[el.dataset.i18n];if(typeof v==="string")el.textContent=v});
-  $("#heroQ").placeholder=t().searchPh;$("#q").placeholder=t().searchPh;
+  $("#heroQ").placeholder=t().searchPh;$("#q").placeholder=t().searchPh;$("#miniQ").placeholder=t().searchPh;
+  $("#backTop").setAttribute("aria-label",t().backTop);
+  $$(".clear-btn").forEach(b=>b.setAttribute("aria-label",t().clearSearch));
   $("#learnBody").innerHTML=CONTENT[lang].learn;
   $("#compareBody").innerHTML=CONTENT[lang].compare;
   $("#faqBody").innerHTML=CONTENT[lang].faq;
@@ -208,6 +212,10 @@ function buildFilters(){
   const lics=[...new Set(DATA.skills.map(s=>s.license))].sort();
   fillSelect($("#fLicense"),lics,v=>v);
   fillSelect($("#fSafety"),Object.keys(t().safety),v=>t().safety[v]);
+  for(const [id,label] of [["fInstalled",t().fInstalled],["fFav",t().fFav]]){
+    const el=$("#"+id),cur=el.value;
+    el.innerHTML=`<option value="">${esc(t().all)}</option><option value="1">${esc(label)}</option>`;
+    el.value=cur;}
 }
 function safetyClass(s){return s.safety==="caution-keywords"?"warn":s.safety==="installed-local"?"":"neutral"}
 function cardHTML(s){
@@ -235,12 +243,12 @@ function applyFilters(){
   filtered=DATA.skills.filter(s=>{
     if(q&&!(s.name+" "+s.description+" "+s.category+" "+s.repo).toLowerCase().includes(q))return false;
     if(cat&&s.category!==cat)return false;
+    if(src&&s.source!==src)return false;
     if(mode==="advanced"){
-      if(src&&s.source!==src)return false;
       if(lic&&s.license!==lic)return false;
       if(saf&&s.safety!==saf)return false;
-      if($("#fInstalled").checked&&!s.installed)return false;
-      if($("#fFav").checked&&!favs.has(keyOf(s)))return false;
+      if($("#fInstalled").value==="1"&&!s.installed)return false;
+      if($("#fFav").value==="1"&&!favs.has(keyOf(s)))return false;
     }
     return true;});
   filtered.sort((a,b)=>sort==="category"?a.category.localeCompare(b.category)||a.name.localeCompare(b.name)
@@ -256,6 +264,19 @@ function renderResults(){
   bindCards($("#results"));
   $("#resultInfo").textContent=t().results(filtered.length)+" · "+t().showing(shown,filtered.length);
   $("#moreBtn").style.display=shown<filtered.length?"":"none";
+  $("#moreBtn").textContent=t().more+`（${shown} / ${filtered.length}）`;
+  updateMiniSummary();
+}
+function updateMiniSummary(){
+  const parts=[];
+  const cat=$("#fCat").value,src=$("#fSource").value;
+  if(cat)parts.push(catLabel(cat));
+  if(src){const s=DATA.meta&&DATA.meta.sources.find(x=>x.id===src);if(s)parts.push(s.label)}
+  if(mode==="advanced"){
+    if($("#fInstalled").value==="1")parts.push(t().fInstalled);
+    if($("#fFav").value==="1")parts.push(t().fFav);
+  }
+  $("#miniSummary").textContent=(parts.length?parts.join(" · ")+" · ":"")+filtered.length;
 }
 function renderStats(){
   const m=DATA.meta;
@@ -340,7 +361,7 @@ function openDetail(k){
   $("#dCopyPrompt").onclick=()=>copyText(t().installPrompt(s));
   const nb=$("#dCopyNpx");if(nb)nb.onclick=()=>copyText(npx);
   $("#dFav").onclick=()=>{favs.has(k)?favs.delete(k):favs.add(k);store.set("favs",[...favs]);renderAll(false);openDetail(k)};
-  const d=$("#detail");if(!d.open)d.showModal();
+  const d=$("#detail");if(!d.open){d.showModal();d.scrollTop=0;$("#dClose").focus({preventScroll:true})}
 }
 function renderAll(refilter=true){
   applySettings();
@@ -363,12 +384,55 @@ $("#modeBtn").onclick=()=>{mode=mode==="general"?"advanced":"general";store.set(
 $("#themeBtn").onclick=()=>{const cur=document.documentElement.dataset.theme;
   store.set("theme",cur==="dark"?"light":"dark");applySettings()};
 ["bigText","contrast","reduceMotion"].forEach(id=>$("#"+id).onchange=e=>{store.set(id,e.target.checked);applySettings()});
-let debounce;$("#q").addEventListener("input",()=>{clearTimeout(debounce);debounce=setTimeout(applyFilters,180)});
+let debounce;
+function syncSearch(from){
+  const v=from.value;
+  for(const id of ["heroQ","q","miniQ"]){const el=$("#"+id);if(el!==from)el.value=v}
+  $$(".clear-btn").forEach(b=>{b.hidden=!$("#"+b.dataset.clear).value});
+}
+for(const id of ["heroQ","q","miniQ"]){
+  $("#"+id).addEventListener("input",e=>{syncSearch(e.target);
+    clearTimeout(debounce);debounce=setTimeout(applyFilters,180)});}
+$$(".clear-btn").forEach(b=>b.onclick=()=>{const el=$("#"+b.dataset.clear);el.value="";syncSearch(el);applyFilters();el.focus()});
 ["fCat","fSource","fLicense","fSafety","fSort","fInstalled","fFav"].forEach(id=>$("#"+id).addEventListener("change",applyFilters));
+$("#clearFilters").onclick=()=>{
+  for(const id of ["heroQ","q","miniQ"])$("#"+id).value="";
+  syncSearch($("#q"));
+  for(const id of ["fCat","fSource","fLicense","fSafety","fInstalled","fFav"])$("#"+id).value="";
+  $("#fSort").value="name";applyFilters();};
 $("#moreBtn").onclick=renderResults;
-$("#heroSearch").addEventListener("submit",e=>{e.preventDefault();$("#q").value=$("#heroQ").value;applyFilters();
+$("#heroSearch").addEventListener("submit",e=>{e.preventDefault();syncSearch($("#heroQ"));applyFilters();
   document.getElementById("catalog").scrollIntoView({behavior:"smooth"})});
+$("#miniFilter").onclick=()=>document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+$("#miniQ").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyFilters();
+  document.getElementById("catalog").scrollIntoView({behavior:"smooth"})}});
+$("#backTop").onclick=()=>window.scrollTo({top:0,behavior:document.documentElement.dataset.motion==="reduce"?"auto":"smooth"});
 $("#dClose").onclick=()=>$("#detail").close();
+$("#detail").addEventListener("click",e=>{if(e.target.id==="detail")e.target.close()});
+$("#detail").addEventListener("keydown",e=>{if(e.key==="Escape")e.target.close()});
+/* 黏性迷你工具列＋導航高亮（手機捲過 hero 先出現，導航列收起唔遮內容） */
+const miniBar=$("#miniBar"),siteHead=document.querySelector(".site-head");
+function onScroll(){
+  const hero=document.querySelector(".hero");
+  const past=hero&&scrollY>hero.offsetTop+hero.offsetHeight-140;
+  const show=!!past&&innerWidth<=900;
+  document.body.dataset.scrolled=show?"1":"";
+  miniBar.hidden=!show;
+  if(show)miniBar.style.top=siteHead.getBoundingClientRect().height+"px";
+  $("#backTop").hidden=scrollY<1200;
+  const stickyH=siteHead.getBoundingClientRect().height+(show?miniBar.offsetHeight:0)+10;
+  document.documentElement.style.setProperty("--sticky-h",stickyH+"px");
+}
+addEventListener("scroll",()=>requestAnimationFrame(onScroll),{passive:true});
+addEventListener("resize",onScroll);
+const navLinks=$$(".mainnav a");
+const sectionObs=new IntersectionObserver(entries=>{
+  for(const en of entries){if(en.isIntersecting){
+    navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+en.target.id;
+      a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+  }}},{rootMargin:"-30% 0px -60% 0px"});
+["picks","catalog","categories","sources","installed","learn","log","fav"].forEach(id=>{
+  const el=document.getElementById(id);if(el)sectionObs.observe(el)});
 $("#exportBtn").onclick=()=>{
   const list=DATA.skills.filter(s=>favs.has(keyOf(s))).map(s=>({name:s.name,source:s.source,repo:s.repo,license:s.license,url:s.url}));
   const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),favorites:list},null,2)],{type:"application/json"});

@@ -49,6 +49,14 @@
     </div>
   </div>
 </header>
+<div id="miniBar" class="mini-bar" hidden>
+  <label class="sr" for="miniQ" data-i18n="searchLabel">搜尋技能</label>
+  <div class="search-wrap mini-search">
+    <input id="miniQ" type="search" inputmode="search" enterkeyhint="search" autocomplete="off">
+    <button type="button" class="clear-btn" data-clear="miniQ" aria-label="clear" hidden>✕</button>
+  </div>
+  <button type="button" id="miniFilter" class="mini-filter"><span data-i18n="filterBtn">篩選</span><span id="miniSummary" class="mini-summary"></span></button>
+</div>
 <main>
   <section id="home" class="hero">
     <div class="hero-inner">
@@ -57,7 +65,10 @@
       <p class="hero-sub" data-i18n="heroSub">每日掃描多個公開來源，整理成可搜尋目錄。只做目錄同安全標示，唔會自動安裝任何第三方技能。</p>
       <form id="heroSearch" class="hero-search" role="search">
         <label class="sr" for="heroQ" data-i18n="searchLabel">搜尋技能</label>
-        <input id="heroQ" type="search" autocomplete="off">
+        <div class="search-wrap hero-search-wrap">
+          <input id="heroQ" type="search" inputmode="search" enterkeyhint="search" autocomplete="off">
+          <button type="button" class="clear-btn" data-clear="heroQ" aria-label="clear" hidden>✕</button>
+        </div>
         <button type="submit" class="big-btn" data-i18n="searchBtn">搜尋</button>
       </form>
       <div class="hero-links">
@@ -82,9 +93,11 @@
       <h2 data-i18n="catalogTitle">技能目錄</h2>
       <p class="sec-sub" data-i18n="descNote">技能原名同簡介保留原文（多數英文），介面同說明提供繁／簡／英。</p></div>
     <div class="filters">
-      <label><span data-i18n="fSearch">關鍵字</span><input id="q" type="search" autocomplete="off"></label>
+      <label class="f-keyword"><span data-i18n="fSearch">關鍵字</span><span class="search-wrap">
+        <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off">
+        <button type="button" class="clear-btn" data-clear="q" aria-label="clear" hidden>✕</button></span></label>
       <label><span data-i18n="fCat">分類</span><select id="fCat"></select></label>
-      <label class="adv-only"><span data-i18n="fSource">來源</span><select id="fSource"></select></label>
+      <label><span data-i18n="fSource">來源</span><select id="fSource"></select></label>
       <label class="adv-only"><span data-i18n="fLicense">授權</span><select id="fLicense"></select></label>
       <label class="adv-only"><span data-i18n="fSafety">安全標示</span><select id="fSafety"></select></label>
       <label class="adv-only"><span data-i18n="fSort">排序</span><select id="fSort">
@@ -92,10 +105,11 @@
         <option value="category" data-i18n="sortCat">分類</option>
         <option value="new" data-i18n="sortNew">最近新增</option>
       </select></label>
-      <label class="check adv-only"><input type="checkbox" id="fInstalled"><span data-i18n="fInstalled">只睇已裝</span></label>
-      <label class="check adv-only"><input type="checkbox" id="fFav"><span data-i18n="fFav">只睇收藏</span></label>
+      <label class="adv-only"><span data-i18n="fInstalled">只睇已裝</span><select id="fInstalled"></select></label>
+      <label class="adv-only"><span data-i18n="fFav">只睇收藏</span><select id="fFav"></select></label>
     </div>
-    <p id="resultInfo" class="result-info" aria-live="polite"></p>
+    <div class="result-row"><p id="resultInfo" class="result-info" aria-live="polite"></p>
+    <button type="button" id="clearFilters" class="chip-btn" data-i18n="clearFilters">清除篩選</button></div>
     <div id="results" class="cards" aria-live="polite">
       <div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>
     </div>
@@ -166,7 +180,7 @@
 </main>
 <footer>
   <div class="foot-inner">
-    <p class="foot-brand"><img src="icons/icon.svg" alt="" width="28" height="28"><strong data-i18n="brand">技能寶庫</strong><span>SkillVault HK · v1.1.0</span></p>
+    <p class="foot-brand"><img src="icons/icon.svg" alt="" width="28" height="28"><strong data-i18n="brand">技能寶庫</strong><span>SkillVault HK · v1.2.0</span></p>
     <p data-i18n="footer1">技能寶庫 SkillVault HK — 免費、冇廣告、開源（MIT）。非 Meta 官方產品；「Muse」商標屬 Meta Platforms, Inc.。</p>
     <p data-i18n="footer2">引入嘅技能各自保留原授權，安裝前請睇清楚來源頁同授權。安全標示係 metadata 層面提示，唔等於深度安全審核。</p>
   </div>
@@ -176,6 +190,7 @@
   <button id="dClose" class="chip-btn close" aria-label="close">✕</button>
   <div id="dBody"></div>
 </dialog>
+<button id="backTop" class="back-top" aria-label="back to top" hidden>↑</button>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="assets/app.js" defer></script>
 </body>
