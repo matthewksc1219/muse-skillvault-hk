@@ -1,4 +1,4 @@
-const CACHE = "skillvault-v1.2.1";
+const CACHE = "skillvault-v1.3.0";
 const SHELL = ["./", "index.html", "assets/style.css", "assets/app.js",
   "manifest.webmanifest", "icons/icon.svg", "data/skills.json", "data/history.json"];
 self.addEventListener("install", e => {

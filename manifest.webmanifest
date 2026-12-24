@@ -1,5 +1,5 @@
 {
- "background_color": "#faf9f5",
+ "background_color": "#f6f8f3",
  "description": "Muse AI Skill 目錄：每日掃描、繁簡英三語、安全標示",
  "display": "standalone",
  "icons": [
@@ -25,5 +25,5 @@
  "scope": ".",
  "short_name": "技能寶庫",
  "start_url": ".",
- "theme_color": "#0a3d36"
+ "theme_color": "#0d5c4d"
 }
