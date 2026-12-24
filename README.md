@@ -1,0 +1,42 @@
+# 技能寶庫 SkillVault HK
+
+Muse AI Skill 目錄網站：每日掃描多個公開來源，整理成可搜尋、可篩選嘅目錄。
+繁體中文（香港）／簡體中文／英文三語介面，一般＋進階雙模式，大字體／高對比／深色模式。
+
+**免費、冇廣告、開源（MIT），任何人可用。** 非 Meta 官方產品；「Muse」商標屬 Meta Platforms, Inc.。
+
+## 功能
+
+- 首頁真實統計（總數／不重複名稱／來源／分類／已裝／今日新增）同最後掃描時間
+- 按用途精選（影片、SEN／教育、網站開發、新聞媒體、保安、考試、日常助理）
+- 搜尋＋篩選（分類／來源／授權／安全標示／已裝／收藏）＋排序，分頁載入唔塞爆手機
+- 詳情：一撳複製「貼俾 Muse 嘅安裝指示」（含先安全檢查）同 `npx skills` 指令
+- 「我哋已裝」本地自訂技能對照、分類瀏覽、來源瀏覽（授權／掃描狀態）
+- 教學（咩係 Skill、兩條安裝路、安全檢查清單、點寫自己 Skill）、每日掃描日誌、產品比較、FAQ
+- 收藏只存用戶裝置，可匯出 JSON；PWA 離線睇已載入目錄（首次開啟需要網絡）
+- 安全標示分級：已裝本地版／來源策展／來源標示已掃描／需留意關鍵字／未逐個深查
+  （metadata 層面提示，唔等於深度安全審核）
+
+## 每日掃描
+
+`python3 scripts/scan.py`（每日約 07:45 HKT 由排程執行）：
+
+- 來源登記喺 `scripts/sources.json`：aicodedecode/awesome-muse-skills（原創＋精選引入兩個 JSON）、
+  anthropics/skills、vercel-labs/agent-skills、openai/skills、microsoft/skills、
+  google-gemini/gemini-skills、huggingface/skills、davila7/claude-code-templates、harshsinghmp/skills，
+  加本地 `~/workspace/custom-skills/` 已裝清單
+- 只讀 metadata 同 `SKILL.md` 開頭 frontmatter；**唔下載或執行第三方腳本，唔自動安裝任何技能**
+- 來源失敗／rate limit 會記錄並跳過該來源，唔扮成功；輸出 `data/skills.json`、`data/meta.json`、`data/history.json`（真實 diff）
+
+技能原名同簡介保留原文（多數英文）；引入技能各自保留原授權，逐項標示來源同授權。
+
+## 本地運行
+
+```bash
+python3 -m http.server 8000
+# 開 http://localhost:8000
+```
+
+## 授權
+
+本站程式以 MIT 授權釋出，見 `LICENSE`。目錄內技能各自保留原授權。

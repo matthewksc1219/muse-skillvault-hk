@@ -1,0 +1,77 @@
+[
+ {
+  "date": "2026-12-24",
+  "total": 4886,
+  "baseline": true,
+  "added": 0,
+  "removed": 0,
+  "sources": [
+   {
+    "id": "local-installed",
+    "count": 40,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "awesome-muse-originals",
+    "count": 907,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "awesome-muse-imports",
+    "count": 2445,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "anthropics-skills",
+    "count": 20,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "vercel-agent-skills",
+    "count": 9,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "openai-skills",
+    "count": 43,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "microsoft-skills",
+    "count": 214,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "gemini-skills",
+    "count": 6,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "huggingface-skills",
+    "count": 23,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "claude-code-templates",
+    "count": 914,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "harshsinghmp-skills",
+    "count": 265,
+    "status": "ok",
+    "error": ""
+   }
+  ]
+ }
+]

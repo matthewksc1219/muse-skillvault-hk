@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""SkillVault HK daily scanner.
+
+Reads ONLY metadata: upstream JSON indexes, GitHub repo trees, and the
+YAML frontmatter (name/description) at the top of SKILL.md files.
+Never downloads or executes third-party scripts. Never installs anything.
+On HTTP 429 / rate-limit for a source: stop that source, record it, move on.
+Output: data/skills.json, data/meta.json, data/history.json
+"""
+import json, re, sys, time, urllib.request, urllib.error
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+HKT = timezone(timedelta(hours=8))
+UA = {"User-Agent": "SkillVaultHK-scanner/1.0 (metadata only)"}
+CAUTION = ["api key", "apikey", "password", "credential", "secret token",
+           "private key", "shell command", "execute code", "run scripts",
+           "install script", "download and run", "bypass", "scraping",
+           "payment", "trading", "wallet", "delete files", "sudo"]
+CAT_KEYWORDS = [
+    ("security", ["security", "owasp", "vulnerab", "pentest", "threat"]),
+    ("video", ["video", "ffmpeg", "subtitle", "animation", "film"]),
+    ("education", ["education", "tutor", "exam", "learning", "teach", "student", "sen "]),
+    ("media-news", ["news", "journal", "media", "broadcast"]),
+    ("web-development", ["web", "frontend", "react", "css", "html", "ui/", "ux"]),
+    ("development", ["code", "api", "database", "git", "devops", "programming", "software"]),
+    ("ai-research", ["llm", "agent", "rag", "machine learning", "model", "prompt"]),
+    ("business-marketing", ["marketing", "seo", "sales", "business", "brand"]),
+    ("productivity", ["productivity", "notes", "task", "calendar", "email", "document"]),
+    ("scientific", ["science", "research", "data analysis", "statistics", "bio"]),
+    ("creative-design", ["design", "illustration", "typography", "creative"]),
+    ("everyday-assistant", ["travel", "meal", "habit", "daily", "personal"]),
+]
+
+def fetch(url, max_bytes=8_000_000, range_bytes=None):
+    headers = dict(UA)
+    if range_bytes:
+        headers["Range"] = f"bytes=0-{range_bytes-1}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read(max_bytes)
+
+def infer_category(name, desc, path=""):
+    text = f"{name} {desc} {path}".lower()
+    for cat, kws in CAT_KEYWORDS:
+        if any(k in text for k in kws):
+            return cat
+    return "utilities"
+
+def safety_flags(name, desc, review, installed):
+    text = f"{name} {desc}".lower()
+    hits = [k for k in CAUTION if k in text]
+    if installed:
+        level = "installed-local"
+    elif hits:
+        level = "caution-keywords"
+    elif review in ("source-curated", "source-claimed-scanned"):
+        level = review
+    else:
+        level = "not-deep-checked"
+    return level, hits[:4]
+
+def norm_name(n):
+    return re.sub(r"[^a-z0-9]+", "-", (n or "").lower()).strip("-")
+
+def scan_json_source(src):
+    raw = json.loads(fetch(src["url"]))
+    items = raw if isinstance(raw, list) else raw.get("skills", [])
+    out = []
+    for it in items:
+        if not isinstance(it, dict) or not it.get("name"):
+            continue
+        out.append({
+            "name": str(it["name"]).strip(),
+            "description": str(it.get("description", "")).strip()[:600],
+            "category": str(it.get("category") or infer_category(it["name"], it.get("description", ""))),
+            "source": src["id"], "repo": src["repo"],
+            "author": str(it.get("author") or it.get("source_repo") or src["repo"].split("/")[0]),
+            "license": str(it.get("license") or "See source"),
+            "url": str(it.get("github_url") or it.get("url") or f"https://github.com/{src['repo']}"),
+            "path": str(it.get("path", "")),
+        })
+    return out
+
+def parse_frontmatter(text):
+    m = re.match(r"---\s*\n(.*?)\n---", text, re.S)
+    if not m:
+        return {}
+    fm, key = {}, None
+    for line in m.group(1).splitlines():
+        mm = re.match(r"^(\w[\w-]*):\s*(.*)$", line)
+        if mm:
+            key = mm.group(1)
+            fm[key] = mm.group(2).strip().strip('"').strip("'")
+        elif key and line.startswith((" ", "\t")):
+            fm[key] = (fm[key] + " " + line.strip()).strip()
+    return fm
+
+def scan_tree_source(src):
+    repo = src["repo"]
+    info = json.loads(fetch(f"https://api.github.com/repos/{repo}"))
+    branch = info.get("default_branch", "main")
+    lic = ((info.get("license") or {}).get("spdx_id")) or "See source"
+    tree = json.loads(fetch(
+        f"https://api.github.com/repos/{repo}/git/trees/{branch}?recursive=1"))
+    paths = [t["path"] for t in tree.get("tree", [])
+             if t.get("type") == "blob" and t["path"].lower().endswith("skill.md")]
+    truncated = bool(tree.get("truncated"))
+
+    def one(path):
+        url = f"https://raw.githubusercontent.com/{repo}/{branch}/{path}"
+        try:
+            text = fetch(url, max_bytes=8192, range_bytes=8192).decode("utf-8", "replace")
+        except Exception:
+            text = ""
+        fm = parse_frontmatter(text)
+        folder = path.rsplit("/", 2)[-2] if "/" in path else path
+        name = fm.get("name") or folder
+        desc = fm.get("description", "")
+        return {
+            "name": name.strip(), "description": desc.strip()[:600],
+            "category": fm.get("category") or infer_category(name, desc, path),
+            "source": src["id"], "repo": repo, "author": repo.split("/")[0],
+            "license": lic,
+            "url": f"https://github.com/{repo}/tree/{branch}/" + path.rsplit("/", 1)[0],
+            "path": path,
+        }
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        out = list(ex.map(one, paths))
+    return out, {"branch": branch, "license": lic, "tree_truncated": truncated}
+
+def scan_local():
+    base = Path.home() / "workspace" / "custom-skills"
+    out = []
+    if not base.exists():
+        return out
+    for d in sorted(base.iterdir()):
+        f = d / "SKILL.md"
+        if not f.is_file():
+            continue
+        fm = parse_frontmatter(f.read_text(encoding="utf-8", errors="replace")[:8192])
+        out.append({
+            "name": fm.get("name") or d.name,
+            "description": (fm.get("description") or "")[:600],
+            "category": infer_category(d.name, fm.get("description", "")),
+            "source": "local-installed", "repo": "local",
+            "author": "Kenny / Muse 本地版", "license": "Local",
+            "url": "", "path": f"custom-skills/{d.name}",
+        })
+    return out
+
+def main():
+    today = datetime.now(HKT).strftime("%Y-%m-%d")
+    registry = json.loads((ROOT / "scripts" / "sources.json").read_text())
+    prev = {}
+    prev_file = DATA / "skills.json"
+    if prev_file.exists():
+        try:
+            for s in json.loads(prev_file.read_text()).get("skills", []):
+                prev[(s["source"], norm_name(s["name"]))] = s
+        except Exception:
+            prev = {}
+    local = scan_local()
+    local_names = {norm_name(s["name"]) for s in local}
+    all_skills, source_status = [], []
+    for s in local:
+        s["installed"] = True
+        s["safety"], s["caution"] = safety_flags(s["name"], s["description"], "local", True)
+        all_skills.append(s)
+    source_status.append({"id": "local-installed", "label": "我哋已裝（本地自訂）",
+                          "repo": "local", "count": len(local), "status": "ok",
+                          "license": "Local", "review": "installed-local", "error": ""})
+    for src in registry["sources"]:
+        started = time.time()
+        try:
+            if src["kind"] == "json":
+                items, extra = scan_json_source(src), {}
+            else:
+                items, extra = scan_tree_source(src)
+            seen = set()
+            kept = []
+            for it in items:
+                k = norm_name(it["name"])
+                if k in seen:
+                    continue
+                seen.add(k)
+                it["installed"] = k in local_names
+                it["safety"], it["caution"] = safety_flags(
+                    it["name"], it["description"], src["review"], it["installed"])
+                kept.append(it)
+            all_skills.extend(kept)
+            source_status.append({"id": src["id"], "label": src["label"], "repo": src["repo"],
+                                  "count": len(kept), "status": "ok",
+                                  "license": extra.get("license", "Per skill"),
+                                  "review": src["review"], "error": "",
+                                  "seconds": round(time.time() - started, 1)})
+            print(f"OK {src['id']}: {len(kept)}")
+        except urllib.error.HTTPError as e:
+            msg = f"HTTP {e.code}" + (" rate-limited, stopped this source" if e.code in (403, 429) else "")
+            source_status.append({"id": src["id"], "label": src["label"], "repo": src["repo"],
+                                  "count": 0, "status": "failed", "license": "—",
+                                  "review": src["review"], "error": msg})
+            print(f"FAIL {src['id']}: {msg}", file=sys.stderr)
+        except Exception as e:
+            source_status.append({"id": src["id"], "label": src["label"], "repo": src["repo"],
+                                  "count": 0, "status": "failed", "license": "—",
+                                  "review": src["review"], "error": str(e)[:200]})
+            print(f"FAIL {src['id']}: {e}", file=sys.stderr)
+    # first_seen + diff
+    added = removed = 0
+    current_keys = set()
+    for s in all_skills:
+        k = (s["source"], norm_name(s["name"]))
+        current_keys.add(k)
+        old = prev.get(k)
+        s["first_seen"] = old.get("first_seen", today) if old else today
+        if prev and not old:
+            added += 1
+    if prev:
+        removed = len(set(prev) - current_keys)
+    baseline = not prev
+    cats = {}
+    for s in all_skills:
+        cats[s["category"]] = cats.get(s["category"], 0) + 1
+    meta = {
+        "generated_at": datetime.now(HKT).isoformat(timespec="seconds"),
+        "date": today, "baseline": baseline,
+        "total": len(all_skills),
+        "unique_names": len({norm_name(s["name"]) for s in all_skills}),
+        "categories": dict(sorted(cats.items(), key=lambda x: -x[1])),
+        "sources": source_status,
+        "added_today": 0 if baseline else added,
+        "removed_today": 0 if baseline else removed,
+        "installed_count": len(local),
+    }
+    DATA.mkdir(exist_ok=True)
+    (DATA / "skills.json").write_text(json.dumps(
+        {"meta": meta, "skills": all_skills}, ensure_ascii=False, separators=(",", ":")))
+    (DATA / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
+    hist_file = DATA / "history.json"
+    history = []
+    if hist_file.exists():
+        try:
+            history = json.loads(hist_file.read_text())
+        except Exception:
+            history = []
+    entry = {"date": today, "total": meta["total"], "baseline": baseline,
+             "added": meta["added_today"], "removed": meta["removed_today"],
+             "sources": [{"id": s["id"], "count": s["count"], "status": s["status"],
+                          "error": s["error"]} for s in source_status]}
+    history = [h for h in history if h["date"] != today] + [entry]
+    hist_file.write_text(json.dumps(history[-90:], ensure_ascii=False, indent=1))
+    print(json.dumps({k: meta[k] for k in
+          ("total", "unique_names", "added_today", "removed_today", "installed_count")}))
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

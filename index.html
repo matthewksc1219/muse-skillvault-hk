@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>技能寶庫 SkillVault HK — Muse AI Skill 目錄</title>
+<meta name="description" content="每日掃描多個公開來源嘅 Muse AI Skill 目錄：繁簡英三語、分類搜尋、安全標示、已裝對照。免費、冇廣告、開源。">
+<meta name="theme-color" content="#0b3b39">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#catalog" data-i18n="skip">跳去目錄</a>
+<header class="topbar">
+  <div class="brand">
+    <img src="icons/icon.svg" alt="" width="38" height="38">
+    <div><strong data-i18n="brand">技能寶庫</strong><span>SkillVault HK</span></div>
+  </div>
+  <div class="top-actions">
+    <div class="seg" role="group" aria-label="Language">
+      <button data-lang="zh-Hant" class="lang-btn">繁</button>
+      <button data-lang="zh-Hans" class="lang-btn">简</button>
+      <button data-lang="en" class="lang-btn">EN</button>
+    </div>
+    <button id="modeBtn" class="chip-btn" aria-pressed="false"></button>
+    <button id="themeBtn" class="chip-btn" aria-label="theme">◐</button>
+  </div>
+</header>
+<nav class="mainnav" aria-label="main">
+  <a href="#home" data-i18n="navHome">首頁</a>
+  <a href="#picks" data-i18n="navPicks">精選</a>
+  <a href="#catalog" data-i18n="navCatalog">目錄</a>
+  <a href="#categories" data-i18n="navCats">分類</a>
+  <a href="#sources" data-i18n="navSources">來源</a>
+  <a href="#installed" data-i18n="navInstalled">已裝</a>
+  <a href="#learn" data-i18n="navLearn">教學</a>
+  <a href="#log" data-i18n="navLog">掃描日誌</a>
+  <a href="#fav" data-i18n="navFav">收藏</a>
+</nav>
+<main>
+  <section id="home" class="hero">
+    <h1 data-i18n="heroTitle">搵啱用嘅 Muse 技能，一處睇晒</h1>
+    <p class="hero-sub" data-i18n="heroSub">每日掃描多個公開來源，整理成可搜尋目錄。只做目錄同安全標示，唔會自動安裝任何第三方技能。</p>
+    <form id="heroSearch" class="hero-search">
+      <label class="sr" for="heroQ" data-i18n="searchLabel">搜尋技能</label>
+      <input id="heroQ" type="search" autocomplete="off">
+      <button type="submit" class="big-btn" data-i18n="searchBtn">搜尋</button>
+    </form>
+    <div class="stats" id="stats" aria-live="polite"></div>
+    <p class="muted" id="scanInfo"></p>
+    <p class="muted" data-i18n="offlineNote">首次開啟需要網絡載入目錄；之後可離線睇已載入內容。</p>
+  </section>
+
+  <section id="picks">
+    <h2 data-i18n="picksTitle">按用途精選</h2>
+    <p class="muted" data-i18n="picksSub">按 Kenny 常用範疇分組；每項都係目錄入面真實存在嘅技能。</p>
+    <div id="pickGroups"></div>
+  </section>
+
+  <section id="catalog">
+    <h2 data-i18n="catalogTitle">技能目錄</h2>
+    <p class="muted" data-i18n="descNote">技能原名同簡介保留原文（多數英文），介面同說明提供繁／簡／英。</p>
+    <div class="filters">
+      <label><span data-i18n="fSearch">關鍵字</span><input id="q" type="search" autocomplete="off"></label>
+      <label><span data-i18n="fCat">分類</span><select id="fCat"></select></label>
+      <label class="adv-only"><span data-i18n="fSource">來源</span><select id="fSource"></select></label>
+      <label class="adv-only"><span data-i18n="fLicense">授權</span><select id="fLicense"></select></label>
+      <label class="adv-only"><span data-i18n="fSafety">安全標示</span><select id="fSafety"></select></label>
+      <label class="adv-only"><span data-i18n="fSort">排序</span><select id="fSort">
+        <option value="name" data-i18n="sortName">名稱</option>
+        <option value="category" data-i18n="sortCat">分類</option>
+        <option value="new" data-i18n="sortNew">最近新增</option>
+      </select></label>
+      <label class="check adv-only"><input type="checkbox" id="fInstalled"><span data-i18n="fInstalled">只睇已裝</span></label>
+      <label class="check adv-only"><input type="checkbox" id="fFav"><span data-i18n="fFav">只睇收藏</span></label>
+    </div>
+    <p id="resultInfo" class="muted" aria-live="polite"></p>
+    <div id="results" class="cards"></div>
+    <button id="moreBtn" class="big-btn secondary" data-i18n="more">顯示更多</button>
+  </section>
+
+  <section id="categories">
+    <h2 data-i18n="catsTitle">分類瀏覽</h2>
+    <div id="catGrid" class="cat-grid"></div>
+  </section>
+
+  <section id="sources">
+    <h2 data-i18n="sourcesTitle">掃描來源</h2>
+    <p class="muted" data-i18n="sourcesSub">每日約 07:45（香港時間）掃描；只讀 metadata 同 SKILL.md 開頭簡介，唔下載或執行第三方腳本。</p>
+    <div id="sourceGrid" class="cards"></div>
+  </section>
+
+  <section id="installed">
+    <h2 data-i18n="installedTitle">我哋已裝</h2>
+    <p class="muted" id="installedInfo"></p>
+    <div id="installedGrid" class="cards"></div>
+  </section>
+
+  <section id="learn">
+    <h2 data-i18n="learnTitle">教學</h2>
+    <div id="learnBody" class="prose"></div>
+  </section>
+
+  <section id="log">
+    <h2 data-i18n="logTitle">每日掃描日誌</h2>
+    <div id="logBody"></div>
+  </section>
+
+  <section id="compare" class="adv-only-block">
+    <h2 data-i18n="compareTitle">同其他目錄比較</h2>
+    <div id="compareBody" class="prose"></div>
+  </section>
+
+  <section id="faq">
+    <h2 data-i18n="faqTitle">常見問題</h2>
+    <div id="faqBody" class="prose"></div>
+  </section>
+
+  <section id="fav">
+    <h2 data-i18n="favTitle">我嘅收藏</h2>
+    <p class="muted" data-i18n="favSub">收藏只存喺你部裝置，唔會上傳。</p>
+    <div id="favGrid" class="cards"></div>
+    <button id="exportBtn" class="big-btn secondary" data-i18n="exportFav">匯出收藏清單</button>
+  </section>
+
+  <section class="settings">
+    <h2 data-i18n="settingsTitle">顯示設定</h2>
+    <label class="check"><input type="checkbox" id="bigText"><span data-i18n="bigText">大字體</span></label>
+    <label class="check"><input type="checkbox" id="contrast"><span data-i18n="contrast">高對比</span></label>
+    <label class="check"><input type="checkbox" id="reduceMotion"><span data-i18n="reduceMotion">減少動畫</span></label>
+  </section>
+</main>
+<footer>
+  <p data-i18n="footer1">技能寶庫 SkillVault HK — 免費、冇廣告、開源（MIT）。非 Meta 官方產品；「Muse」商標屬 Meta Platforms, Inc.。</p>
+  <p data-i18n="footer2">引入嘅技能各自保留原授權，安裝前請睇清楚來源頁同授權。安全標示係 metadata 層面提示，唔等於深度安全審核。</p>
+</footer>
+
+<dialog id="detail" aria-labelledby="dName">
+  <button id="dClose" class="chip-btn close" aria-label="close">✕</button>
+  <div id="dBody"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

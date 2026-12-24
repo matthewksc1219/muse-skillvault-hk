@@ -1,0 +1,376 @@
+"use strict";
+const I18N = {
+"zh-Hant":{skip:"跳去目錄",brand:"技能寶庫",navHome:"首頁",navPicks:"精選",navCatalog:"目錄",navCats:"分類",navSources:"來源",navInstalled:"已裝",navLearn:"教學",navLog:"掃描日誌",navFav:"收藏",
+heroTitle:"搵啱用嘅 Muse 技能，一處睇晒",heroSub:"每日掃描多個公開來源，整理成可搜尋目錄。只做目錄同安全標示，唔會自動安裝任何第三方技能。",
+searchLabel:"搜尋技能",searchBtn:"搜尋",searchPh:"例如：video、考試、保安…",offlineNote:"首次開啟需要網絡載入目錄；之後可離線睇已載入內容。",
+picksTitle:"按用途精選",picksSub:"按常用範疇分組；每項都係目錄入面真實存在嘅技能。",catalogTitle:"技能目錄",
+descNote:"技能原名同簡介保留原文（多數英文），介面同說明提供繁／簡／英。",
+fSearch:"關鍵字",fCat:"分類",fSource:"來源",fLicense:"授權",fSafety:"安全標示",fSort:"排序",sortName:"名稱",sortCat:"分類",sortNew:"最近新增",
+fInstalled:"只睇已裝",fFav:"只睇收藏",more:"顯示更多",catsTitle:"分類瀏覽",sourcesTitle:"掃描來源",
+sourcesSub:"每日約 07:45（香港時間）掃描；只讀 metadata 同 SKILL.md 開頭簡介，唔下載或執行第三方腳本。",
+installedTitle:"我哋已裝",learnTitle:"教學",logTitle:"每日掃描日誌",compareTitle:"同其他目錄比較",faqTitle:"常見問題",
+favTitle:"我嘅收藏",favSub:"收藏只存喺你部裝置，唔會上傳。",exportFav:"匯出收藏清單",settingsTitle:"顯示設定",
+bigText:"大字體",contrast:"高對比",reduceMotion:"減少動畫",
+footer1:"技能寶庫 SkillVault HK — 免費、冇廣告、開源（MIT）。非 Meta 官方產品；「Muse」商標屬 Meta Platforms, Inc.。",
+footer2:"引入嘅技能各自保留原授權，安裝前請睇清楚來源頁同授權。安全標示係 metadata 層面提示，唔等於深度安全審核。",
+modeGeneral:"一般模式",modeAdvanced:"進階模式",all:"全部",results:n=>`搵到 ${n} 個技能`,showing:(a,b)=>`顯示緊 ${a} / ${b}`,
+noResults:"搵唔到符合嘅技能，試下改關鍵字或清除篩選。",noFav:"未有收藏。喺技能卡撳「收藏」就會加到呢度。",
+detail:"詳情",favAdd:"☆ 收藏",favRemove:"★ 已收藏",installedTag:"已裝",cautionTag:"需留意",newTag:"今日新增",
+statTotal:"技能總數",statUnique:"不重複名稱",statSources:"掃描來源",statCats:"分類",statInstalled:"我哋已裝",statAdded:"今日新增",
+lastScan:t=>`最後掃描：${t}（香港時間）`,baseline:"今日係基準日，新增/移除由聽日開始計。",
+srcCount:n=>`${n} 個技能`,srcOk:"掃描成功",srcFail:"掃描失敗",srcLicense:"授權",srcReview:"標示級別",
+installedInfo:n=>`本地已裝 ${n} 個自訂技能；目錄入面同名嘅會標示「已裝」。`,
+dSource:"來源",dAuthor:"作者",dLicense:"授權",dCategory:"分類",dSafety:"安全標示",dFirstSeen:"首次掃描到",
+copyPrompt:"複製安裝指示（貼俾 Muse）",copyNpx:"複製 npx 指令",openSource:"開來源頁",copied:"已複製，去貼上啦",copyFail:"複製失敗，請手動選取文字。",
+safetyNote:"安裝前提醒：先開來源頁睇完整 SKILL.md，檢查有冇可疑網絡連線、讀私人資料、要額外 API Key 或安裝腳本；唔肯定就唔好裝。",
+installPrompt:s=>`請先幫我檢查呢個技能安唔安全（可疑網絡連線／私人資料／額外 API Key／安裝腳本），檢查通過先安裝，唔好直接執行任何腳本：${s.name}（來源：${s.repo} ${s.url||""}）。簡介原文：${s.description}`,
+safety:{"installed-local":"已裝本地版","source-curated":"來源策展（未逐個深查）","source-claimed-scanned":"來源標示已掃描（未逐個深查）","caution-keywords":"需留意關鍵字","not-deep-checked":"未逐個深查"},
+logDate:"日期",logTotal:"總數",logAdded:"新增",logRemoved:"移除",logSources:"各來源",baselineTag:"基準日",
+exported:"收藏清單已匯出",updateReady:"有新版本，撳呢度更新",loading:"載入目錄中…",loadFail:"載入目錄失敗，請檢查網絡後重新整理。",
+pickWhy:"點解揀：",cats:{}},
+"zh-Hans":{skip:"跳到目录",brand:"技能宝库",navHome:"首页",navPicks:"精选",navCatalog:"目录",navCats:"分类",navSources:"来源",navInstalled:"已装",navLearn:"教学",navLog:"扫描日志",navFav:"收藏",
+heroTitle:"找对用的 Muse 技能，一处看完",heroSub:"每日扫描多个公开来源，整理成可搜索目录。只做目录和安全标示，不会自动安装任何第三方技能。",
+searchLabel:"搜索技能",searchBtn:"搜索",searchPh:"例如：video、考试、保安…",offlineNote:"首次打开需要网络载入目录；之后可离线看已载入内容。",
+picksTitle:"按用途精选",picksSub:"按常用范畴分组；每项都是目录里真实存在的技能。",catalogTitle:"技能目录",
+descNote:"技能原名和简介保留原文（多为英文），界面和说明提供繁／简／英。",
+fSearch:"关键词",fCat:"分类",fSource:"来源",fLicense:"授权",fSafety:"安全标示",fSort:"排序",sortName:"名称",sortCat:"分类",sortNew:"最近新增",
+fInstalled:"只看已装",fFav:"只看收藏",more:"显示更多",catsTitle:"分类浏览",sourcesTitle:"扫描来源",
+sourcesSub:"每日约 07:45（香港时间）扫描；只读 metadata 和 SKILL.md 开头简介，不下载或执行第三方脚本。",
+installedTitle:"我们已装",learnTitle:"教学",logTitle:"每日扫描日志",compareTitle:"与其他目录比较",faqTitle:"常见问题",
+favTitle:"我的收藏",favSub:"收藏只存在你的装置，不会上传。",exportFav:"导出收藏清单",settingsTitle:"显示设置",
+bigText:"大字体",contrast:"高对比",reduceMotion:"减少动画",
+footer1:"技能宝库 SkillVault HK — 免费、无广告、开源（MIT）。非 Meta 官方产品；「Muse」商标属 Meta Platforms, Inc.。",
+footer2:"引入的技能各自保留原授权，安装前请看清来源页和授权。安全标示是 metadata 层面提示，不等于深度安全审核。",
+modeGeneral:"一般模式",modeAdvanced:"进阶模式",all:"全部",results:n=>`找到 ${n} 个技能`,showing:(a,b)=>`显示中 ${a} / ${b}`,
+noResults:"找不到符合的技能，试试改关键词或清除筛选。",noFav:"未有收藏。在技能卡按「收藏」就会加到这里。",
+detail:"详情",favAdd:"☆ 收藏",favRemove:"★ 已收藏",installedTag:"已装",cautionTag:"需留意",newTag:"今日新增",
+statTotal:"技能总数",statUnique:"不重复名称",statSources:"扫描来源",statCats:"分类",statInstalled:"我们已装",statAdded:"今日新增",
+lastScan:t=>`最后扫描：${t}（香港时间）`,baseline:"今日是基准日，新增/移除由明天开始计。",
+srcCount:n=>`${n} 个技能`,srcOk:"扫描成功",srcFail:"扫描失败",srcLicense:"授权",srcReview:"标示级别",
+installedInfo:n=>`本地已装 ${n} 个自订技能；目录里同名的会标示「已装」。`,
+dSource:"来源",dAuthor:"作者",dLicense:"授权",dCategory:"分类",dSafety:"安全标示",dFirstSeen:"首次扫描到",
+copyPrompt:"复制安装指示（贴给 Muse）",copyNpx:"复制 npx 指令",openSource:"开来源页",copied:"已复制，去贴上吧",copyFail:"复制失败，请手动选取文字。",
+safetyNote:"安装前提醒：先开来源页看完整 SKILL.md，检查有无可疑网络连线、读私人资料、要额外 API Key 或安装脚本；不肯定就不要装。",
+installPrompt:s=>`请先帮我检查这个技能是否安全（可疑网络连线／私人资料／额外 API Key／安装脚本），检查通过才安装，不要直接执行任何脚本：${s.name}（来源：${s.repo} ${s.url||""}）。简介原文：${s.description}`,
+safety:{"installed-local":"已装本地版","source-curated":"来源策展（未逐个深查）","source-claimed-scanned":"来源标示已扫描（未逐个深查）","caution-keywords":"需留意关键词","not-deep-checked":"未逐个深查"},
+logDate:"日期",logTotal:"总数",logAdded:"新增",logRemoved:"移除",logSources:"各来源",baselineTag:"基准日",
+exported:"收藏清单已导出",updateReady:"有新版本，按这里更新",loading:"载入目录中…",loadFail:"载入目录失败，请检查网络后重新整理。",
+pickWhy:"为何选：",cats:{}},
+"en":{skip:"Skip to catalog",brand:"SkillVault",navHome:"Home",navPicks:"Picks",navCatalog:"Catalog",navCats:"Categories",navSources:"Sources",navInstalled:"Installed",navLearn:"Guide",navLog:"Scan log",navFav:"Favorites",
+heroTitle:"Find the right Muse skill, all in one place",heroSub:"A searchable catalog scanned daily from multiple public sources. Catalog and safety labels only — nothing is auto-installed.",
+searchLabel:"Search skills",searchBtn:"Search",searchPh:"e.g. video, exam, security…",offlineNote:"First open needs a network connection to load the catalog; afterwards loaded content works offline.",
+picksTitle:"Picks by use case",picksSub:"Grouped by common needs; every pick is a real skill in the catalog.",catalogTitle:"Skill catalog",
+descNote:"Skill names and descriptions stay in their original language (mostly English); the interface is in Traditional Chinese, Simplified Chinese and English.",
+fSearch:"Keyword",fCat:"Category",fSource:"Source",fLicense:"License",fSafety:"Safety label",fSort:"Sort",sortName:"Name",sortCat:"Category",sortNew:"Recently added",
+fInstalled:"Installed only",fFav:"Favorites only",more:"Show more",catsTitle:"Browse categories",sourcesTitle:"Scan sources",
+sourcesSub:"Scanned daily around 07:45 HKT; metadata and SKILL.md frontmatter only — no third-party scripts are downloaded or run.",
+installedTitle:"Installed here",learnTitle:"Guide",logTitle:"Daily scan log",compareTitle:"Compared with other catalogs",faqTitle:"FAQ",
+favTitle:"My favorites",favSub:"Favorites stay on your device and are never uploaded.",exportFav:"Export favorites",settingsTitle:"Display settings",
+bigText:"Large text",contrast:"High contrast",reduceMotion:"Reduce motion",
+footer1:"SkillVault HK — free, no ads, open source (MIT). Not an official Meta product; “Muse” is a trademark of Meta Platforms, Inc.",
+footer2:"Imported skills keep their own licenses — check the source page before installing. Safety labels are metadata-level hints, not a deep security audit.",
+modeGeneral:"Simple mode",modeAdvanced:"Advanced mode",all:"All",results:n=>`${n} skills found`,showing:(a,b)=>`Showing ${a} / ${b}`,
+noResults:"No matching skills. Try another keyword or clear filters.",noFav:"No favorites yet. Tap “Favorite” on a skill card to add one.",
+detail:"Details",favAdd:"☆ Favorite",favRemove:"★ Favorited",installedTag:"Installed",cautionTag:"Caution",newTag:"New today",
+statTotal:"Total skills",statUnique:"Unique names",statSources:"Sources scanned",statCats:"Categories",statInstalled:"Installed here",statAdded:"Added today",
+lastScan:t=>`Last scan: ${t} (HKT)`,baseline:"Today is the baseline day; added/removed counts start tomorrow.",
+srcCount:n=>`${n} skills`,srcOk:"Scan OK",srcFail:"Scan failed",srcLicense:"License",srcReview:"Label level",
+installedInfo:n=>`${n} custom skills installed locally; same-name catalog entries are marked “Installed”.`,
+dSource:"Source",dAuthor:"Author",dLicense:"License",dCategory:"Category",dSafety:"Safety label",dFirstSeen:"First seen",
+copyPrompt:"Copy install prompt (paste to Muse)",copyNpx:"Copy npx command",openSource:"Open source page",copied:"Copied — ready to paste",copyFail:"Copy failed; please select the text manually.",
+safetyNote:"Before installing: open the source page, read the full SKILL.md, and check for suspicious network calls, private-data access, extra API keys or install scripts. If unsure, do not install.",
+installPrompt:s=>`Please first check whether this skill is safe (suspicious network calls / private data / extra API keys / install scripts); install only if it passes, and do not run any scripts directly: ${s.name} (source: ${s.repo} ${s.url||""}). Original description: ${s.description}`,
+safety:{"installed-local":"Installed local version","source-curated":"Source-curated (not deep-checked)","source-claimed-scanned":"Source claims scanned (not deep-checked)","caution-keywords":"Caution keywords","not-deep-checked":"Not deep-checked"},
+logDate:"Date",logTotal:"Total",logAdded:"Added",logRemoved:"Removed",logSources:"Per source",baselineTag:"Baseline",
+exported:"Favorites exported",updateReady:"New version available — tap to update",loading:"Loading catalog…",loadFail:"Could not load the catalog. Check your connection and reload.",
+pickWhy:"Why: ",cats:{}}
+};
+const CAT_LABELS={
+"ai-maestro":["AI 團隊管理","AI 团队管理","AI fleet"],"ai-research":["AI 研究","AI 研究","AI research"],"analytics":["數據分析","数据分析","Analytics"],
+"business-marketing":["商業營銷","商业营销","Business & marketing"],"career":["職涯","职涯","Career"],"creative-design":["創意設計","创意设计","Creative design"],
+"curviate":["SaaS 營運","SaaS 营运","SaaS ops"],"database":["數據庫","数据库","Database"],"development":["軟件開發","软件开发","Development"],
+"document-processing":["文件處理","文件处理","Documents"],"doordash":["外賣平台","外卖平台","Delivery platforms"],"enterprise-communication":["企業溝通","企业沟通","Enterprise comms"],
+"everyday-assistant":["日常助理","日常助理","Everyday assistant"],"git":["Git","Git","Git"],"marketing":["營銷","营销","Marketing"],"media":["影音媒體","影音媒体","Media"],
+"muse":["Muse 專屬","Muse 专属","Muse"],"open-banking-io":["開放銀行","开放银行","Open banking"],"operations":["系統營運","系统营运","Operations"],
+"pocketbase":["PocketBase","PocketBase","PocketBase"],"productivity":["生產力","生产力","Productivity"],"railway":["部署平台","部署平台","Deployment"],
+"scientific":["科學研究","科学研究","Scientific"],"security":["保安","保安","Security"],"sentry":["錯誤監察","错误监察","Error monitoring"],
+"sports":["體育","体育","Sports"],"utilities":["實用工具","实用工具","Utilities"],"video":["影片製作","影片制作","Video"],
+"web-data":["網絡數據","网络数据","Web data"],"web-development":["網站開發","网站开发","Web development"],"workflow-automation":["流程自動化","流程自动化","Automation"],
+"education":["教育學習","教育学习","Education"],"media-news":["新聞媒體","新闻媒体","News & media"],
+"general":["一般","一般","General"],"design":["設計","设计","Design"],"data":["數據","数据","Data"],"ai-agents":["AI 代理","AI 代理","AI agents"],
+"writing":["寫作","写作","Writing"],"web-dev":["網站開發","网站开发","Web dev"],"testing":["測試","测试","Testing"],"mobile":["流動應用","移动应用","Mobile"],
+"business":["商業","商业","Business"],"media":["媒體","媒体","Media"],"devops":["DevOps","DevOps","DevOps"],"dev-tools":["開發工具","开发工具","Dev tools"],
+"unit-testing":["單元測試","单元测试","Unit testing"],"agency-delivery":["代理交付","代理交付","Agency delivery"],"e2e-testing":["端到端測試","端到端测试","E2E testing"],
+"frontend":["前端","前端","Frontend"],"backend":["後端","后端","Backend"],"cloud-testing":["雲端測試","云端测试","Cloud testing"],
+"mobile-testing":["流動測試","移动测试","Mobile testing"],"quality-review":["質素覆核","质量复核","Quality review"],"test-automation":["自動化測試","自动化测试","Test automation"]};
+const PICKS=[
+{id:"video",title:["影片製作","影片制作","Video production"],why:["剪接、字幕、動畫流程一應俱全，啱電視台同短片製作。","剪接、字幕、动画流程一应俱全，适合电视台和短片制作。","Editing, subtitles and animation workflows for TV and short-form video."],keys:["video","ffmpeg","subtitle","animation","thumbnail"]},
+{id:"education",title:["SEN／教育","SEN／教育","SEN & education"],why:["教學設計、溫習同無障礙，照顧不同學習需要。","教学设计、温习和无障碍，照顾不同学习需要。","Teaching design, revision and accessibility for diverse learners."],keys:["education","tutor","learning","accessibility","teaching"]},
+{id:"web",title:["網站開發","网站开发","Web development"],why:["前端設計、效能同無障礙，起站改版都用得着。","前端设计、效能和无障碍，建站改版都用得着。","Frontend design, performance and accessibility for building sites."],keys:["frontend","web","react","css","accessibility"]},
+{id:"news",title:["新聞媒體","新闻媒体","News & media"],why:["採訪寫作、事實核查同內容策略，啱新聞同社交出帖。","采访写作、事实核查和内容策略，适合新闻和社交发帖。","Reporting, fact-checking and content strategy for news and social."],keys:["news","fact","content","social media","journal"]},
+{id:"security",title:["保安","保安","Security"],why:["防禦為主嘅保安檢查，安裝任何技能前都值得先睇。","防御为主的保安检查，安装任何技能前都值得先看。","Defensive security checks worth reading before installing anything."],keys:["security","owasp","vulnerab","audit"]},
+{id:"exam",title:["考試學習","考试学习","Exam study"],why:["零基礎教學、記憶同模擬練習，備考唔使跳步。","零基础教学、记忆和模拟练习，备考不用跳步。","Zero-base teaching, memory aids and mock practice for exams."],keys:["exam","study","flashcard","quiz","tutor"]},
+{id:"daily",title:["日常助理","日常助理","Everyday assistant"],why:["日程、電郵、旅行同生活小事，慳返唔少時間。","日程、电邮、旅行和生活小事，省回不少时间。","Calendar, email, travel and daily-life helpers that save time."],keys:["calendar","email","travel","productivity","notes"]}];
+const CONTENT={
+"zh-Hant":{learn:`<h3>咩係 Skill？</h3><p>Skill 係一份 <code>SKILL.md</code> 文字檔，教 AI 助手一套可重用嘅工作流程：幾時用、點做、點先算做好。格式係 YAML 開頭（name＋description）加 Markdown 指示，唔同助手之間可以互通。</p>
+<h3>點安裝？兩條路</h3><p><b>路一（最簡單）：</b>開技能來源頁，複製成份 <code>SKILL.md</code> 內容，貼俾 Muse，再加一句「以後我問到相關題目就用呢個技能，記住佢」。本站詳情頁嘅「複製安裝指示」已經幫你寫好一句，仲會要求先做安全檢查。</p>
+<p><b>路二（開發者）：</b>用 skills.sh 指令，例如 <code>npx skills add aicodedecode/awesome-muse-skills --skill 技能名</code>，裝去支援嘅編程助手。詳情頁有得一撳複製。</p>
+<h3>安裝前安全檢查清單</h3><ul><li>有冇可疑網絡連線、將資料傳去陌生伺服器？</li><li>有冇讀取私人資料（檔案、電郵、通訊錄）？</li><li>係咪要額外 API Key、付費或綁卡？免費唔綁卡優先。</li><li>有冇安裝腳本要執行？唔好直接跑，先逐行睇清楚。</li><li>授權係咩？引入技能各自保留原授權，商用前要確認。</li><li>唔肯定就唔裝，或者先做本地安全版，只取有用部分。</li></ul>
+<h3>點寫自己嘅 Skill？</h3><p>開一個資料夾，放 <code>SKILL.md</code>：第一行 <code>---</code>，寫 <code>name</code> 同 <code>description</code>（講清幾時觸發），再 <code>---</code>，之後用 Markdown 寫步驟、規則同好例子。寫得越具體，助手跟得越準。先由一個成日重複嘅工作開始，試用幾次再改。</p>`,
+compare:`<p>本站借鑑公開目錄嘅模式（搜尋、分類、一撳複製），但唔抄任何網站嘅設計或文案。</p>
+<table><tr><th>目錄</th><th>強項</th><th>缺口</th><th>本站定位</th></tr>
+<tr><td>Awesome Muse Skills 官網</td><td>3,400+ 技能、全文預覽、一撳複製</td><td>英文介面、單一來源、冇已裝對照</td><td>繁簡英三語、多來源合併、已裝對照</td></tr>
+<tr><td>skills.sh</td><td>指令安裝去多個編程助手</td><td>偏開發者、唔係畀一般用戶瀏覽</td><td>一般模式大字大掣、新手長者都用到</td></tr>
+<tr><td>aitmpl 等模板目錄</td><td>數量多、分類細</td><td>安全標示弱、授權唔清晰</td><td>安全分級標示、逐項標來源同授權</td></tr></table>
+<p>本站缺口（如實講）：技能簡介未逐個翻譯、未逐個深查安全、未有評分同用家評論。呢啲排入之後優化，唔會扮已經做到。</p>`,
+faq:`<h3>呢個站會唔會自動幫我安裝技能？</h3><p>唔會。只做目錄、掃描同標示。安裝要你自己決定，建議先做安全檢查；我哋自己嘅規則係逐個檢查、每日最多裝 3 個、付費或要 Key 嘅唔自動裝。</p>
+<h3>數據幾耐更新一次？</h3><p>每日約 07:45（香港時間）自動掃描各來源，更新總數、新增同移除，結果寫入掃描日誌。來源失敗會如實標示，唔會扮成功。</p>
+<h3>點解簡介係英文？</h3><p>簡介保留原文，避免翻譯走樣；介面、教學同說明有繁／簡／英三語。逐個翻譯簡介係之後優化項目。</p>
+<h3>收藏會唔會上傳？</h3><p>唔會，只存喺你部裝置嘅 localStorage，匯出都係你自己下載檔案。本站冇廣告、冇追蹤、唔需要 AI Key。</p>
+<h3>授權點計？</h3><p>本站程式 MIT 開源、免費任何人可用。目錄入面嘅技能各自保留原授權（原創多數 MIT，引入嘅睇逐項標示），使用前請睇來源頁。</p>`},
+"zh-Hans":{learn:`<h3>什么是 Skill？</h3><p>Skill 是一份 <code>SKILL.md</code> 文字档，教 AI 助手一套可重用的工作流程：何时用、怎样做、怎样才算做好。格式是 YAML 开头（name＋description）加 Markdown 指示，不同助手之间可以互通。</p>
+<h3>怎样安装？两条路</h3><p><b>路一（最简单）：</b>开技能来源页，复制整份 <code>SKILL.md</code> 内容，贴给 Muse，再加一句「以后我问到相关题目就用这个技能，记住它」。本站详情页的「复制安装指示」已帮你写好一句，还会要求先做安全检查。</p>
+<p><b>路二（开发者）：</b>用 skills.sh 指令，例如 <code>npx skills add aicodedecode/awesome-muse-skills --skill 技能名</code>，装到支援的编程助手。详情页可一按复制。</p>
+<h3>安装前安全检查清单</h3><ul><li>有无可疑网络连线、把资料传到陌生服务器？</li><li>有无读取私人资料（文件、电邮、通讯录）？</li><li>是否要额外 API Key、付费或绑卡？免费不绑卡优先。</li><li>有无安装脚本要执行？不要直接跑，先逐行看清。</li><li>授权是什么？引入技能各自保留原授权，商用前要确认。</li><li>不肯定就不装，或先做本地安全版，只取有用部分。</li></ul>
+<h3>怎样写自己的 Skill？</h3><p>开一个文件夹，放 <code>SKILL.md</code>：第一行 <code>---</code>，写 <code>name</code> 和 <code>description</code>（讲清何时触发），再 <code>---</code>，之后用 Markdown 写步骤、规则和好例子。写得越具体，助手跟得越准。先由一个经常重复的工作开始，试用几次再改。</p>`,
+compare:`<p>本站借鉴公开目录的模式（搜索、分类、一按复制），但不抄任何网站的设计或文案。</p>
+<table><tr><th>目录</th><th>强项</th><th>缺口</th><th>本站定位</th></tr>
+<tr><td>Awesome Muse Skills 官网</td><td>3,400+ 技能、全文预览、一按复制</td><td>英文界面、单一来源、没有已装对照</td><td>繁简英三语、多来源合并、已装对照</td></tr>
+<tr><td>skills.sh</td><td>指令安装到多个编程助手</td><td>偏开发者、不是给一般用户浏览</td><td>一般模式大字大按钮、新手长者都能用</td></tr>
+<tr><td>aitmpl 等模板目录</td><td>数量多、分类细</td><td>安全标示弱、授权不清晰</td><td>安全分级标示、逐项标来源和授权</td></tr></table>
+<p>本站缺口（如实讲）：技能简介未逐个翻译、未逐个深查安全、未有评分和用户评论。这些排入之后优化，不会扮已经做到。</p>`,
+faq:`<h3>这个站会不会自动帮我安装技能？</h3><p>不会。只做目录、扫描和标示。安装要你自己决定，建议先做安全检查；我们自己的规则是逐个检查、每日最多装 3 个、付费或要 Key 的不自动装。</p>
+<h3>数据多久更新一次？</h3><p>每日约 07:45（香港时间）自动扫描各来源，更新总数、新增和移除，结果写入扫描日志。来源失败会如实标示，不会扮成功。</p>
+<h3>为何简介是英文？</h3><p>简介保留原文，避免翻译走样；界面、教学和说明有繁／简／英三语。逐个翻译简介是之后优化项目。</p>
+<h3>收藏会不会上传？</h3><p>不会，只存在你装置的 localStorage，导出也是你自己下载文件。本站无广告、无追踪、不需要 AI Key。</p>
+<h3>授权怎样计？</h3><p>本站程式 MIT 开源、免费任何人可用。目录里的技能各自保留原授权（原创多为 MIT，引入的看逐项标示），使用前请看来源页。</p>`},
+"en":{learn:`<h3>What is a skill?</h3><p>A skill is a <code>SKILL.md</code> text file that teaches an AI assistant a reusable workflow: when to use it, what steps to follow, and what good output looks like. It uses YAML frontmatter (name + description) followed by Markdown instructions, so it works across assistants.</p>
+<h3>How to install — two ways</h3><p><b>Way 1 (easiest):</b> open the skill's source page, copy the whole <code>SKILL.md</code>, paste it to Muse and add “use this skill whenever I ask about this topic, and remember it”. The “Copy install prompt” button on each detail page writes this for you and asks for a safety check first.</p>
+<p><b>Way 2 (developers):</b> use the skills.sh CLI, e.g. <code>npx skills add aicodedecode/awesome-muse-skills --skill &lt;name&gt;</code>, to install into supported coding assistants. One-tap copy is on each detail page.</p>
+<h3>Safety checklist before installing</h3><ul><li>Any suspicious network calls sending data to unknown servers?</li><li>Does it read private data (files, email, contacts)?</li><li>Does it need an extra API key, payment or a card? Prefer free, no-card options.</li><li>Is there an install script to run? Never run it blind — read it line by line.</li><li>What is the license? Imported skills keep their own licenses; check before commercial use.</li><li>If unsure, do not install — or make a local safe version taking only the useful parts.</li></ul>
+<h3>Writing your own skill</h3><p>Create a folder with <code>SKILL.md</code>: start with <code>---</code>, write <code>name</code> and <code>description</code> (say clearly when it should trigger), close with <code>---</code>, then write steps, rules and good examples in Markdown. The more specific, the better the assistant follows it. Start with one repeated task, try it a few times, then refine.</p>`,
+compare:`<p>This site borrows the catalog pattern (search, categories, one-tap copy) from public directories without copying any site's design or copy.</p>
+<table><tr><th>Catalog</th><th>Strengths</th><th>Gaps</th><th>Our positioning</th></tr>
+<tr><td>Awesome Muse Skills site</td><td>3,400+ skills, full preview, one-tap copy</td><td>English UI, single source, no installed comparison</td><td>Trilingual UI, multi-source, installed comparison</td></tr>
+<tr><td>skills.sh</td><td>CLI install into many coding assistants</td><td>Developer-focused, not for general browsing</td><td>Simple mode with big text and buttons for beginners and elders</td></tr>
+<tr><td>Template catalogs (e.g. aitmpl)</td><td>Large counts, fine categories</td><td>Weak safety labels, unclear licenses</td><td>Graded safety labels, per-skill source and license</td></tr></table>
+<p>Our gaps, honestly: descriptions are not individually translated, skills are not individually deep-audited, and there are no ratings or reviews yet. These are queued for later — we will not pretend they are done.</p>`,
+faq:`<h3>Will this site install skills for me automatically?</h3><p>No. It only catalogs, scans and labels. Installing is your decision, ideally after a safety check. Our own rule: check each skill, at most 3 installs a day, never auto-install paid or key-requiring skills.</p>
+<h3>How often is the data updated?</h3><p>Automatically every day around 07:45 HKT, updating totals, additions and removals in the scan log. Failed sources are labelled honestly, never faked as success.</p>
+<h3>Why are descriptions in English?</h3><p>Descriptions stay in their original language to avoid mistranslation; the interface, guide and notes are trilingual. Translating every description is a later improvement.</p>
+<h3>Are favorites uploaded?</h3><p>No — they live only in your device's localStorage, and export is a file you download yourself. No ads, no tracking, no AI key needed.</p>
+<h3>How does licensing work?</h3><p>This site's code is MIT open source, free for anyone. Catalog skills keep their own licenses (originals mostly MIT; imports as labelled per skill) — check the source page before use.</p>`}};
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem("skillvault:"+k);return v?JSON.parse(v):d}catch(e){return d}},
+set(k,v){try{localStorage.setItem("skillvault:"+k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get("lang","zh-Hant"), mode=store.get("mode","general");
+let DATA={meta:null,skills:[]}, HISTORY=[], filtered=[], shown=0;
+let favs=new Set(store.get("favs",[]));
+const t=()=>I18N[lang];
+const langIdx=()=>lang==="zh-Hant"?0:lang==="zh-Hans"?1:2;
+const catLabel=c=>(CAT_LABELS[c]||[c,c,c])[langIdx()];
+const keyOf=s=>s.source+"::"+s.name.toLowerCase();
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)}
+async function copyText(txt){try{await navigator.clipboard.writeText(txt);toast(t().copied)}
+catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
+try{document.execCommand("copy");toast(t().copied)}catch(_){toast(t().copyFail)}ta.remove()}}
+
+function applySettings(){
+  document.documentElement.lang=lang;
+  document.body.dataset.mode=mode;
+  document.documentElement.dataset.theme=store.get("theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  document.documentElement.dataset.bigtext=store.get("bigText",false)?"1":"";
+  document.documentElement.dataset.contrast=store.get("contrast",false)?"1":"";
+  document.documentElement.dataset.motion=store.get("reduceMotion",false)?"reduce":"";
+  $("#bigText").checked=!!store.get("bigText",false);
+  $("#contrast").checked=!!store.get("contrast",false);
+  $("#reduceMotion").checked=!!store.get("reduceMotion",false);
+  $$(".lang-btn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+  const mb=$("#modeBtn");mb.textContent=mode==="general"?t().modeAdvanced:t().modeGeneral;
+  mb.setAttribute("aria-pressed",mode==="advanced"?"true":"false");
+  $$("[data-i18n]").forEach(el=>{const v=t()[el.dataset.i18n];if(typeof v==="string")el.textContent=v});
+  $("#heroQ").placeholder=t().searchPh;$("#q").placeholder=t().searchPh;
+  $("#learnBody").innerHTML=CONTENT[lang].learn;
+  $("#compareBody").innerHTML=CONTENT[lang].compare;
+  $("#faqBody").innerHTML=CONTENT[lang].faq;
+}
+function fillSelect(el,values,labelFn){
+  const cur=el.value;
+  el.innerHTML=`<option value="">${esc(t().all)}</option>`+values.map(v=>`<option value="${esc(v)}">${esc(labelFn(v))}</option>`).join("");
+  el.value=cur;
+}
+function buildFilters(){
+  const cats=Object.keys(DATA.meta.categories);
+  fillSelect($("#fCat"),cats,c=>`${catLabel(c)} (${DATA.meta.categories[c]})`);
+  fillSelect($("#fSource"),DATA.meta.sources.map(s=>s.id),id=>{const s=DATA.meta.sources.find(x=>x.id===id);return `${s.label} (${s.count})`});
+  const lics=[...new Set(DATA.skills.map(s=>s.license))].sort();
+  fillSelect($("#fLicense"),lics,v=>v);
+  fillSelect($("#fSafety"),Object.keys(t().safety),v=>t().safety[v]);
+}
+function cardHTML(s){
+  const fav=favs.has(keyOf(s));
+  const isNew=DATA.meta&&!DATA.meta.baseline&&s.first_seen===DATA.meta.date;
+  return `<article class="card"><h3>${esc(s.name)}</h3><p>${esc(s.description||"—")}</p>
+  <div class="tags"><span class="tag">${esc(catLabel(s.category))}</span><span class="tag">${esc(s.repo)}</span>
+  ${s.installed?`<span class="tag gold">${esc(t().installedTag)}</span>`:""}
+  ${s.safety==="caution-keywords"?`<span class="tag warn">${esc(t().cautionTag)}</span>`:""}
+  ${isNew?`<span class="tag gold">${esc(t().newTag)}</span>`:""}</div>
+  <div class="card-actions"><button class="primary" data-detail="${esc(keyOf(s))}">${esc(t().detail)}</button>
+  <button data-fav="${esc(keyOf(s))}" aria-pressed="${fav}">${esc(fav?t().favRemove:t().favAdd)}</button></div></article>`;
+}
+function bindCards(root){
+  root.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>openDetail(b.dataset.detail));
+  root.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.fav;favs.has(k)?favs.delete(k):favs.add(k);
+    store.set("favs",[...favs]);renderAll(false);});
+}
+function applyFilters(){
+  const q=$("#q").value.trim().toLowerCase(),cat=$("#fCat").value,src=$("#fSource").value,
+        lic=$("#fLicense").value,saf=$("#fSafety").value,sort=$("#fSort").value;
+  filtered=DATA.skills.filter(s=>{
+    if(q&&!(s.name+" "+s.description+" "+s.category+" "+s.repo).toLowerCase().includes(q))return false;
+    if(cat&&s.category!==cat)return false;
+    if(mode==="advanced"){
+      if(src&&s.source!==src)return false;
+      if(lic&&s.license!==lic)return false;
+      if(saf&&s.safety!==saf)return false;
+      if($("#fInstalled").checked&&!s.installed)return false;
+      if($("#fFav").checked&&!favs.has(keyOf(s)))return false;
+    }
+    return true;});
+  filtered.sort((a,b)=>sort==="category"?a.category.localeCompare(b.category)||a.name.localeCompare(b.name)
+    :sort==="new"?(b.first_seen||"").localeCompare(a.first_seen||"")||a.name.localeCompare(b.name)
+    :a.name.localeCompare(b.name));
+  shown=0;renderResults();
+}
+function renderResults(){
+  const page=mode==="general"?24:48;
+  shown=Math.min(filtered.length,shown+page);
+  const slice=filtered.slice(0,shown);
+  $("#results").innerHTML=slice.length?slice.map(cardHTML).join(""):`<p class="muted">${esc(t().noResults)}</p>`;
+  bindCards($("#results"));
+  $("#resultInfo").textContent=t().results(filtered.length)+" · "+t().showing(shown,filtered.length);
+  $("#moreBtn").style.display=shown<filtered.length?"":"none";
+}
+function renderStats(){
+  const m=DATA.meta;
+  const stats=[[m.total,t().statTotal],[m.unique_names,t().statUnique],
+    [m.sources.filter(s=>s.status==="ok").length+"/"+m.sources.length,t().statSources],
+    [Object.keys(m.categories).length,t().statCats],[m.installed_count,t().statInstalled],
+    [m.baseline?"—":m.added_today,t().statAdded]];
+  $("#stats").innerHTML=stats.map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  $("#scanInfo").textContent=t().lastScan(m.generated_at.replace("T"," ").slice(0,16))+(m.baseline?" "+t().baseline:"");
+}
+function renderPicks(){
+  $("#pickGroups").innerHTML=PICKS.map(g=>{
+    const seen=new Set(),picks=[];
+    for(const s of DATA.skills){
+      const text=(s.name+" "+s.description).toLowerCase();
+      if(g.keys.some(k=>text.includes(k))&&!seen.has(s.name.toLowerCase())){
+        seen.add(s.name.toLowerCase());picks.push(s);}
+      if(picks.length>=4)break;}
+    return `<div class="pick-group"><h3>${esc(g.title[langIdx()])}</h3>
+    <p class="muted">${esc(t().pickWhy)}${esc(g.why[langIdx()])}</p>
+    <div class="cards">${picks.map(cardHTML).join("")}</div></div>`;}).join("");
+  bindCards($("#pickGroups"));
+}
+function renderCats(){
+  $("#catGrid").innerHTML=Object.entries(DATA.meta.categories).map(([c,n])=>
+    `<button class="cat-btn" data-cat="${esc(c)}"><b>${esc(catLabel(c))}</b><span>${esc(c)} · ${n}</span></button>`).join("");
+  $$("#catGrid .cat-btn").forEach(b=>b.onclick=()=>{
+    $("#fCat").value=b.dataset.cat;applyFilters();
+    document.getElementById("catalog").scrollIntoView({behavior:"smooth"});});
+}
+function renderSources(){
+  $("#sourceGrid").innerHTML=DATA.meta.sources.map(s=>`<article class="card"><h3>${esc(s.label)}</h3>
+    <p>${esc(s.repo)}<br>${esc(t().srcCount(s.count))} · ${esc(s.status==="ok"?t().srcOk:t().srcFail+(s.error?": "+s.error:""))}<br>
+    ${esc(t().srcLicense)}: ${esc(s.license)}<br>${esc(t().srcReview)}: ${esc(t().safety[s.review]||s.review)}</p>
+    ${s.repo!=="local"?`<div class="card-actions"><a href="https://github.com/${esc(s.repo)}" target="_blank" rel="noopener"><button type="button">${esc(t().openSource)}</button></a></div>`:""}
+    </article>`).join("");
+}
+function renderInstalled(){
+  const local=DATA.skills.filter(s=>s.source==="local-installed");
+  $("#installedInfo").textContent=t().installedInfo(local.length);
+  $("#installedGrid").innerHTML=local.map(cardHTML).join("");
+  bindCards($("#installedGrid"));
+}
+function renderLog(){
+  if(!HISTORY.length){$("#logBody").innerHTML="";return}
+  const rows=[...HISTORY].reverse().slice(0,14).map(h=>`<tr><td>${esc(h.date)}${h.baseline?" ("+esc(t().baselineTag)+")":""}</td>
+    <td>${h.total}</td><td>${h.baseline?"—":h.added}</td><td>${h.baseline?"—":h.removed}</td>
+    <td>${h.sources.map(s=>`${esc(s.id)}: ${s.status==="ok"?s.count:esc(t().srcFail)}`).join("<br>")}</td></tr>`).join("");
+  $("#logBody").innerHTML=`<div class="table-wrap"><table><tr><th>${esc(t().logDate)}</th><th>${esc(t().logTotal)}</th>
+    <th>${esc(t().logAdded)}</th><th>${esc(t().logRemoved)}</th><th>${esc(t().logSources)}</th></tr>${rows}</table></div>`;
+}
+function renderFavs(){
+  const list=DATA.skills.filter(s=>favs.has(keyOf(s)));
+  $("#favGrid").innerHTML=list.length?list.map(cardHTML).join(""):`<p class="muted">${esc(t().noFav)}</p>`;
+  bindCards($("#favGrid"));
+}
+function openDetail(k){
+  const s=DATA.skills.find(x=>keyOf(x)===k);if(!s)return;
+  const src=DATA.meta.sources.find(x=>x.id===s.source);
+  const npx=s.repo&&s.repo!=="local"?`npx skills add ${s.repo} --skill ${s.name}`:"";
+  $("#dBody").innerHTML=`<h3 id="dName">${esc(s.name)}</h3><p>${esc(s.description||"—")}</p>
+  <div class="tags"><span class="tag">${esc(catLabel(s.category))}</span>
+  ${s.installed?`<span class="tag gold">${esc(t().installedTag)}</span>`:""}
+  <span class="tag${s.safety==="caution-keywords"?" warn":""}">${esc(t().safety[s.safety]||s.safety)}</span></div>
+  <table>
+  <tr><th>${esc(t().dSource)}</th><td>${esc(src?src.label:s.source)} (${esc(s.repo)})</td></tr>
+  <tr><th>${esc(t().dAuthor)}</th><td>${esc(s.author)}</td></tr>
+  <tr><th>${esc(t().dLicense)}</th><td>${esc(s.license)}</td></tr>
+  <tr><th>${esc(t().dCategory)}</th><td>${esc(catLabel(s.category))} (${esc(s.category)})</td></tr>
+  <tr><th>${esc(t().dSafety)}</th><td>${esc(t().safety[s.safety]||s.safety)}${s.caution&&s.caution.length?" — "+esc(s.caution.join(", ")):""}</td></tr>
+  <tr><th>${esc(t().dFirstSeen)}</th><td>${esc(s.first_seen||"")}</td></tr></table>
+  <p class="muted">${esc(t().safetyNote)}</p>
+  <div class="row"><button class="primary" id="dCopyPrompt">${esc(t().copyPrompt)}</button>
+  ${npx?`<button id="dCopyNpx">${esc(t().copyNpx)}</button>`:""}
+  ${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(t().openSource)}</a>`:""}
+  <button id="dFav">${esc(favs.has(k)?t().favRemove:t().favAdd)}</button></div>`;
+  $("#dCopyPrompt").onclick=()=>copyText(t().installPrompt(s));
+  const nb=$("#dCopyNpx");if(nb)nb.onclick=()=>copyText(npx);
+  $("#dFav").onclick=()=>{favs.has(k)?favs.delete(k):favs.add(k);store.set("favs",[...favs]);renderAll(false);openDetail(k)};
+  const d=$("#detail");if(!d.open)d.showModal();
+}
+function renderAll(refilter=true){
+  applySettings();
+  if(!DATA.meta)return;
+  buildFilters();renderStats();renderPicks();renderCats();renderSources();
+  renderInstalled();renderLog();renderFavs();
+  if(refilter)applyFilters();else{const keep=shown;shown=0;renderResults();while(shown<keep&&shown<filtered.length)renderResults()}
+}
+async function load(){
+  $("#resultInfo").textContent=t().loading;
+  try{
+    const [d,h]=await Promise.all([
+      fetch("data/skills.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),
+      fetch("data/history.json").then(r=>r.ok?r.json():[]).catch(()=>[])]);
+    DATA=d;HISTORY=h;renderAll();
+  }catch(e){$("#resultInfo").textContent=t().loadFail}
+}
+$$(".lang-btn").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;store.set("lang",lang);renderAll()});
+$("#modeBtn").onclick=()=>{mode=mode==="general"?"advanced":"general";store.set("mode",mode);renderAll()};
+$("#themeBtn").onclick=()=>{const cur=document.documentElement.dataset.theme;
+  store.set("theme",cur==="dark"?"light":"dark");applySettings()};
+["bigText","contrast","reduceMotion"].forEach(id=>$("#"+id).onchange=e=>{store.set(id,e.target.checked);applySettings()});
+let debounce;$("#q").addEventListener("input",()=>{clearTimeout(debounce);debounce=setTimeout(applyFilters,180)});
+["fCat","fSource","fLicense","fSafety","fSort","fInstalled","fFav"].forEach(id=>$("#"+id).addEventListener("change",applyFilters));
+$("#moreBtn").onclick=renderResults;
+$("#heroSearch").addEventListener("submit",e=>{e.preventDefault();$("#q").value=$("#heroQ").value;applyFilters();
+  document.getElementById("catalog").scrollIntoView({behavior:"smooth"})});
+$("#dClose").onclick=()=>$("#detail").close();
+$("#exportBtn").onclick=()=>{
+  const list=DATA.skills.filter(s=>favs.has(keyOf(s))).map(s=>({name:s.name,source:s.source,repo:s.repo,license:s.license,url:s.url}));
+  const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),favorites:list},null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="skillvault-favorites.json";a.click();
+  URL.revokeObjectURL(a.href);toast(t().exported)};
+applySettings();load();
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").then(reg=>{
+    reg.addEventListener("updatefound",()=>{const w=reg.installing;
+      w&&w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller){
+        const el=$("#toast");el.textContent=t().updateReady;el.classList.add("show");
+        el.onclick=()=>location.reload();setTimeout(()=>el.classList.remove("show"),8000)}})});}).catch(()=>{});
+}
