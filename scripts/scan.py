@@ -198,17 +198,26 @@ def main():
                                   "review": src["review"], "error": "",
                                   "seconds": round(time.time() - started, 1)})
             print(f"OK {src['id']}: {len(kept)}")
-        except urllib.error.HTTPError as e:
-            msg = f"HTTP {e.code}" + (" rate-limited, stopped this source" if e.code in (403, 429) else "")
+        except Exception as e:
+            if isinstance(e, urllib.error.HTTPError):
+                msg = f"HTTP {e.code}" + (" rate-limited, stopped this source" if e.code in (403, 429) else "")
+            else:
+                msg = str(e)[:200]
+            # A failed source is unknown, not empty: carry over its previous
+            # entries so a rate limit never wipes the catalog or fakes removals.
+            carried = [dict(s) for (sid, _), s in prev.items() if sid == src["id"]]
+            for s in carried:
+                s.pop("first_seen", None)
+                s["installed"] = norm_name(s["name"]) in local_names
+                s["safety"], s["caution"] = safety_flags(
+                    s["name"], s["description"], src["review"], s["installed"])
+            all_skills.extend(carried)
+            if carried:
+                msg += f"; kept previous {len(carried)} entries"
             source_status.append({"id": src["id"], "label": src["label"], "repo": src["repo"],
-                                  "count": 0, "status": "failed", "license": "—",
+                                  "count": len(carried), "status": "failed", "license": "—",
                                   "review": src["review"], "error": msg})
             print(f"FAIL {src['id']}: {msg}", file=sys.stderr)
-        except Exception as e:
-            source_status.append({"id": src["id"], "label": src["label"], "repo": src["repo"],
-                                  "count": 0, "status": "failed", "license": "—",
-                                  "review": src["review"], "error": str(e)[:200]})
-            print(f"FAIL {src['id']}: {e}", file=sys.stderr)
     # first_seen + diff
     added = removed = 0
     current_keys = set()

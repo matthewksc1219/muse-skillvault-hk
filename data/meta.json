@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-24T20:37:37+08:00",
- "date": "2026-12-24",
- "baseline": true,
- "total": 4886,
- "unique_names": 3711,
+ "generated_at": "2026-12-25T07:56:36+08:00",
+ "date": "2026-12-25",
+ "baseline": false,
+ "total": 4891,
+ "unique_names": 3716,
  "categories": {
   "development": 645,
   "general": 461,
@@ -14,8 +14,8 @@
   "data": 242,
   "web-development": 237,
   "ai-agents": 233,
-  "utilities": 197,
-  "scientific": 173,
+  "utilities": 199,
+  "scientific": 174,
   "business": 157,
   "media": 129,
   "writing": 127,
@@ -24,12 +24,12 @@
   "testing": 106,
   "mobile": 95,
   "video": 90,
+  "education": 76,
   "marketing": 76,
   "devops": 76,
-  "education": 75,
   "dev-tools": 61,
   "creative-design": 57,
-  "media-news": 38,
+  "media-news": 39,
   "enterprise-communication": 33,
   "agency-delivery": 24,
   "career": 21,
@@ -75,7 +75,7 @@
    "id": "local-installed",
    "label": "我哋已裝（本地自訂）",
    "repo": "local",
-   "count": 40,
+   "count": 45,
    "status": "ok",
    "license": "Local",
    "review": "installed-local",
@@ -90,7 +90,7 @@
    "license": "Per skill",
    "review": "source-curated",
    "error": "",
-   "seconds": 0.5
+   "seconds": 1.0
   },
   {
    "id": "awesome-muse-imports",
@@ -101,29 +101,27 @@
    "license": "Per skill",
    "review": "source-claimed-scanned",
    "error": "",
-   "seconds": 1.0
+   "seconds": 1.9
   },
   {
    "id": "anthropics-skills",
    "label": "Anthropic Skills",
    "repo": "anthropics/skills",
    "count": 20,
-   "status": "ok",
-   "license": "See source",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 2.9
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 20 entries"
   },
   {
    "id": "vercel-agent-skills",
    "label": "Vercel Agent Skills",
    "repo": "vercel-labs/agent-skills",
    "count": 9,
-   "status": "ok",
-   "license": "See source",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 2.1
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 9 entries"
   },
   {
    "id": "openai-skills",
@@ -134,65 +132,60 @@
    "license": "See source",
    "review": "not-deep-checked",
    "error": "",
-   "seconds": 6.7
+   "seconds": 5.3
   },
   {
    "id": "microsoft-skills",
    "label": "Microsoft Skills",
    "repo": "microsoft/skills",
    "count": 214,
-   "status": "ok",
-   "license": "MIT",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 21.6
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 214 entries"
   },
   {
    "id": "gemini-skills",
    "label": "Google Gemini Skills",
    "repo": "google-gemini/gemini-skills",
    "count": 6,
-   "status": "ok",
-   "license": "Apache-2.0",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 3.0
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 6 entries"
   },
   {
    "id": "huggingface-skills",
    "label": "Hugging Face Skills",
    "repo": "huggingface/skills",
    "count": 23,
-   "status": "ok",
-   "license": "Apache-2.0",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 4.3
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 23 entries"
   },
   {
    "id": "claude-code-templates",
    "label": "Claude Code Templates",
    "repo": "davila7/claude-code-templates",
    "count": 914,
-   "status": "ok",
-   "license": "MIT",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 86.7
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 914 entries"
   },
   {
    "id": "harshsinghmp-skills",
    "label": "Harsh Singh Skills Hub",
    "repo": "harshsinghmp/skills",
    "count": 265,
-   "status": "ok",
-   "license": "MIT",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 19.6
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 265 entries"
   }
  ],
- "added_today": 0,
+ "added_today": 5,
  "removed_today": 0,
- "installed_count": 40
+ "installed_count": 45
 }
