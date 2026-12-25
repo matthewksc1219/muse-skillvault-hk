@@ -148,5 +148,80 @@
     "error": "HTTP 403 rate-limited, stopped this source; kept previous 265 entries"
    }
   ]
+ },
+ {
+  "date": "2026-12-26",
+  "total": 4905,
+  "baseline": false,
+  "added": 14,
+  "removed": 0,
+  "sources": [
+   {
+    "id": "local-installed",
+    "count": 59,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "awesome-muse-originals",
+    "count": 907,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "awesome-muse-imports",
+    "count": 2445,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "anthropics-skills",
+    "count": 20,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 20 entries"
+   },
+   {
+    "id": "vercel-agent-skills",
+    "count": 9,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 9 entries"
+   },
+   {
+    "id": "openai-skills",
+    "count": 43,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 43 entries"
+   },
+   {
+    "id": "microsoft-skills",
+    "count": 214,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 214 entries"
+   },
+   {
+    "id": "gemini-skills",
+    "count": 6,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 6 entries"
+   },
+   {
+    "id": "huggingface-skills",
+    "count": 23,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 23 entries"
+   },
+   {
+    "id": "claude-code-templates",
+    "count": 914,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 914 entries"
+   },
+   {
+    "id": "harshsinghmp-skills",
+    "count": 265,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 265 entries"
+   }
+  ]
  }
 ]
