@@ -19,9 +19,9 @@ detail:"詳情",favAdd:"☆ 收藏",favRemove:"★ 已收藏",installedTag:"已�
 statTotal:"技能總數",statUnique:"不重複名稱",statSources:"掃描來源",statCats:"分類",statInstalled:"我哋已裝",statAdded:"今日新增",
 lastScan:t=>`最後掃描 ${t} HKT`,baseline:"· 今日基準日，新增/移除聽日開始計",
 srcCount:n=>`${fmtNum(n)} 個技能`,srcOk:"掃描成功",srcFail:"掃描失敗",srcLicense:"授權",srcReview:"標示級別",
-installedInfo:n=>`本地已裝 ${n} 個自訂技能；目錄入面同名嘅會標示「已裝」。`,
+installedInfo:(n,pub)=>`本地已裝 ${n} 個自訂技能，其中 ${pub} 個已公開 GitHub（卡片有連結）；目錄入面同名嘅會標示「已裝」。`,
 dSource:"來源",dAuthor:"作者",dLicense:"授權",dCategory:"分類",dSafety:"安全標示",dFirstSeen:"首次掃描到",
-copyPrompt:"複製安裝指示（貼俾 Muse）",copyNpx:"複製 npx 指令",openSource:"開來源頁",copied:"已複製，去貼上啦",copyFail:"複製失敗，請手動選取文字。",
+copyPrompt:"複製安裝指示（貼俾 Muse）",copyNpx:"複製 npx 指令",openSource:"開來源頁",openRepo:"開 GitHub 倉庫",publicTag:"已公開 GitHub",heroIndex:"我哋公開 Skills 總索引",installedIndex:"睇公開 Skills 總索引（GitHub）",copied:"已複製，去貼上啦",copyFail:"複製失敗，請手動選取文字。",
 safetyNote:"安裝前提醒：先開來源頁睇完整 SKILL.md，檢查有冇可疑網絡連線、讀私人資料、要額外 API Key 或安裝腳本；唔肯定就唔好裝。",
 installPrompt:s=>`請先幫我檢查呢個技能安唔安全（可疑網絡連線／私人資料／額外 API Key／安裝腳本），檢查通過先安裝，唔好直接執行任何腳本：${s.name}（來源：${s.repo} ${s.url||""}）。簡介原文：${s.description}`,
 safety:{"installed-local":"已裝本地版","source-curated":"來源策展（未逐個深查）","source-claimed-scanned":"來源標示已掃描（未逐個深查）","caution-keywords":"需留意關鍵字","not-deep-checked":"未逐個深查"},
@@ -47,9 +47,9 @@ detail:"详情",favAdd:"☆ 收藏",favRemove:"★ 已收藏",installedTag:"已�
 statTotal:"技能总数",statUnique:"不重复名称",statSources:"扫描来源",statCats:"分类",statInstalled:"我们已装",statAdded:"今日新增",
 lastScan:t=>`最后扫描 ${t} HKT`,baseline:"· 今日基准日，新增/移除明天开始计",
 srcCount:n=>`${fmtNum(n)} 个技能`,srcOk:"扫描成功",srcFail:"扫描失败",srcLicense:"授权",srcReview:"标示级别",
-installedInfo:n=>`本地已装 ${n} 个自订技能；目录里同名的会标示「已装」。`,
+installedInfo:(n,pub)=>`本地已装 ${n} 个自订技能，其中 ${pub} 个已公开 GitHub（卡片有链接）；目录里同名的会标示「已装」。`,
 dSource:"来源",dAuthor:"作者",dLicense:"授权",dCategory:"分类",dSafety:"安全标示",dFirstSeen:"首次扫描到",
-copyPrompt:"复制安装指示（贴给 Muse）",copyNpx:"复制 npx 指令",openSource:"开来源页",copied:"已复制，去贴上吧",copyFail:"复制失败，请手动选取文字。",
+copyPrompt:"复制安装指示（贴给 Muse）",copyNpx:"复制 npx 指令",openSource:"开来源页",openRepo:"打开 GitHub 仓库",publicTag:"已公开 GitHub",heroIndex:"我们公开 Skills 总索引",installedIndex:"看公开 Skills 总索引（GitHub）",copied:"已复制，去贴上吧",copyFail:"复制失败，请手动选取文字。",
 safetyNote:"安装前提醒：先开来源页看完整 SKILL.md，检查有无可疑网络连线、读私人资料、要额外 API Key 或安装脚本；不肯定就不要装。",
 installPrompt:s=>`请先帮我检查这个技能是否安全（可疑网络连线／私人资料／额外 API Key／安装脚本），检查通过才安装，不要直接执行任何脚本：${s.name}（来源：${s.repo} ${s.url||""}）。简介原文：${s.description}`,
 safety:{"installed-local":"已装本地版","source-curated":"来源策展（未逐个深查）","source-claimed-scanned":"来源标示已扫描（未逐个深查）","caution-keywords":"需留意关键词","not-deep-checked":"未逐个深查"},
@@ -75,9 +75,9 @@ detail:"Details",favAdd:"☆ Favorite",favRemove:"★ Favorited",installedTag:"I
 statTotal:"Total skills",statUnique:"Unique names",statSources:"Sources scanned",statCats:"Categories",statInstalled:"Installed here",statAdded:"Added today",
 lastScan:t=>`Last scan ${t} HKT`,baseline:"· baseline day; changes counted from tomorrow",
 srcCount:n=>`${fmtNum(n)} skills`,srcOk:"Scan OK",srcFail:"Scan failed",srcLicense:"License",srcReview:"Label level",
-installedInfo:n=>`${n} custom skills installed locally; same-name catalog entries are marked “Installed”.`,
+installedInfo:(n,pub)=>`${n} custom skills installed locally, ${pub} of them public on GitHub (linked on their cards); same-name catalog entries are marked “Installed”.`,
 dSource:"Source",dAuthor:"Author",dLicense:"License",dCategory:"Category",dSafety:"Safety label",dFirstSeen:"First seen",
-copyPrompt:"Copy install prompt (paste to Muse)",copyNpx:"Copy npx command",openSource:"Open source page",copied:"Copied — ready to paste",copyFail:"Copy failed; please select the text manually.",
+copyPrompt:"Copy install prompt (paste to Muse)",copyNpx:"Copy npx command",openSource:"Open source page",openRepo:"Open GitHub repo",publicTag:"Public on GitHub",heroIndex:"Our public skills index",installedIndex:"View the public skills index (GitHub)",copied:"Copied — ready to paste",copyFail:"Copy failed; please select the text manually.",
 safetyNote:"Before installing: open the source page, read the full SKILL.md, and check for suspicious network calls, private-data access, extra API keys or install scripts. If unsure, do not install.",
 installPrompt:s=>`Please first check whether this skill is safe (suspicious network calls / private data / extra API keys / install scripts); install only if it passes, and do not run any scripts directly: ${s.name} (source: ${s.repo} ${s.url||""}). Original description: ${s.description}`,
 safety:{"installed-local":"Installed local version","source-curated":"Source-curated (not deep-checked)","source-claimed-scanned":"Source claims scanned (not deep-checked)","caution-keywords":"Caution keywords","not-deep-checked":"Not deep-checked"},
@@ -228,9 +228,10 @@ function cardHTML(s){
   <h3>${esc(s.name)}</h3><p>${esc(s.description||"—")}</p>
   <div class="tags"><span class="tag">${esc(s.repo==="local"?t().localTag:s.repo)}</span>${s.license&&s.license.toLowerCase()!==String(s.repo).toLowerCase()?`<span class="tag">${esc(s.license)}</span>`:""}
   ${s.installed?`<span class="tag gold">${esc(t().installedTag)}</span>`:""}
+  ${s.publicUrl?`<span class="tag gold">${esc(t().publicTag)}</span>`:""}
   ${isNew?`<span class="tag gold">${esc(t().newTag)}</span>`:""}</div>
   <div class="card-actions"><button class="primary" data-detail="${esc(keyOf(s))}">${esc(t().detail)}</button>
-  <button data-fav="${esc(keyOf(s))}" aria-pressed="${fav}">${esc(fav?t().favRemove:t().favAdd)}</button></div></article>`;
+  <button data-fav="${esc(keyOf(s))}" aria-pressed="${fav}">${esc(fav?t().favRemove:t().favAdd)}</button>${s.publicUrl?`<a href="${esc(s.publicUrl)}" target="_blank" rel="noopener"><button type="button">${esc(t().openRepo)}</button></a>`:""}</div></article>`;
 }
 function bindCards(root){
   root.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>openDetail(b.dataset.detail));
@@ -319,7 +320,7 @@ function renderSources(){
 }
 function renderInstalled(){
   const local=DATA.skills.filter(s=>s.source==="local-installed");
-  $("#installedInfo").textContent=t().installedInfo(local.length);
+  $("#installedInfo").textContent=t().installedInfo(local.length,local.filter(x=>x.publicUrl).length);
   $("#installedGrid").innerHTML=local.map(cardHTML).join("");
   bindCards($("#installedGrid"));
 }
@@ -339,7 +340,7 @@ function renderFavs(){
 function openDetail(k){
   const s=DATA.skills.find(x=>keyOf(x)===k);if(!s)return;
   const src=DATA.meta.sources.find(x=>x.id===s.source);
-  const npx=s.repo&&s.repo!=="local"?`npx skills add ${s.repo} --skill ${s.name}`:"";
+  const npx=s.publicUrl?`npx skills add ${s.publicUrl.replace("https://github.com/","")} --skill ${s.name.replace(/_/g,"-")}`:s.repo&&s.repo!=="local"?`npx skills add ${s.repo} --skill ${s.name}`:"";
   const calloutCls=s.safety==="caution-keywords"?"warn":s.safety==="installed-local"?"ok":"";
   $("#dBody").innerHTML=`<div class="d-head"><span class="card-cat">${esc(catLabel(s.category))} · ${esc(s.repo==="local"?t().localTag:s.repo)}</span>
   <h3 id="dName">${esc(s.name)}</h3><p>${esc(s.description||"—")}</p></div>
@@ -357,7 +358,7 @@ function openDetail(k){
   <div class="safety-callout ${calloutCls}">${esc(t().safetyNote)}</div>
   <div class="row"><button class="primary" id="dCopyPrompt">${esc(t().copyPrompt)}</button>
   ${npx?`<button id="dCopyNpx">${esc(t().copyNpx)}</button>`:""}
-  ${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(t().openSource)}</a>`:""}
+  ${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.publicUrl?t().openRepo:t().openSource)}</a>`:""}
   <button id="dFav">${esc(favs.has(k)?t().favRemove:t().favAdd)}</button></div></div>`;
   $("#dCopyPrompt").onclick=()=>copyText(t().installPrompt(s));
   const nb=$("#dCopyNpx");if(nb)nb.onclick=()=>copyText(npx);
@@ -374,9 +375,18 @@ function renderAll(refilter=true){
 async function load(){
   $("#resultInfo").textContent=t().loading;
   try{
-    const [d,h]=await Promise.all([
+    const [d,h,pub]=await Promise.all([
       fetch("data/skills.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),
-      fetch("data/history.json").then(r=>r.ok?r.json():[]).catch(()=>[])]);
+      fetch("data/history.json").then(r=>r.ok?r.json():[]).catch(()=>[]),
+      fetch("data/public-repos.json").then(r=>r.ok?r.json():null).catch(()=>null)]);
+    // Public-repo links live in data/public-repos.json, maintained separately
+    // from the daily scan (scan.py never writes it), so reruns keep the links.
+    const repos=(pub&&pub.repos)||{};
+    for(const sk of d.skills){
+      if(sk.source!=="local-installed")continue;
+      const url=repos[sk.name.replace(/_/g,"-")];
+      if(url){sk.publicUrl=url;sk.url=url;}
+    }
     DATA=d;HISTORY=h;renderAll();
   }catch(e){$("#resultInfo").textContent=t().loadFail}
 }

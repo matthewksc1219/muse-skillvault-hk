@@ -1,6 +1,6 @@
-const CACHE = "skillvault-v1.3.0";
+const CACHE = "skillvault-v1.3.1";
 const SHELL = ["./", "index.html", "assets/style.css", "assets/app.js",
-  "manifest.webmanifest", "icons/icon.svg", "data/skills.json", "data/history.json"];
+  "manifest.webmanifest", "icons/icon.svg", "data/skills.json", "data/history.json", "data/public-repos.json"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
