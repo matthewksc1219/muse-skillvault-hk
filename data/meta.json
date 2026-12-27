@@ -1,74 +1,103 @@
 {
- "generated_at": "2026-12-27T07:54:26+08:00",
+ "generated_at": "2026-12-27T17:21:52+08:00",
  "date": "2026-12-27",
  "baseline": false,
- "total": 4916,
- "unique_names": 3739,
+ "total": 7234,
+ "unique_names": 6048,
  "categories": {
-  "development": 636,
+  "development": 1073,
+  "utilities": 988,
+  "ai-research": 710,
+  "web-development": 461,
   "general": 461,
-  "ai-research": 284,
-  "design": 283,
-  "productivity": 272,
-  "security": 245,
+  "productivity": 344,
+  "security": 299,
+  "design": 285,
   "data": 242,
-  "utilities": 239,
-  "web-development": 233,
   "ai-agents": 233,
-  "scientific": 178,
+  "scientific": 205,
+  "video": 188,
+  "business-marketing": 186,
   "business": 157,
-  "media": 129,
-  "writing": 127,
+  "media": 133,
+  "writing": 128,
   "web-dev": 122,
-  "business-marketing": 118,
-  "testing": 106,
-  "mobile": 95,
-  "video": 91,
+  "education": 113,
+  "creative-design": 110,
+  "testing": 105,
+  "mobile": 93,
+  "media-news": 76,
   "marketing": 76,
   "devops": 76,
-  "education": 71,
-  "creative-design": 64,
-  "dev-tools": 61,
-  "media-news": 36,
-  "enterprise-communication": 33,
-  "agency-delivery": 22,
+  "dev-tools": 60,
+  "enterprise-communication": 34,
+  "everyday-assistant": 33,
+  "agency-delivery": 23,
+  "workflow-automation": 22,
   "career": 21,
-  "workflow-automation": 20,
   "document-processing": 18,
-  "everyday-assistant": 17,
   "unit-testing": 14,
   "database": 13,
   "railway": 12,
   "curviate": 9,
   "e2e-testing": 9,
+  "ai-maestro": 7,
   "bdd-testing": 7,
-  "ai-maestro": 6,
   "sentry": 6,
   "operations": 6,
   "pocketbase": 6,
   "quality-review": 6,
+  "muse": 5,
   "doordash": 5,
   "web-data": 5,
   "mobile-testing": 5,
   "frontend": 5,
   "reflection-maintenance": 5,
-  "context-orchestration": 4,
-  "core-engine": 4,
+  "context-orchestration": 5,
   "git": 3,
   "granular-workflow-bundle": 3,
   "framework": 3,
+  "core-engine": 3,
+  "sports": 2,
   "workflow-bundle": 2,
   "design-interface": 2,
-  "muse": 1,
+  "audio": 1,
+  "genealogy": 1,
   "analytics": 1,
-  "sports": 1,
   "open-banking-io": 1,
+  "research": 1,
   "engineering / code quality": 1,
   "backend": 1,
   "cloud-testing": 1,
   "tech": 1,
   "test-automation": 1,
   "visual-testing": 1
+ },
+ "platforms": {
+  "universal": 5865,
+  "claude": 2278,
+  "copilot": 2257,
+  "cursor": 1600,
+  "gemini": 1349,
+  "opencode": 1343,
+  "windsurf": 1343,
+  "muse": 1019,
+  "codex": 890,
+  "microsoft": 214,
+  "huggingface": 23,
+  "vercel": 9
+ },
+ "formats": {
+  "skill-md": 6284,
+  "mcp-server": 496,
+  "cursor-rules": 257,
+  "copilot-instructions": 197
+ },
+ "kinds": {
+  "skill": 6284,
+  "mcp": 496,
+  "rule": 257,
+  "instruction": 197
  },
  "sources": [
   {
@@ -85,23 +114,23 @@
    "id": "awesome-muse-originals",
    "label": "Awesome Muse Skills（原創）",
    "repo": "aicodedecode/awesome-muse-skills",
-   "count": 907,
+   "count": 950,
    "status": "ok",
    "license": "Per skill",
    "review": "source-curated",
    "error": "",
-   "seconds": 1.6
+   "seconds": 0.9
   },
   {
    "id": "awesome-muse-imports",
    "label": "Awesome Muse Skills（精選引入）",
    "repo": "aicodedecode/awesome-muse-skills",
-   "count": 2445,
+   "count": 2420,
    "status": "ok",
    "license": "Per skill",
    "review": "source-claimed-scanned",
    "error": "",
-   "seconds": 1.7
+   "seconds": 1.1
   },
   {
    "id": "anthropics-skills",
@@ -112,7 +141,7 @@
    "license": "See source",
    "review": "not-deep-checked",
    "error": "",
-   "seconds": 5.8
+   "seconds": 3.7
   },
   {
    "id": "vercel-agent-skills",
@@ -123,7 +152,7 @@
    "license": "See source",
    "review": "not-deep-checked",
    "error": "",
-   "seconds": 4.1
+   "seconds": 2.8
   },
   {
    "id": "openai-skills",
@@ -134,7 +163,7 @@
    "license": "See source",
    "review": "not-deep-checked",
    "error": "",
-   "seconds": 7.4
+   "seconds": 5.8
   },
   {
    "id": "microsoft-skills",
@@ -145,17 +174,18 @@
    "license": "MIT",
    "review": "not-deep-checked",
    "error": "",
-   "seconds": 19.3
+   "seconds": 19.8
   },
   {
    "id": "gemini-skills",
    "label": "Google Gemini Skills",
    "repo": "google-gemini/gemini-skills",
    "count": 6,
-   "status": "failed",
-   "license": "—",
+   "status": "ok",
+   "license": "Apache-2.0",
    "review": "not-deep-checked",
-   "error": "HTTP 403 rate-limited, stopped this source; kept previous 6 entries"
+   "error": "",
+   "seconds": 3.8
   },
   {
    "id": "huggingface-skills",
@@ -166,7 +196,7 @@
    "license": "Apache-2.0",
    "review": "not-deep-checked",
    "error": "",
-   "seconds": 4.5
+   "seconds": 5.3
   },
   {
    "id": "claude-code-templates",
@@ -177,7 +207,7 @@
    "license": "MIT",
    "review": "not-deep-checked",
    "error": "",
-   "seconds": 75.2
+   "seconds": 75.0
   },
   {
    "id": "harshsinghmp-skills",
@@ -188,10 +218,65 @@
    "license": "MIT",
    "review": "not-deep-checked",
    "error": "",
-   "seconds": 23.3
+   "seconds": 23.5
+  },
+  {
+   "id": "voltagent-awesome",
+   "label": "VoltAgent Awesome Agent Skills（跨平台清單）",
+   "repo": "VoltAgent/awesome-agent-skills",
+   "count": 847,
+   "status": "ok",
+   "license": "Per skill",
+   "review": "not-deep-checked",
+   "error": "",
+   "seconds": 1.0
+  },
+  {
+   "id": "github-awesome-copilot",
+   "label": "GitHub Awesome Copilot（Skills＋Instructions）",
+   "repo": "github/awesome-copilot",
+   "count": 700,
+   "status": "ok",
+   "license": "MIT",
+   "review": "not-deep-checked",
+   "error": "",
+   "seconds": 56.5
+  },
+  {
+   "id": "awesome-cursorrules",
+   "label": "Awesome Cursor Rules",
+   "repo": "PatrickJS/awesome-cursorrules",
+   "count": 257,
+   "status": "ok",
+   "license": "CC0-1.0",
+   "review": "not-deep-checked",
+   "error": "",
+   "seconds": 21.0
+  },
+  {
+   "id": "mcp-registry",
+   "label": "官方 MCP Registry（最近發布首 500）",
+   "repo": "modelcontextprotocol/registry",
+   "count": 489,
+   "status": "ok",
+   "license": "Per skill",
+   "review": "not-deep-checked",
+   "error": "",
+   "seconds": 8.7
+  },
+  {
+   "id": "mcp-reference",
+   "label": "官方 MCP Reference Servers",
+   "repo": "modelcontextprotocol/servers",
+   "count": 7,
+   "status": "ok",
+   "license": "Per skill",
+   "review": "not-deep-checked",
+   "error": "",
+   "seconds": 5.2
   }
  ],
- "added_today": 13,
- "removed_today": 2,
+ "added_today": 2346,
+ "removed_today": 28,
  "installed_count": 69
 }
