@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SkillVault HK daily scanner.
+"""AgentVault HK daily scanner (技能寶庫 SkillVault zone).
 
 Reads ONLY metadata: upstream JSON indexes, GitHub repo trees, and the
 YAML frontmatter (name/description) at the top of SKILL.md files.
@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 HKT = timezone(timedelta(hours=8))
-UA = {"User-Agent": "SkillVaultHK-scanner/1.0 (metadata only)"}
+UA = {"User-Agent": "AgentVaultHK-scanner/1.4 (metadata only)"}
 CAUTION = ["api key", "apikey", "password", "credential", "secret token",
            "private key", "shell command", "execute code", "run scripts",
            "install script", "download and run", "bypass", "scraping",
@@ -66,6 +66,63 @@ def safety_flags(name, desc, review, installed):
 def norm_name(n):
     return re.sub(r"[^a-z0-9]+", "-", (n or "").lower()).strip("-")
 
+# v1.4 three-axis classification: platforms[] / format / compatibility / kind.
+# Judged from source, path and frontmatter only. Unknown stays "unverified";
+# sharing the SKILL.md format never proves every platform can run a skill.
+SOURCE_CLASS = {
+    "local-installed": (["muse", "universal"], "skill-md", "native", "skill"),
+    "awesome-muse-originals": (["muse", "universal"], "skill-md", "universal", "skill"),
+    "awesome-muse-imports": (["universal"], "skill-md", "unverified", "skill"),
+    "anthropics-skills": (["claude", "universal"], "skill-md", "native", "skill"),
+    "vercel-agent-skills": (["vercel", "universal"], "skill-md", "universal", "skill"),
+    "openai-skills": (["codex", "universal"], "skill-md", "native", "skill"),
+    "microsoft-skills": (["microsoft", "copilot", "universal"], "skill-md", "native", "skill"),
+    "gemini-skills": (["gemini", "universal"], "skill-md", "native", "skill"),
+    "huggingface-skills": (["huggingface", "universal"], "skill-md", "universal", "skill"),
+    "claude-code-templates": (["claude"], "skill-md", "native", "skill"),
+    "harshsinghmp-skills": (["universal"], "skill-md", "unverified", "skill"),
+    "voltagent-awesome": (["universal", "claude", "codex", "gemini", "cursor",
+                           "copilot", "opencode", "windsurf"], "skill-md", "universal", "skill"),
+    "github-awesome-copilot": (["copilot", "universal"], "skill-md", "native", "skill"),
+    "awesome-cursorrules": (["cursor"], "cursor-rules", "native", "rule"),
+    "mcp-registry": (["universal", "claude", "cursor", "copilot", "gemini",
+                      "windsurf", "opencode"], "mcp-server", "unverified", "mcp"),
+    "mcp-reference": (["universal", "claude", "cursor", "copilot", "gemini",
+                       "windsurf", "opencode"], "mcp-server", "native", "mcp"),
+}
+FORMAT_BY_SUFFIX = [(".instructions.md", "copilot-instructions", "instruction"),
+                    (".mdc", "cursor-rules", "rule"),
+                    ("skill.md", "skill-md", "skill"),
+                    ("agents.md", "agents-md", "instruction"),
+                    ("gemini.md", "gemini-md", "instruction"),
+                    ("claude.md", "claude-md", "instruction")]
+
+def classify(item, source_id):
+    platforms, fmt, compat, kind = SOURCE_CLASS.get(
+        source_id, (["universal"], "skill-md", "unverified", "skill"))
+    path = (item.get("path") or "").lower()
+    for suffix, f, k in FORMAT_BY_SUFFIX:
+        if path.endswith(suffix):
+            fmt, kind = f, k
+            break
+    if fmt == "copilot-instructions":
+        platforms, compat = ["copilot"], "native"
+    elif fmt == "cursor-rules":
+        platforms, compat = ["cursor"], "native"
+    elif fmt == "agents-md":
+        platforms, compat = ["universal", "codex", "cursor", "copilot", "windsurf"], "universal"
+    elif fmt == "gemini-md":
+        platforms, compat = ["gemini"], "native"
+    elif fmt == "claude-md":
+        platforms, compat = ["claude"], "native"
+    # A declared frontmatter compatibility note is evidence, not proof:
+    # keep the source-based grade, just record the note.
+    item["platforms"] = list(platforms)
+    item["format"] = fmt
+    item["compatibility"] = compat
+    item["kind"] = kind
+    return item
+
 def scan_json_source(src):
     raw = json.loads(fetch(src["url"]))
     items = raw if isinstance(raw, list) else raw.get("skills", [])
@@ -106,8 +163,10 @@ def scan_tree_source(src):
     lic = ((info.get("license") or {}).get("spdx_id")) or "See source"
     tree = json.loads(fetch(
         f"https://api.github.com/repos/{repo}/git/trees/{branch}?recursive=1"))
+    suffixes = tuple(src.get("patterns") or ["skill.md"])
     paths = [t["path"] for t in tree.get("tree", [])
-             if t.get("type") == "blob" and t["path"].lower().endswith("skill.md")]
+             if t.get("type") == "blob" and t["path"].lower().endswith(suffixes)
+             and not t["path"].lower().startswith("docs/")]
     truncated = bool(tree.get("truncated"))
 
     def one(path):
@@ -118,19 +177,108 @@ def scan_tree_source(src):
             text = ""
         fm = parse_frontmatter(text)
         folder = path.rsplit("/", 2)[-2] if "/" in path else path
-        name = fm.get("name") or folder
+        base = path.rsplit("/", 1)[-1]
+        stem = re.sub(r"\.(instructions\.md|mdc|md)$", "", base, flags=re.I)
+        name = fm.get("name") or (stem if base.lower() != "skill.md" else folder)
         desc = fm.get("description", "")
         return {
             "name": name.strip(), "description": desc.strip()[:600],
             "category": fm.get("category") or infer_category(name, desc, path),
             "source": src["id"], "repo": repo, "author": repo.split("/")[0],
             "license": lic,
-            "url": f"https://github.com/{repo}/tree/{branch}/" + path.rsplit("/", 1)[0],
+            "url": f"https://github.com/{repo}/blob/{branch}/" + path,
             "path": path,
+            "compat_note": (fm.get("compatibility") or "")[:200],
         }
     with ThreadPoolExecutor(max_workers=12) as ex:
         out = list(ex.map(one, paths))
     return out, {"branch": branch, "license": lic, "tree_truncated": truncated}
+
+
+def scan_readme_list(src):
+    """Curated README bullet list: - **[owner/name](url)** - description.
+    Metadata only; the linked repos are never fetched or executed."""
+    text = fetch(src["url"], max_bytes=2_000_000).decode("utf-8", "replace")
+    out, seen = [], set()
+    for name, url, desc in re.findall(
+            r"^\s*[-*]\s+\*\*\[([^\]]+)\]\((https://github\.com/[^)]+)\)\*\*\s*[-–—]\s*(.+)$",
+            text, re.M):
+        desc = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", desc).strip()
+        desc = re.sub(r"[*_`]", "", desc)[:600]
+        key = norm_name(name)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"name": name.strip(), "description": desc,
+                    "category": infer_category(name, desc),
+                    "source": src["id"], "repo": src["repo"],
+                    "author": name.split("/")[0] if "/" in name else src["repo"].split("/")[0],
+                    "license": "See source", "url": url, "path": ""})
+    if not out:
+        raise ValueError("readme list parse found 0 entries")
+    return out
+
+def scan_mcp_registry(src):
+    """Official MCP Registry API (metadata only). The registry holds many
+    thousands of servers, so we catalogue the most recently published
+    `limit` entries and say so in the source label; nothing is connected."""
+    import urllib.parse
+    limit = int(src.get("limit", 500))
+    out, cursor = [], None
+    while len(out) < limit:
+        url = "https://registry.modelcontextprotocol.io/v0/servers?limit=100"
+        if cursor:
+            url += "&cursor=" + urllib.parse.quote(cursor)
+        data = json.loads(fetch(url))
+        for entry in data.get("servers", []):
+            srv = entry.get("server") or {}
+            meta = (entry.get("_meta") or {}).get(
+                "io.modelcontextprotocol.registry/official") or {}
+            if meta.get("isLatest") is False or not srv.get("name"):
+                continue
+            repo = (srv.get("repository") or {}).get("url") or srv.get("websiteUrl") or ""
+            out.append({"name": srv.get("title") or srv["name"],
+                        "description": (srv.get("description") or "")[:600],
+                        "category": infer_category(srv.get("title") or srv["name"],
+                                                   srv.get("description") or ""),
+                        "source": src["id"], "repo": "registry.modelcontextprotocol.io",
+                        "author": srv["name"].split("/")[0],
+                        "license": "See source", "url": repo,
+                        "path": srv["name"]})
+        cursor = (data.get("metadata") or {}).get("nextCursor")
+        if not cursor:
+            break
+    return out[:limit]
+
+def scan_mcp_reference(src):
+    """Official MCP reference servers: one entry per src/<name> folder."""
+    repo = src["repo"]
+    info = json.loads(fetch(f"https://api.github.com/repos/{repo}"))
+    branch = info.get("default_branch", "main")
+    tree = json.loads(fetch(
+        f"https://api.github.com/repos/{repo}/git/trees/{branch}?recursive=1"))
+    names = sorted({t["path"].split("/")[1] for t in tree.get("tree", [])
+                    if t["path"].startswith("src/") and len(t["path"].split("/")) > 2})
+    out = []
+    for name in names:
+        desc = ""
+        try:
+            text = fetch(f"https://raw.githubusercontent.com/{repo}/{branch}/src/{name}/README.md",
+                         max_bytes=4096, range_bytes=4096).decode("utf-8", "replace")
+            for line in text.splitlines():
+                line = line.strip().strip("*_`")
+                if line and not line.startswith(("#", "!", "[", "<", "|", "-")):
+                    desc = line[:600]
+                    break
+        except Exception:
+            pass
+        out.append({"name": f"mcp-server-{name}", "description": desc,
+                    "category": infer_category(name, desc),
+                    "source": src["id"], "repo": repo, "author": "modelcontextprotocol",
+                    "license": "See source",
+                    "url": f"https://github.com/{repo}/tree/{branch}/src/{name}",
+                    "path": f"src/{name}"})
+    return out
 
 def scan_local():
     base = Path.home() / "workspace" / "custom-skills"
@@ -167,6 +315,7 @@ def main():
     local_names = {norm_name(s["name"]) for s in local}
     all_skills, source_status = [], []
     for s in local:
+        classify(s, "local-installed")
         s["installed"] = True
         s["safety"], s["caution"] = safety_flags(s["name"], s["description"], "local", True)
         all_skills.append(s)
@@ -178,6 +327,12 @@ def main():
         try:
             if src["kind"] == "json":
                 items, extra = scan_json_source(src), {}
+            elif src["kind"] == "readme-list":
+                items, extra = scan_readme_list(src), {}
+            elif src["kind"] == "mcp-registry":
+                items, extra = scan_mcp_registry(src), {}
+            elif src["kind"] == "mcp-reference":
+                items, extra = scan_mcp_reference(src), {}
             else:
                 items, extra = scan_tree_source(src)
             seen = set()
@@ -187,7 +342,8 @@ def main():
                 if k in seen:
                     continue
                 seen.add(k)
-                it["installed"] = k in local_names
+                classify(it, src["id"])
+                it["installed"] = k in local_names and it.get("kind") == "skill"
                 it["safety"], it["caution"] = safety_flags(
                     it["name"], it["description"], src["review"], it["installed"])
                 kept.append(it)
@@ -208,7 +364,9 @@ def main():
             carried = [dict(s) for (sid, _), s in prev.items() if sid == src["id"]]
             for s in carried:
                 s.pop("first_seen", None)
-                s["installed"] = norm_name(s["name"]) in local_names
+                classify(s, src["id"])  # backfill v1.4 fields on old data
+                s["installed"] = (norm_name(s["name"]) in local_names
+                                  and s.get("kind") == "skill")
                 s["safety"], s["caution"] = safety_flags(
                     s["name"], s["description"], src["review"], s["installed"])
             all_skills.extend(carried)
@@ -231,15 +389,22 @@ def main():
     if prev:
         removed = len(set(prev) - current_keys)
     baseline = not prev
-    cats = {}
+    cats, plats, fmts, kinds = {}, {}, {}, {}
     for s in all_skills:
         cats[s["category"]] = cats.get(s["category"], 0) + 1
+        for pl in s.get("platforms", []):
+            plats[pl] = plats.get(pl, 0) + 1
+        fmts[s.get("format", "skill-md")] = fmts.get(s.get("format", "skill-md"), 0) + 1
+        kinds[s.get("kind", "skill")] = kinds.get(s.get("kind", "skill"), 0) + 1
     meta = {
         "generated_at": datetime.now(HKT).isoformat(timespec="seconds"),
         "date": today, "baseline": baseline,
         "total": len(all_skills),
         "unique_names": len({norm_name(s["name"]) for s in all_skills}),
         "categories": dict(sorted(cats.items(), key=lambda x: -x[1])),
+        "platforms": dict(sorted(plats.items(), key=lambda x: -x[1])),
+        "formats": dict(sorted(fmts.items(), key=lambda x: -x[1])),
+        "kinds": dict(sorted(kinds.items(), key=lambda x: -x[1])),
         "sources": source_status,
         "added_today": 0 if baseline else added,
         "removed_today": 0 if baseline else removed,

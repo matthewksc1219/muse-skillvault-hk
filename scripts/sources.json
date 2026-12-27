@@ -1,1 +1,122 @@
-{"note":"Daily scan source registry. Metadata/frontmatter only; never download or run third-party scripts, never auto-install.","sources":[{"id":"awesome-muse-originals","kind":"json","label":"Awesome Muse Skills（原創）","repo":"aicodedecode/awesome-muse-skills","review":"source-curated","url":"https://raw.githubusercontent.com/aicodedecode/awesome-muse-skills/main/skills.json"},{"id":"awesome-muse-imports","kind":"json","label":"Awesome Muse Skills（精選引入）","repo":"aicodedecode/awesome-muse-skills","review":"source-claimed-scanned","url":"https://raw.githubusercontent.com/aicodedecode/awesome-muse-skills/main/skills-imported.json"},{"id":"anthropics-skills","kind":"tree","label":"Anthropic Skills","repo":"anthropics/skills","review":"not-deep-checked"},{"id":"vercel-agent-skills","kind":"tree","label":"Vercel Agent Skills","repo":"vercel-labs/agent-skills","review":"not-deep-checked"},{"id":"openai-skills","kind":"tree","label":"OpenAI Skills","repo":"openai/skills","review":"not-deep-checked"},{"id":"microsoft-skills","kind":"tree","label":"Microsoft Skills","repo":"microsoft/skills","review":"not-deep-checked"},{"id":"gemini-skills","kind":"tree","label":"Google Gemini Skills","repo":"google-gemini/gemini-skills","review":"not-deep-checked"},{"id":"huggingface-skills","kind":"tree","label":"Hugging Face Skills","repo":"huggingface/skills","review":"not-deep-checked"},{"id":"claude-code-templates","kind":"tree","label":"Claude Code Templates","repo":"davila7/claude-code-templates","review":"not-deep-checked"},{"id":"harshsinghmp-skills","kind":"tree","label":"Harsh Singh Skills Hub","repo":"harshsinghmp/skills","review":"not-deep-checked"}],"version":1}
+{
+ "note": "Daily scan source registry. Metadata/frontmatter only; never download or run third-party scripts, never auto-install.",
+ "sources": [
+  {
+   "id": "awesome-muse-originals",
+   "kind": "json",
+   "label": "Awesome Muse Skills（原創）",
+   "repo": "aicodedecode/awesome-muse-skills",
+   "review": "source-curated",
+   "url": "https://raw.githubusercontent.com/aicodedecode/awesome-muse-skills/main/skills.json"
+  },
+  {
+   "id": "awesome-muse-imports",
+   "kind": "json",
+   "label": "Awesome Muse Skills（精選引入）",
+   "repo": "aicodedecode/awesome-muse-skills",
+   "review": "source-claimed-scanned",
+   "url": "https://raw.githubusercontent.com/aicodedecode/awesome-muse-skills/main/skills-imported.json"
+  },
+  {
+   "id": "anthropics-skills",
+   "kind": "tree",
+   "label": "Anthropic Skills",
+   "repo": "anthropics/skills",
+   "review": "not-deep-checked"
+  },
+  {
+   "id": "vercel-agent-skills",
+   "kind": "tree",
+   "label": "Vercel Agent Skills",
+   "repo": "vercel-labs/agent-skills",
+   "review": "not-deep-checked"
+  },
+  {
+   "id": "openai-skills",
+   "kind": "tree",
+   "label": "OpenAI Skills",
+   "repo": "openai/skills",
+   "review": "not-deep-checked"
+  },
+  {
+   "id": "microsoft-skills",
+   "kind": "tree",
+   "label": "Microsoft Skills",
+   "repo": "microsoft/skills",
+   "review": "not-deep-checked"
+  },
+  {
+   "id": "gemini-skills",
+   "kind": "tree",
+   "label": "Google Gemini Skills",
+   "repo": "google-gemini/gemini-skills",
+   "review": "not-deep-checked"
+  },
+  {
+   "id": "huggingface-skills",
+   "kind": "tree",
+   "label": "Hugging Face Skills",
+   "repo": "huggingface/skills",
+   "review": "not-deep-checked"
+  },
+  {
+   "id": "claude-code-templates",
+   "kind": "tree",
+   "label": "Claude Code Templates",
+   "repo": "davila7/claude-code-templates",
+   "review": "not-deep-checked"
+  },
+  {
+   "id": "harshsinghmp-skills",
+   "kind": "tree",
+   "label": "Harsh Singh Skills Hub",
+   "repo": "harshsinghmp/skills",
+   "review": "not-deep-checked"
+  },
+  {
+   "id": "voltagent-awesome",
+   "kind": "readme-list",
+   "label": "VoltAgent Awesome Agent Skills（跨平台清單）",
+   "repo": "VoltAgent/awesome-agent-skills",
+   "review": "not-deep-checked",
+   "url": "https://raw.githubusercontent.com/VoltAgent/awesome-agent-skills/main/README.md"
+  },
+  {
+   "id": "github-awesome-copilot",
+   "kind": "tree",
+   "label": "GitHub Awesome Copilot（Skills＋Instructions）",
+   "repo": "github/awesome-copilot",
+   "review": "not-deep-checked",
+   "patterns": [
+    "skill.md",
+    ".instructions.md"
+   ]
+  },
+  {
+   "id": "awesome-cursorrules",
+   "kind": "tree",
+   "label": "Awesome Cursor Rules",
+   "repo": "PatrickJS/awesome-cursorrules",
+   "review": "not-deep-checked",
+   "patterns": [
+    ".mdc"
+   ]
+  },
+  {
+   "id": "mcp-registry",
+   "kind": "mcp-registry",
+   "label": "官方 MCP Registry（最近發布首 500）",
+   "repo": "modelcontextprotocol/registry",
+   "review": "not-deep-checked",
+   "limit": 500
+  },
+  {
+   "id": "mcp-reference",
+   "kind": "mcp-reference",
+   "label": "官方 MCP Reference Servers",
+   "repo": "modelcontextprotocol/servers",
+   "review": "not-deep-checked"
+  }
+ ],
+ "version": 2
+}

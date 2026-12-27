@@ -1,7 +1,7 @@
 "use strict";
 const I18N = {
-"zh-Hant":{skip:"跳去目錄",brand:"技能寶庫",heroEyebrow:"Muse AI 技能目錄 · 每日掃描更新",heroPicks:"睇按用途精選",heroLearn:"點安裝先安全？",picksEyebrow:"編輯精選",catalogEyebrow:"全部技能",catsEyebrow:"索引",sourcesEyebrow:"數據來源",installedEyebrow:"本地對照",learnEyebrow:"入門指南",logEyebrow:"透明紀錄",compareEyebrow:"定位",faqEyebrow:"答疑",favEyebrow:"個人清單",settingsEyebrow:"無障礙",navHome:"首頁",navPicks:"精選",navCatalog:"目錄",navCats:"分類",navSources:"來源",navInstalled:"已裝",navLearn:"教學",navLog:"掃描日誌",navFav:"收藏",
-heroTitle:"搵啱用嘅 Muse 技能，一處睇晒",heroSub:"每日掃描多個公開來源，整理成可搜尋目錄。只做目錄同安全標示，唔會自動安裝任何第三方技能。",
+"zh-Hant":{skip:"跳去目錄",brand:"智能體寶庫",heroEyebrow:"AI Agent 綜合目錄 · 每日掃描更新",heroPicks:"睇按用途精選",heroLearn:"點安裝先安全？",picksEyebrow:"編輯精選",catalogEyebrow:"技能寶庫 SkillVault 專區",catsEyebrow:"索引",sourcesEyebrow:"數據來源",installedEyebrow:"本地對照",learnEyebrow:"入門指南",logEyebrow:"透明紀錄",compareEyebrow:"定位",faqEyebrow:"答疑",favEyebrow:"個人清單",settingsEyebrow:"無障礙",navHome:"首頁",navPicks:"精選",navCatalog:"目錄",navCats:"分類",navSources:"來源",navInstalled:"已裝",navLearn:"教學",navLog:"掃描日誌",navFav:"收藏",
+heroTitle:"搵啱用嘅 Agent 技能同工具，一處睇晒",heroSub:"跨平台 Skills、MCP 工具、Rules 同 Instructions，每日掃描整理。只做目錄同安全標示，唔會自動安裝或連接任何第三方工具。",
 searchLabel:"搜尋技能",searchBtn:"搜尋",searchPh:"例如：video、考試、保安…",offlineNote:"首次開啟需要網絡載入目錄；之後可離線睇已載入內容。",
 picksTitle:"按用途精選",picksSub:"按常用範疇分組；每項都係目錄入面真實存在嘅技能。",catalogTitle:"技能目錄",
 descNote:"技能原名同簡介保留原文（多數英文），介面同說明提供繁／簡／英。",
@@ -11,7 +11,7 @@ sourcesSub:"每日約 07:45（香港時間）掃描；只讀 metadata 同 SKILL.
 installedTitle:"我哋已裝",learnTitle:"教學",logTitle:"每日掃描日誌",compareTitle:"同其他目錄比較",faqTitle:"常見問題",
 favTitle:"我嘅收藏",favSub:"收藏只存喺你部裝置，唔會上傳。",exportFav:"匯出收藏清單",settingsTitle:"顯示設定",
 bigText:"大字體",contrast:"高對比",reduceMotion:"減少動畫",
-footer1:"技能寶庫 SkillVault HK — 免費、冇廣告、開源（MIT）。非 Meta 官方產品；「Muse」商標屬 Meta Platforms, Inc.。",
+footer1:"智能體寶庫 AgentVault HK（技能寶庫 SkillVault 為站內專區）— 免費、冇廣告、開源（MIT）。非任何 AI 平台官方產品；各商標屬其持有者。新名未正式查冊。",
 footer2:"引入嘅技能各自保留原授權，安裝前請睇清楚來源頁同授權。安全標示係 metadata 層面提示，唔等於深度安全審核。",
 modeGeneral:"一般模式",modeAdvanced:"進階模式",modeGeneralShort:"一般",modeAdvancedShort:"進階",clearFilters:"清除篩選",filterBtn:"篩選",backTop:"返去頂部",clearSearch:"清除搜尋",all:"全部",results:n=>`搵到 ${fmtNum(n)} 個技能`,showing:(a,b)=>`顯示緊 ${fmtNum(a)} / ${fmtNum(b)}`,
 noResults:"搵唔到符合嘅技能，試下改關鍵字或清除篩選。",noFav:"未有收藏。喺技能卡撳「收藏」就會加到呢度。",
@@ -27,9 +27,35 @@ installPrompt:s=>`請先幫我檢查呢個技能安唔安全（可疑網絡連�
 safety:{"installed-local":"已裝本地版","source-curated":"來源策展（未逐個深查）","source-claimed-scanned":"來源標示已掃描（未逐個深查）","caution-keywords":"需留意關鍵字","not-deep-checked":"未逐個深查"},
 logDate:"日期",logTotal:"總數",logAdded:"新增",logRemoved:"移除",logSources:"各來源",baselineTag:"基準日",
 exported:"收藏清單已匯出",updateReady:"有新版本，撳呢度更新",loading:"載入目錄中…",loadFail:"載入目錄失敗，請檢查網絡後重新整理。",
-pickWhy:"點解揀：",cats:{}},
-"zh-Hans":{skip:"跳到目录",brand:"技能宝库",heroEyebrow:"Muse AI 技能目录 · 每日扫描更新",heroPicks:"看按用途精选",heroLearn:"怎样安装才安全？",picksEyebrow:"编辑精选",catalogEyebrow:"全部技能",catsEyebrow:"索引",sourcesEyebrow:"数据来源",installedEyebrow:"本地对照",learnEyebrow:"入门指南",logEyebrow:"透明纪录",compareEyebrow:"定位",faqEyebrow:"答疑",favEyebrow:"个人清单",settingsEyebrow:"无障碍",navHome:"首页",navPicks:"精选",navCatalog:"目录",navCats:"分类",navSources:"来源",navInstalled:"已装",navLearn:"教学",navLog:"扫描日志",navFav:"收藏",
-heroTitle:"找对用的 Muse 技能，一处看完",heroSub:"每日扫描多个公开来源，整理成可搜索目录。只做目录和安全标示，不会自动安装任何第三方技能。",
+pickWhy:"點解揀：",navRoadmap:"路線圖",mascotAlt:"小智庫，智能體寶庫吉祥物：青綠色小管家戴主播耳機，拎住鎖匙同書",mascotCap:"小智庫 · 寶庫小管家",
+fFormat:"格式",fCompat:"相容程度",dPlatforms:"適用平台",dFormat:"格式",dCompat:"相容程度",dKind:"類型",dInstallHint:"安裝位置提示",
+readAloud:"朗讀簡介",stopRead:"停止朗讀",
+kindLabels:{skill:"Skill 技能",mcp:"MCP 工具",rule:"Rules 規則",instruction:"Instructions 指示"},
+formatLabels:{"skill-md":"SKILL.md","mcp-server":"MCP Server","cursor-rules":"Cursor Rules (.mdc)","copilot-instructions":"Copilot Instructions","agents-md":"AGENTS.md","gemini-md":"GEMINI.md","claude-md":"CLAUDE.md"},
+compatLabels:{native:"原生支援",universal:"通用相容","needs-conversion":"需要轉換",unverified:"未核實"},
+platformLabels:{universal:"通用 SKILL.md",muse:"Muse",claude:"Claude",codex:"Codex / ChatGPT",cursor:"Cursor",copilot:"Copilot / VS Code",gemini:"Gemini CLI",windsurf:"Windsurf",opencode:"OpenCode 等",microsoft:"Microsoft",huggingface:"Hugging Face",vercel:"Vercel"},
+installHints:{"skill-md":"多數 Agent 讀 .agents/skills/；Claude Code 讀 .claude/skills/；Copilot 讀 .github/skills/。以各平台官方文件為準。",
+"mcp-server":"喺你個 Agent 嘅 MCP 設定加入 server；連接前查清佢會存取咩工具同數據，用最小權限。以官方文件為準。",
+"cursor-rules":"放喺專案 .cursor/rules/（.mdc 檔）。以 Cursor 官方文件為準。",
+"copilot-instructions":"放喺專案 .github/instructions/ 或 .github/muse-instructions.md。以 GitHub 官方文件為準。",
+"agents-md":"放喺專案根目錄 AGENTS.md。以各平台官方文件為準。",
+"gemini-md":"放喺專案根目錄 GEMINI.md。以 Gemini CLI 官方文件為準。",
+"claude-md":"放喺專案根目錄 CLAUDE.md。以 Claude Code 官方文件為準。"},
+mcpWarn:"MCP 風險更高：連接後 Agent 可以存取外部工具同數據。連接前查清來源、權限同數據去向，用最小權限，唔好俾付款、刪檔等高風險權限；唔肯定就唔好連。",
+roadmapEyebrow:"綜合站路線圖",roadmapTitle:"由技能目錄，走向 AI Agent 綜合站",
+roadmap:[["v1.4（而家）","跨平台 Skills＋MCP＋平台篩選＋相容標示","已推出"],
+["v1.5 Agent 工具目錄（籌備中）","主流 Agent 工具頁，加「適合工作」標籤（寫程式、廣東話寫作、做圖、做影片、研究查證、數據分析、辦公文件、教學、長文、本地私隱、免費唔綁卡），每頁延續安全提示","籌備中"],
+["v1.6 模型專區＋工作對照表（籌備中）","免費／開源模型清單、API 免費額度、係咪要綁卡、一步一步申請教學（官方連結）、條款最後核實日期、Key 安全同額度用完降級建議；「唔同 AI 適合做邊啲工作」對照表，分清 Agent 工具同模型，標日期、來源同香港情境實測，唔扮權威排名","籌備中"]],
+safetyTitle:"安全使用清單",
+safetyList:["Skill 安裝前：查腳本、網絡連線、私人資料讀取同 API Key 需求；未深查標示唔等於安全保證。",
+"MCP 連接前：佢會俾 Agent 存取外部工具同數據，風險更高；用最小權限，唔俾付款／刪檔權限。",
+"API Key：只存自己裝置，唔貼入聊天、唔放公開倉庫；免費唔綁卡優先，留意額度同收費陷阱。",
+"提示注入：唔好俾 Agent 亂跑陌生指令、刪檔或付款；重要動作自己確認。",
+"私人資料：唔好餵入唔信任嘅工具；輸出要核實，尤其新聞、醫療、法律、財務。",
+"版權授權：引入內容各自保留原授權，商用前睇清楚來源頁。"],
+cats:{}},
+"zh-Hans":{skip:"跳到目录",brand:"智能体宝库",heroEyebrow:"AI Agent 综合目录 · 每日扫描更新",heroPicks:"看按用途精选",heroLearn:"怎样安装才安全？",picksEyebrow:"编辑精选",catalogEyebrow:"技能宝库 SkillVault 专区",catsEyebrow:"索引",sourcesEyebrow:"数据来源",installedEyebrow:"本地对照",learnEyebrow:"入门指南",logEyebrow:"透明纪录",compareEyebrow:"定位",faqEyebrow:"答疑",favEyebrow:"个人清单",settingsEyebrow:"无障碍",navHome:"首页",navPicks:"精选",navCatalog:"目录",navCats:"分类",navSources:"来源",navInstalled:"已装",navLearn:"教学",navLog:"扫描日志",navFav:"收藏",
+heroTitle:"找对用的 Agent 技能和工具，一处看完",heroSub:"跨平台 Skills、MCP 工具、Rules 和 Instructions，每日扫描整理。只做目录和安全标示，不会自动安装或连接任何第三方工具。",
 searchLabel:"搜索技能",searchBtn:"搜索",searchPh:"例如：video、考试、保安…",offlineNote:"首次打开需要网络载入目录；之后可离线看已载入内容。",
 picksTitle:"按用途精选",picksSub:"按常用范畴分组；每项都是目录里真实存在的技能。",catalogTitle:"技能目录",
 descNote:"技能原名和简介保留原文（多为英文），界面和说明提供繁／简／英。",
@@ -39,7 +65,7 @@ sourcesSub:"每日约 07:45（香港时间）扫描；只读 metadata 和 SKILL.
 installedTitle:"我们已装",learnTitle:"教学",logTitle:"每日扫描日志",compareTitle:"与其他目录比较",faqTitle:"常见问题",
 favTitle:"我的收藏",favSub:"收藏只存在你的装置，不会上传。",exportFav:"导出收藏清单",settingsTitle:"显示设置",
 bigText:"大字体",contrast:"高对比",reduceMotion:"减少动画",
-footer1:"技能宝库 SkillVault HK — 免费、无广告、开源（MIT）。非 Meta 官方产品；「Muse」商标属 Meta Platforms, Inc.。",
+footer1:"智能体宝库 AgentVault HK（技能宝库 SkillVault 为站内专区）— 免费、无广告、开源（MIT）。非任何 AI 平台官方产品；各商标属其持有者。新名未正式查册。",
 footer2:"引入的技能各自保留原授权，安装前请看清来源页和授权。安全标示是 metadata 层面提示，不等于深度安全审核。",
 modeGeneral:"一般模式",modeAdvanced:"进阶模式",modeGeneralShort:"一般",modeAdvancedShort:"进阶",clearFilters:"清除筛选",filterBtn:"筛选",backTop:"回到顶部",clearSearch:"清除搜索",all:"全部",results:n=>`找到 ${fmtNum(n)} 个技能`,showing:(a,b)=>`显示中 ${fmtNum(a)} / ${fmtNum(b)}`,
 noResults:"找不到符合的技能，试试改关键词或清除筛选。",noFav:"未有收藏。在技能卡按「收藏」就会加到这里。",
@@ -55,9 +81,35 @@ installPrompt:s=>`请先帮我检查这个技能是否安全（可疑网络连�
 safety:{"installed-local":"已装本地版","source-curated":"来源策展（未逐个深查）","source-claimed-scanned":"来源标示已扫描（未逐个深查）","caution-keywords":"需留意关键词","not-deep-checked":"未逐个深查"},
 logDate:"日期",logTotal:"总数",logAdded:"新增",logRemoved:"移除",logSources:"各来源",baselineTag:"基准日",
 exported:"收藏清单已导出",updateReady:"有新版本，按这里更新",loading:"载入目录中…",loadFail:"载入目录失败，请检查网络后重新整理。",
-pickWhy:"为何选：",cats:{}},
-"en":{skip:"Skip to catalog",brand:"SkillVault",heroEyebrow:"Muse AI skill catalog · scanned daily",heroPicks:"Browse picks by use case",heroLearn:"How to install safely",picksEyebrow:"Editor’s picks",catalogEyebrow:"All skills",catsEyebrow:"Index",sourcesEyebrow:"Data sources",installedEyebrow:"Local comparison",learnEyebrow:"Getting started",logEyebrow:"Transparency",compareEyebrow:"Positioning",faqEyebrow:"Questions",favEyebrow:"Your list",settingsEyebrow:"Accessibility",navHome:"Home",navPicks:"Picks",navCatalog:"Catalog",navCats:"Categories",navSources:"Sources",navInstalled:"Installed",navLearn:"Guide",navLog:"Scan log",navFav:"Favorites",
-heroTitle:"Find the right Muse skill, all in one place",heroSub:"A searchable catalog scanned daily from multiple public sources. Catalog and safety labels only — nothing is auto-installed.",
+pickWhy:"为何选：",navRoadmap:"路线图",mascotAlt:"小智库，智能体宝库吉祥物：青绿色小管家戴主播耳机，拿着钥匙和书",mascotCap:"小智库 · 宝库小管家",
+fFormat:"格式",fCompat:"相容程度",dPlatforms:"适用平台",dFormat:"格式",dCompat:"相容程度",dKind:"类型",dInstallHint:"安装位置提示",
+readAloud:"朗读简介",stopRead:"停止朗读",
+kindLabels:{skill:"Skill 技能",mcp:"MCP 工具",rule:"Rules 规则",instruction:"Instructions 指示"},
+formatLabels:{"skill-md":"SKILL.md","mcp-server":"MCP Server","cursor-rules":"Cursor Rules (.mdc)","copilot-instructions":"Copilot Instructions","agents-md":"AGENTS.md","gemini-md":"GEMINI.md","claude-md":"CLAUDE.md"},
+compatLabels:{native:"原生支援",universal:"通用相容","needs-conversion":"需要转换",unverified:"未核实"},
+platformLabels:{universal:"通用 SKILL.md",muse:"Muse",claude:"Claude",codex:"Codex / ChatGPT",cursor:"Cursor",copilot:"Copilot / VS Code",gemini:"Gemini CLI",windsurf:"Windsurf",opencode:"OpenCode 等",microsoft:"Microsoft",huggingface:"Hugging Face",vercel:"Vercel"},
+installHints:{"skill-md":"多数 Agent 读 .agents/skills/；Claude Code 读 .claude/skills/；Copilot 读 .github/skills/。以各平台官方文件为准。",
+"mcp-server":"在你的 Agent 的 MCP 设置加入 server；连接前查清它会存取什么工具和数据，用最小权限。以官方文件为准。",
+"cursor-rules":"放在项目 .cursor/rules/（.mdc 档）。以 Cursor 官方文件为准。",
+"copilot-instructions":"放在项目 .github/instructions/ 或 .github/muse-instructions.md。以 GitHub 官方文件为准。",
+"agents-md":"放在项目根目录 AGENTS.md。以各平台官方文件为准。",
+"gemini-md":"放在项目根目录 GEMINI.md。以 Gemini CLI 官方文件为准。",
+"claude-md":"放在项目根目录 CLAUDE.md。以 Claude Code 官方文件为准。"},
+mcpWarn:"MCP 风险更高：连接后 Agent 可以存取外部工具和数据。连接前查清来源、权限和数据去向，用最小权限，不要给付款、删档等高风险权限；不肯定就不要连。",
+roadmapEyebrow:"综合站路线图",roadmapTitle:"由技能目录，走向 AI Agent 综合站",
+roadmap:[["v1.4（现在）","跨平台 Skills＋MCP＋平台筛选＋相容标示","已推出"],
+["v1.5 Agent 工具目录（筹备中）","主流 Agent 工具页，加「适合工作」标签（写程序、广东话写作、做图、做影片、研究查证、数据分析、办公文件、教学、长文、本地私隐、免费不绑卡），每页延续安全提示","筹备中"],
+["v1.6 模型专区＋工作对照表（筹备中）","免费／开源模型清单、API 免费额度、是否要绑卡、一步一步申请教学（官方链接）、条款最后核实日期、Key 安全和额度用完降级建议；「不同 AI 适合做哪些工作」对照表，分清 Agent 工具和模型，标日期、来源和香港情境实测，不扮权威排名","筹备中"]],
+safetyTitle:"安全使用清单",
+safetyList:["Skill 安装前：查脚本、网络连线、私人资料读取和 API Key 需求；未深查标示不等于安全保证。",
+"MCP 连接前：它会让 Agent 存取外部工具和数据，风险更高；用最小权限，不给付款／删档权限。",
+"API Key：只存自己装置，不贴入聊天、不放公开仓库；免费不绑卡优先，留意额度和收费陷阱。",
+"提示注入：不要让 Agent 乱跑陌生指令、删档或付款；重要动作自己确认。",
+"私人资料：不要喂入不信任的工具；输出要核实，尤其新闻、医疗、法律、财务。",
+"版权授权：引入内容各自保留原授权，商用前看清来源页。"],
+cats:{}},
+"en":{skip:"Skip to catalog",brand:"AgentVault",heroEyebrow:"AI agent directory · scanned daily",heroPicks:"Browse picks by use case",heroLearn:"How to install safely",picksEyebrow:"Editor’s picks",catalogEyebrow:"SkillVault zone",catsEyebrow:"Index",sourcesEyebrow:"Data sources",installedEyebrow:"Local comparison",learnEyebrow:"Getting started",logEyebrow:"Transparency",compareEyebrow:"Positioning",faqEyebrow:"Questions",favEyebrow:"Your list",settingsEyebrow:"Accessibility",navHome:"Home",navPicks:"Picks",navCatalog:"Catalog",navCats:"Categories",navSources:"Sources",navInstalled:"Installed",navLearn:"Guide",navLog:"Scan log",navFav:"Favorites",
+heroTitle:"Find the right agent skill or tool, all in one place",heroSub:"Cross-platform skills, MCP tools, rules and instructions, scanned daily. Catalog and safety labels only — nothing is auto-installed or connected.",
 searchLabel:"Search skills",searchBtn:"Search",searchPh:"e.g. video, exam, security…",offlineNote:"First open needs a network connection to load the catalog; afterwards loaded content works offline.",
 picksTitle:"Picks by use case",picksSub:"Grouped by common needs; every pick is a real skill in the catalog.",catalogTitle:"Skill catalog",
 descNote:"Skill names and descriptions stay in their original language (mostly English); the interface is in Traditional Chinese, Simplified Chinese and English.",
@@ -67,7 +119,7 @@ sourcesSub:"Scanned daily around 07:45 HKT; metadata and SKILL.md frontmatter on
 installedTitle:"Installed here",learnTitle:"Guide",logTitle:"Daily scan log",compareTitle:"Compared with other catalogs",faqTitle:"FAQ",
 favTitle:"My favorites",favSub:"Favorites stay on your device and are never uploaded.",exportFav:"Export favorites",settingsTitle:"Display settings",
 bigText:"Large text",contrast:"High contrast",reduceMotion:"Reduce motion",
-footer1:"SkillVault HK — free, no ads, open source (MIT). Not an official Meta product; “Muse” is a trademark of Meta Platforms, Inc.",
+footer1:"AgentVault HK (SkillVault is the skills zone inside) — free, no ads, open source (MIT). Not an official product of any AI platform; trademarks belong to their owners. New name not yet trademark-searched.",
 footer2:"Imported skills keep their own licenses — check the source page before installing. Safety labels are metadata-level hints, not a deep security audit.",
 modeGeneral:"Simple mode",modeAdvanced:"Advanced mode",modeGeneralShort:"Simple",modeAdvancedShort:"Advanced",clearFilters:"Clear filters",filterBtn:"Filters",backTop:"Back to top",clearSearch:"Clear search",all:"All",results:n=>`${fmtNum(n)} skills found`,showing:(a,b)=>`Showing ${fmtNum(a)} / ${fmtNum(b)}`,
 noResults:"No matching skills. Try another keyword or clear filters.",noFav:"No favorites yet. Tap “Favorite” on a skill card to add one.",
@@ -83,7 +135,33 @@ installPrompt:s=>`Please first check whether this skill is safe (suspicious netw
 safety:{"installed-local":"Installed local version","source-curated":"Source-curated (not deep-checked)","source-claimed-scanned":"Source claims scanned (not deep-checked)","caution-keywords":"Caution keywords","not-deep-checked":"Not deep-checked"},
 logDate:"Date",logTotal:"Total",logAdded:"Added",logRemoved:"Removed",logSources:"Per source",baselineTag:"Baseline",
 exported:"Favorites exported",updateReady:"New version available — tap to update",loading:"Loading catalog…",loadFail:"Could not load the catalog. Check your connection and reload.",
-pickWhy:"Why: ",cats:{}}
+pickWhy:"Why: ",navRoadmap:"Roadmap",mascotAlt:"Xiao Zhiku, the AgentVault mascot: a teal keeper with a presenter headset holding a key and a book",mascotCap:"Xiao Zhiku · vault keeper",
+fFormat:"Format",fCompat:"Compatibility",dPlatforms:"Platforms",dFormat:"Format",dCompat:"Compatibility",dKind:"Type",dInstallHint:"Where it goes",
+readAloud:"Read description",stopRead:"Stop reading",
+kindLabels:{skill:"Skill",mcp:"MCP tool",rule:"Rules",instruction:"Instructions"},
+formatLabels:{"skill-md":"SKILL.md","mcp-server":"MCP Server","cursor-rules":"Cursor Rules (.mdc)","copilot-instructions":"Copilot Instructions","agents-md":"AGENTS.md","gemini-md":"GEMINI.md","claude-md":"CLAUDE.md"},
+compatLabels:{native:"Native",universal:"Universal format","needs-conversion":"Needs conversion",unverified:"Unverified"},
+platformLabels:{universal:"Universal SKILL.md",muse:"Muse",claude:"Claude",codex:"Codex / ChatGPT",cursor:"Cursor",copilot:"Copilot / VS Code",gemini:"Gemini CLI",windsurf:"Windsurf",opencode:"OpenCode etc.",microsoft:"Microsoft",huggingface:"Hugging Face",vercel:"Vercel"},
+installHints:{"skill-md":"Most agents read .agents/skills/; Claude Code reads .claude/skills/; Copilot reads .github/skills/. Always check official docs.",
+"mcp-server":"Add the server in your agent's MCP settings; check what tools and data it can access first, and grant least privilege. Check official docs.",
+"cursor-rules":"Place in your project's .cursor/rules/ (.mdc files). Check Cursor's official docs.",
+"copilot-instructions":"Place in .github/instructions/ or .github/muse-instructions.md. Check GitHub's official docs.",
+"agents-md":"Place AGENTS.md at the project root. Check each platform's official docs.",
+"gemini-md":"Place GEMINI.md at the project root. Check Gemini CLI official docs.",
+"claude-md":"Place CLAUDE.md at the project root. Check Claude Code official docs."},
+mcpWarn:"MCP is higher risk: once connected, the agent can access external tools and data. Check the source, permissions and where data goes; grant least privilege, never payment or file-deletion rights. If unsure, do not connect.",
+roadmapEyebrow:"Roadmap",roadmapTitle:"From a skills catalog to an AI agent hub",
+roadmap:[["v1.4 (now)","Cross-platform skills + MCP + platform filters + compatibility labels","Live"],
+["v1.5 Agent tools directory (planned)","Pages for major agent tools with “good for” tags (coding, Cantonese writing, images, video, research, data analysis, office docs, teaching, long-form, local privacy, free/no-card), each with safety notes","Planned"],
+["v1.6 Models zone + work comparison (planned)","Free/open models, API free tiers, card requirements, step-by-step sign-up guides (official links), terms last-checked dates, key safety and downgrade advice; a “which AI for which job” table separating agent tools from models, dated and sourced with Hong Kong hands-on tests — not an authoritative ranking","Planned"]],
+safetyTitle:"Safe-use checklist",
+safetyList:["Before installing a skill: check scripts, network calls, private-data access and API key needs; “not deep-checked” is not a safety guarantee.",
+"Before connecting MCP: it gives the agent access to external tools and data — higher risk. Least privilege; no payment or deletion rights.",
+"API keys: keep them only on your own device; never paste into chat or public repos. Prefer free, no-card tiers; watch quotas and billing traps.",
+"Prompt injection: never let an agent run untrusted commands, delete files or pay; confirm important actions yourself.",
+"Private data: do not feed it to untrusted tools; verify outputs, especially news, medical, legal and financial content.",
+"Licenses: imported content keeps its own license — check the source page before commercial use."],
+cats:{}}
 };
 const CAT_LABELS={
 "ai-maestro":["AI 團隊管理","AI 团队管理","AI fleet"],"ai-research":["AI 研究","AI 研究","AI research"],"analytics":["數據分析","数据分析","Analytics"],
@@ -167,6 +245,9 @@ set(k,v){try{localStorage.setItem("skillvault:"+k,JSON.stringify(v))}catch(e){}}
 let lang=store.get("lang","zh-Hant"), mode=store.get("mode","general");
 let DATA={meta:null,skills:[]}, HISTORY=[], filtered=[], shown=0;
 let favs=new Set(store.get("favs",[]));
+let platformFilter="", kindFilter="";
+const PLATFORM_ORDER=["universal","muse","claude","codex","cursor","copilot","gemini","windsurf","opencode","microsoft","huggingface","vercel"];
+const KIND_ORDER=["skill","mcp","rule","instruction"];
 const t=()=>I18N[lang];
 const langIdx=()=>lang==="zh-Hant"?0:lang==="zh-Hans"?1:2;
 const catLabel=c=>(CAT_LABELS[c]||[c,c,c])[langIdx()];
@@ -194,10 +275,11 @@ function applySettings(){
   mb.setAttribute("aria-pressed",mode==="advanced"?"true":"false");
   mb.setAttribute("aria-label",mode==="general"?t().modeAdvanced:t().modeGeneral);
   $$("[data-i18n]").forEach(el=>{const v=t()[el.dataset.i18n];if(typeof v==="string")el.textContent=v});
+  $$("[data-i18n-alt]").forEach(el=>{const v=t()[el.dataset.i18nAlt];if(typeof v==="string")el.alt=v});
   $("#heroQ").placeholder=t().searchPh;$("#q").placeholder=t().searchPh;$("#miniQ").placeholder=t().searchPh;
   $("#backTop").setAttribute("aria-label",t().backTop);
   $$(".clear-btn").forEach(b=>b.setAttribute("aria-label",t().clearSearch));
-  $("#learnBody").innerHTML=CONTENT[lang].learn;
+  $("#learnBody").innerHTML=CONTENT[lang].learn+`<h3>${esc(t().safetyTitle)}</h3><ul>`+t().safetyList.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
   $("#compareBody").innerHTML=CONTENT[lang].compare;
   $("#faqBody").innerHTML=CONTENT[lang].faq;
 }
@@ -206,6 +288,15 @@ function fillSelect(el,values,labelFn){
   el.innerHTML=`<option value="">${esc(t().all)}</option>`+values.map(v=>`<option value="${esc(v)}">${esc(labelFn(v))}</option>`).join("");
   el.value=cur;
 }
+function buildChips(){
+  const pc=(DATA.meta&&DATA.meta.platforms)||{}, kc=(DATA.meta&&DATA.meta.kinds)||{};
+  $("#platformChips").innerHTML=`<button class="fchip" data-platform="" aria-pressed="${!platformFilter}">${esc(t().all)}</button>`+
+    PLATFORM_ORDER.filter(x=>pc[x]).map(x=>`<button class="fchip" data-platform="${x}" aria-pressed="${platformFilter===x}">${esc(t().platformLabels[x]||x)} <span>${fmtNum(pc[x])}</span></button>`).join("");
+  $("#kindChips").innerHTML=`<button class="fchip kind" data-kind="" aria-pressed="${!kindFilter}">${esc(t().all)}</button>`+
+    KIND_ORDER.filter(x=>kc[x]).map(x=>`<button class="fchip kind" data-kind="${x}" aria-pressed="${kindFilter===x}">${esc(t().kindLabels[x]||x)} <span>${fmtNum(kc[x])}</span></button>`).join("");
+  $$("#platformChips .fchip").forEach(b=>b.onclick=()=>{platformFilter=b.dataset.platform;buildChips();applyFilters()});
+  $$("#kindChips .fchip").forEach(b=>b.onclick=()=>{kindFilter=b.dataset.kind;buildChips();applyFilters()});
+}
 function buildFilters(){
   const cats=Object.keys(DATA.meta.categories);
   fillSelect($("#fCat"),cats,c=>`${catLabel(c)} (${DATA.meta.categories[c]})`);
@@ -213,6 +304,8 @@ function buildFilters(){
   const lics=[...new Set(DATA.skills.map(s=>s.license))].sort();
   fillSelect($("#fLicense"),lics,v=>v);
   fillSelect($("#fSafety"),Object.keys(t().safety),v=>t().safety[v]);
+  fillSelect($("#fFormat"),Object.keys((DATA.meta&&DATA.meta.formats)||{}),v=>`${t().formatLabels[v]||v} (${fmtNum(DATA.meta.formats[v])})`);
+  fillSelect($("#fCompat"),Object.keys(t().compatLabels),v=>t().compatLabels[v]);
   for(const [id,label] of [["fInstalled",t().fInstalled],["fFav",t().fFav]]){
     const el=$("#"+id),cur=el.value;
     el.innerHTML=`<option value="">${esc(t().all)}</option><option value="1">${esc(label)}</option>`;
@@ -226,7 +319,7 @@ function cardHTML(s){
   <div class="card-top"><span class="card-cat">${esc(catLabel(s.category))}</span>
   <span class="safety-dot ${safetyClass(s)}">${esc(t().safety[s.safety]||s.safety)}</span></div>
   <h3>${esc(s.name)}</h3><p>${esc(s.description||"—")}</p>
-  <div class="tags"><span class="tag">${esc(s.repo==="local"?t().localTag:s.repo)}</span>${s.license&&s.license.toLowerCase()!==String(s.repo).toLowerCase()?`<span class="tag">${esc(s.license)}</span>`:""}
+  <div class="tags"><span class="tag kind-${esc(s.kind||"skill")}">${esc(t().kindLabels[s.kind||"skill"]||s.kind)}</span>${(s.platforms||[]).slice(0,3).map(x=>`<span class="tag plat">${esc(t().platformLabels[x]||x)}</span>`).join("")}${(s.platforms||[]).length>3?`<span class="tag plat">+${s.platforms.length-3}</span>`:""}<span class="tag">${esc(t().formatLabels[s.format]||s.format||"SKILL.md")}</span><span class="tag compat-${esc(s.compatibility||"unverified")}">${esc(t().compatLabels[s.compatibility||"unverified"])}</span><span class="tag">${esc(s.repo==="local"?t().localTag:s.repo)}</span>${s.license&&s.license.toLowerCase()!==String(s.repo).toLowerCase()?`<span class="tag">${esc(s.license)}</span>`:""}
   ${s.installed?`<span class="tag gold">${esc(t().installedTag)}</span>`:""}
   ${s.publicUrl?`<span class="tag gold">${esc(t().publicTag)}</span>`:""}
   ${isNew?`<span class="tag gold">${esc(t().newTag)}</span>`:""}</div>
@@ -241,14 +334,19 @@ function bindCards(root){
 }
 function applyFilters(){
   const q=$("#q").value.trim().toLowerCase(),cat=$("#fCat").value,src=$("#fSource").value,
-        lic=$("#fLicense").value,saf=$("#fSafety").value,sort=$("#fSort").value;
+        lic=$("#fLicense").value,saf=$("#fSafety").value,sort=$("#fSort").value,
+        fmt=$("#fFormat")?$("#fFormat").value:"",comp=$("#fCompat")?$("#fCompat").value:"";
   filtered=DATA.skills.filter(s=>{
     if(q&&!(s.name+" "+s.description+" "+s.category+" "+s.repo).toLowerCase().includes(q))return false;
     if(cat&&s.category!==cat)return false;
     if(src&&s.source!==src)return false;
+    if(platformFilter&&!(s.platforms||[]).includes(platformFilter))return false;
+    if(kindFilter&&(s.kind||"skill")!==kindFilter)return false;
     if(mode==="advanced"){
       if(lic&&s.license!==lic)return false;
       if(saf&&s.safety!==saf)return false;
+      if(fmt&&(s.format||"skill-md")!==fmt)return false;
+      if(comp&&(s.compatibility||"unverified")!==comp)return false;
       if($("#fInstalled").value==="1"&&!s.installed)return false;
       if($("#fFav").value==="1"&&!favs.has(keyOf(s)))return false;
     }
@@ -262,7 +360,7 @@ function renderResults(){
   const page=mode==="general"?24:48;
   shown=Math.min(filtered.length,shown+page);
   const slice=filtered.slice(0,shown);
-  $("#results").innerHTML=slice.length?slice.map(cardHTML).join(""):`<div class="empty">${esc(t().noResults)}</div>`;
+  $("#results").innerHTML=slice.length?slice.map(cardHTML).join(""):`<div class="empty"><img class="empty-mascot" src="data:image/webp;base64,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" alt="">${esc(t().noResults)}</div>`;
   bindCards($("#results"));
   $("#resultInfo").textContent=t().results(filtered.length)+" · "+t().showing(shown,filtered.length);
   $("#moreBtn").style.display=shown<filtered.length?"":"none";
@@ -354,21 +452,37 @@ function openDetail(k){
   <tr><th>${esc(t().dLicense)}</th><td>${esc(s.license)}</td></tr>
   <tr><th>${esc(t().dCategory)}</th><td>${esc(catLabel(s.category))} (${esc(s.category)})</td></tr>
   <tr><th>${esc(t().dSafety)}</th><td>${esc(t().safety[s.safety]||s.safety)}${s.caution&&s.caution.length?" — "+esc(s.caution.join(", ")):""}</td></tr>
+  <tr><th>${esc(t().dKind)}</th><td>${esc(t().kindLabels[s.kind||"skill"]||s.kind)}</td></tr>
+  <tr><th>${esc(t().dPlatforms)}</th><td>${(s.platforms||[]).map(x=>esc(t().platformLabels[x]||x)).join("、")}</td></tr>
+  <tr><th>${esc(t().dFormat)}</th><td>${esc(t().formatLabels[s.format]||s.format||"SKILL.md")}</td></tr>
+  <tr><th>${esc(t().dCompat)}</th><td>${esc(t().compatLabels[s.compatibility||"unverified"])}${s.compat_note?" — "+esc(s.compat_note):""}</td></tr>
+  <tr><th>${esc(t().dInstallHint)}</th><td>${esc(t().installHints[s.format||"skill-md"]||"")}</td></tr>
   <tr><th>${esc(t().dFirstSeen)}</th><td>${esc(s.first_seen||"")}</td></tr></table>
+  ${s.kind==="mcp"?`<div class="safety-callout warn">${esc(t().mcpWarn)}</div>`:""}
   <div class="safety-callout ${calloutCls}">${esc(t().safetyNote)}</div>
   <div class="row"><button class="primary" id="dCopyPrompt">${esc(t().copyPrompt)}</button>
   ${npx?`<button id="dCopyNpx">${esc(t().copyNpx)}</button>`:""}
   ${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.publicUrl?t().openRepo:t().openSource)}</a>`:""}
-  <button id="dFav">${esc(favs.has(k)?t().favRemove:t().favAdd)}</button></div></div>`;
+  <button id="dFav">${esc(favs.has(k)?t().favRemove:t().favAdd)}</button>
+  <button id="dRead">${esc(t().readAloud)}</button></div></div>`;
   $("#dCopyPrompt").onclick=()=>copyText(t().installPrompt(s));
+  const rb=$("#dRead");if(rb)rb.onclick=()=>{if(!("speechSynthesis" in window))return;
+    if(speechSynthesis.speaking){speechSynthesis.cancel();rb.textContent=t().readAloud;return}
+    const u=new SpeechSynthesisUtterance(s.name+". "+(s.description||""));
+    u.lang=lang==="en"?"en":lang==="zh-Hans"?"zh-CN":"zh-HK";
+    u.onend=()=>rb.textContent=t().readAloud;rb.textContent=t().stopRead;speechSynthesis.speak(u)};
   const nb=$("#dCopyNpx");if(nb)nb.onclick=()=>copyText(npx);
   $("#dFav").onclick=()=>{favs.has(k)?favs.delete(k):favs.add(k);store.set("favs",[...favs]);renderAll(false);openDetail(k)};
   const d=$("#detail");if(!d.open){d.showModal();d.scrollTop=0;$("#dClose").focus({preventScroll:true})}
 }
+function renderRoadmap(){
+  $("#roadmapBody").innerHTML=t().roadmap.map(([v,d,st])=>
+    `<div class="road-card"><span class="tag ${st===t().roadmap[0][2]?"gold":""}">${esc(st)}</span><h3>${esc(v)}</h3><p>${esc(d)}</p></div>`).join("");
+}
 function renderAll(refilter=true){
   applySettings();
   if(!DATA.meta)return;
-  buildFilters();renderStats();renderPicks();renderCats();renderSources();
+  buildFilters();buildChips();renderRoadmap();renderStats();renderPicks();renderCats();renderSources();
   renderInstalled();renderLog();renderFavs();
   if(refilter)applyFilters();else{const keep=shown;shown=0;renderResults();while(shown<keep&&shown<filtered.length)renderResults()}
 }
@@ -405,11 +519,12 @@ for(const id of ["heroQ","q","miniQ"]){
   $("#"+id).addEventListener("input",e=>{syncSearch(e.target);
     clearTimeout(debounce);debounce=setTimeout(applyFilters,180)});}
 $$(".clear-btn").forEach(b=>b.onclick=()=>{const el=$("#"+b.dataset.clear);el.value="";syncSearch(el);applyFilters();el.focus()});
-["fCat","fSource","fLicense","fSafety","fSort","fInstalled","fFav"].forEach(id=>$("#"+id).addEventListener("change",applyFilters));
+["fCat","fSource","fLicense","fSafety","fSort","fInstalled","fFav","fFormat","fCompat"].forEach(id=>$("#"+id).addEventListener("change",applyFilters));
 $("#clearFilters").onclick=()=>{
   for(const id of ["heroQ","q","miniQ"])$("#"+id).value="";
   syncSearch($("#q"));
-  for(const id of ["fCat","fSource","fLicense","fSafety","fInstalled","fFav"])$("#"+id).value="";
+  for(const id of ["fCat","fSource","fLicense","fSafety","fInstalled","fFav","fFormat","fCompat"])$("#"+id).value="";
+  platformFilter="";kindFilter="";buildChips();
   $("#fSort").value="name";applyFilters();};
 $("#moreBtn").onclick=renderResults;
 $("#heroSearch").addEventListener("submit",e=>{e.preventDefault();syncSearch($("#heroQ"));applyFilters();
@@ -418,7 +533,7 @@ $("#miniFilter").onclick=()=>document.getElementById("catalog").scrollIntoView({
 $("#miniQ").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyFilters();
   document.getElementById("catalog").scrollIntoView({behavior:"smooth"})}});
 $("#backTop").onclick=()=>window.scrollTo({top:0,behavior:document.documentElement.dataset.motion==="reduce"?"auto":"smooth"});
-$("#dClose").onclick=()=>$("#detail").close();
+$("#dClose").onclick=()=>{if("speechSynthesis" in window)speechSynthesis.cancel();$("#detail").close()};
 $("#detail").addEventListener("click",e=>{if(e.target.id==="detail")e.target.close()});
 $("#detail").addEventListener("keydown",e=>{if(e.key==="Escape")e.target.close()});
 /* 黏性迷你工具列＋導航高亮（手機捲過 hero 先出現，導航列收起唔遮內容） */
@@ -442,7 +557,7 @@ const sectionObs=new IntersectionObserver(entries=>{
     navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+en.target.id;
       a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
   }}},{rootMargin:"-30% 0px -60% 0px"});
-["picks","catalog","categories","sources","installed","learn","log","fav"].forEach(id=>{
+["picks","catalog","categories","sources","installed","learn","log","fav","roadmap"].forEach(id=>{
   const el=document.getElementById(id);if(el)sectionObs.observe(el)});
 $("#exportBtn").onclick=()=>{
   const list=DATA.skills.filter(s=>favs.has(keyOf(s))).map(s=>({name:s.name,source:s.source,repo:s.repo,license:s.license,url:s.url}));

@@ -1,6 +1,6 @@
 {
  "background_color": "#f6f8f3",
- "description": "Muse AI Skill 目錄：每日掃描、繁簡英三語、安全標示",
+ "description": "AI Agent Skills＋MCP 跨平台目錄：每日掃描、繁簡英三語、平台篩選、相容標示",
  "display": "standalone",
  "icons": [
   {
@@ -21,9 +21,9 @@
   }
  ],
  "lang": "zh-Hant",
- "name": "技能寶庫 SkillVault HK",
+ "name": "智能體寶庫 AgentVault HK",
  "scope": ".",
- "short_name": "技能寶庫",
+ "short_name": "智能體寶庫",
  "start_url": ".",
  "theme_color": "#0d5c4d"
 }
