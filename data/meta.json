@@ -1,29 +1,29 @@
 {
- "generated_at": "2026-12-27T17:21:52+08:00",
- "date": "2026-12-27",
+ "generated_at": "2026-12-28T07:52:40+08:00",
+ "date": "2026-12-28",
  "baseline": false,
- "total": 7234,
- "unique_names": 6048,
+ "total": 7258,
+ "unique_names": 6072,
  "categories": {
-  "development": 1073,
-  "utilities": 988,
-  "ai-research": 710,
-  "web-development": 461,
+  "development": 1078,
+  "utilities": 991,
+  "ai-research": 714,
+  "web-development": 463,
   "general": 461,
-  "productivity": 344,
-  "security": 299,
+  "productivity": 345,
+  "security": 300,
   "design": 285,
   "data": 242,
   "ai-agents": 233,
-  "scientific": 205,
-  "video": 188,
-  "business-marketing": 186,
+  "scientific": 209,
+  "video": 193,
+  "business-marketing": 185,
   "business": 157,
   "media": 133,
   "writing": 128,
   "web-dev": 122,
-  "education": 113,
-  "creative-design": 110,
+  "education": 115,
+  "creative-design": 111,
   "testing": 105,
   "mobile": 93,
   "media-news": 76,
@@ -31,7 +31,7 @@
   "devops": 76,
   "dev-tools": 60,
   "enterprise-communication": 34,
-  "everyday-assistant": 33,
+  "everyday-assistant": 30,
   "agency-delivery": 23,
   "workflow-automation": 22,
   "career": 21,
@@ -74,27 +74,27 @@
   "visual-testing": 1
  },
  "platforms": {
-  "universal": 5865,
-  "claude": 2278,
-  "copilot": 2257,
-  "cursor": 1600,
-  "gemini": 1349,
-  "opencode": 1343,
-  "windsurf": 1343,
-  "muse": 1019,
-  "codex": 890,
+  "universal": 5889,
+  "claude": 2299,
+  "copilot": 2278,
+  "cursor": 1621,
+  "gemini": 1370,
+  "opencode": 1364,
+  "windsurf": 1364,
+  "muse": 1022,
+  "codex": 911,
   "microsoft": 214,
   "huggingface": 23,
   "vercel": 9
  },
  "formats": {
-  "skill-md": 6284,
+  "skill-md": 6308,
   "mcp-server": 496,
   "cursor-rules": 257,
   "copilot-instructions": 197
  },
  "kinds": {
-  "skill": 6284,
+  "skill": 6308,
   "mcp": 496,
   "rule": 257,
   "instruction": 197
@@ -104,7 +104,7 @@
    "id": "local-installed",
    "label": "我哋已裝（本地自訂）",
    "repo": "local",
-   "count": 69,
+   "count": 72,
    "status": "ok",
    "license": "Local",
    "review": "installed-local",
@@ -119,7 +119,7 @@
    "license": "Per skill",
    "review": "source-curated",
    "error": "",
-   "seconds": 0.9
+   "seconds": 1.5
   },
   {
    "id": "awesome-muse-imports",
@@ -130,128 +130,118 @@
    "license": "Per skill",
    "review": "source-claimed-scanned",
    "error": "",
-   "seconds": 1.1
+   "seconds": 2.7
   },
   {
    "id": "anthropics-skills",
    "label": "Anthropic Skills",
    "repo": "anthropics/skills",
    "count": 20,
-   "status": "ok",
-   "license": "See source",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 3.7
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 20 entries"
   },
   {
    "id": "vercel-agent-skills",
    "label": "Vercel Agent Skills",
    "repo": "vercel-labs/agent-skills",
    "count": 9,
-   "status": "ok",
-   "license": "See source",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 2.8
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 9 entries"
   },
   {
    "id": "openai-skills",
    "label": "OpenAI Skills",
    "repo": "openai/skills",
    "count": 43,
-   "status": "ok",
-   "license": "See source",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 5.8
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 43 entries"
   },
   {
    "id": "microsoft-skills",
    "label": "Microsoft Skills",
    "repo": "microsoft/skills",
    "count": 214,
-   "status": "ok",
-   "license": "MIT",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 19.8
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 214 entries"
   },
   {
    "id": "gemini-skills",
    "label": "Google Gemini Skills",
    "repo": "google-gemini/gemini-skills",
    "count": 6,
-   "status": "ok",
-   "license": "Apache-2.0",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 3.8
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 6 entries"
   },
   {
    "id": "huggingface-skills",
    "label": "Hugging Face Skills",
    "repo": "huggingface/skills",
    "count": 23,
-   "status": "ok",
-   "license": "Apache-2.0",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 5.3
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 23 entries"
   },
   {
    "id": "claude-code-templates",
    "label": "Claude Code Templates",
    "repo": "davila7/claude-code-templates",
    "count": 915,
-   "status": "ok",
-   "license": "MIT",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 75.0
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 915 entries"
   },
   {
    "id": "harshsinghmp-skills",
    "label": "Harsh Singh Skills Hub",
    "repo": "harshsinghmp/skills",
    "count": 265,
-   "status": "ok",
-   "license": "MIT",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 23.5
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 265 entries"
   },
   {
    "id": "voltagent-awesome",
    "label": "VoltAgent Awesome Agent Skills（跨平台清單）",
    "repo": "VoltAgent/awesome-agent-skills",
-   "count": 847,
+   "count": 868,
    "status": "ok",
    "license": "Per skill",
    "review": "not-deep-checked",
    "error": "",
-   "seconds": 1.0
+   "seconds": 1.4
   },
   {
    "id": "github-awesome-copilot",
    "label": "GitHub Awesome Copilot（Skills＋Instructions）",
    "repo": "github/awesome-copilot",
    "count": 700,
-   "status": "ok",
-   "license": "MIT",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 56.5
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 700 entries"
   },
   {
    "id": "awesome-cursorrules",
    "label": "Awesome Cursor Rules",
    "repo": "PatrickJS/awesome-cursorrules",
    "count": 257,
-   "status": "ok",
-   "license": "CC0-1.0",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 21.0
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 257 entries"
   },
   {
    "id": "mcp-registry",
@@ -262,21 +252,20 @@
    "license": "Per skill",
    "review": "not-deep-checked",
    "error": "",
-   "seconds": 8.7
+   "seconds": 12.2
   },
   {
    "id": "mcp-reference",
    "label": "官方 MCP Reference Servers",
    "repo": "modelcontextprotocol/servers",
    "count": 7,
-   "status": "ok",
-   "license": "Per skill",
+   "status": "failed",
+   "license": "—",
    "review": "not-deep-checked",
-   "error": "",
-   "seconds": 5.2
+   "error": "HTTP 403 rate-limited, stopped this source; kept previous 7 entries"
   }
  ],
- "added_today": 2346,
- "removed_today": 28,
- "installed_count": 69
+ "added_today": 38,
+ "removed_today": 14,
+ "installed_count": 72
 }
