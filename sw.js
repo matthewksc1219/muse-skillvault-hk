@@ -1,6 +1,6 @@
 const CACHE = "agentvault-v1.4.0";
 const SHELL = ["./", "index.html", "assets/style.css", "assets/app.js",
-  "manifest.webmanifest", "icons/icon.svg", "data/skills.json", "data/history.json", "data/public-repos.json"];
+  "manifest.webmanifest", "icons/icon.svg", "data/skills-1.json", "data/skills-2.json", "data/history.json", "data/public-repos.json"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

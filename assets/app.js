@@ -489,12 +489,14 @@ function renderAll(refilter=true){
 async function load(){
   $("#resultInfo").textContent=t().loading;
   try{
-    const [d,h,pub]=await Promise.all([
-      fetch("data/skills.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),
+    const [d1,d2,h,pub]=await Promise.all([
+      fetch("data/skills-1.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),
+      fetch("data/skills-2.json").then(r=>r.ok?r.json():{skills:[]}).catch(()=>({skills:[]})),
       fetch("data/history.json").then(r=>r.ok?r.json():[]).catch(()=>[]),
       fetch("data/public-repos.json").then(r=>r.ok?r.json():null).catch(()=>null)]);
     // Public-repo links live in data/public-repos.json, maintained separately
     // from the daily scan (scan.py never writes it), so reruns keep the links.
+    const d={meta:d1.meta,skills:[...(d1.skills||[]),...(d2.skills||[])]};
     const repos=(pub&&pub.repos)||{};
     for(const sk of d.skills){
       if(sk.source!=="local-installed")continue;

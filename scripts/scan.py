@@ -304,13 +304,21 @@ def main():
     today = datetime.now(HKT).strftime("%Y-%m-%d")
     registry = json.loads((ROOT / "scripts" / "sources.json").read_text())
     prev = {}
-    prev_file = DATA / "skills.json"
-    if prev_file.exists():
+    prev_items = []
+    for part in ("skills-1.json", "skills-2.json"):
+        pf = DATA / part
+        if pf.exists():
+            try:
+                prev_items += json.loads(pf.read_text()).get("skills", [])
+            except Exception:
+                pass
+    if not prev_items and (DATA / "skills.json").exists():
         try:
-            for s in json.loads(prev_file.read_text()).get("skills", []):
-                prev[(s["source"], norm_name(s["name"]))] = s
+            prev_items = json.loads((DATA / "skills.json").read_text()).get("skills", [])
         except Exception:
-            prev = {}
+            prev_items = []
+    for s in prev_items:
+        prev[(s["source"], norm_name(s["name"]))] = s
     local = scan_local()
     local_names = {norm_name(s["name"]) for s in local}
     all_skills, source_status = [], []
@@ -411,8 +419,12 @@ def main():
         "installed_count": len(local),
     }
     DATA.mkdir(exist_ok=True)
-    (DATA / "skills.json").write_text(json.dumps(
-        {"meta": meta, "skills": all_skills}, ensure_ascii=False, separators=(",", ":")))
+    # Split into two halves: a single file outgrew the GitHub snapshot
+    # push size limit at ~7k entries. The site loads and merges both.
+    half = (len(all_skills) + 1) // 2
+    for i, chunk in enumerate((all_skills[:half], all_skills[half:]), 1):
+        (DATA / f"skills-{i}.json").write_text(json.dumps(
+            {"meta": meta, "skills": chunk}, ensure_ascii=False, separators=(",", ":")))
     (DATA / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     hist_file = DATA / "history.json"
     history = []
