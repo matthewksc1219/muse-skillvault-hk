@@ -1,22 +1,22 @@
 {
- "generated_at": "2026-12-28T07:52:40+08:00",
- "date": "2026-12-28",
+ "generated_at": "2026-12-29T07:53:02+08:00",
+ "date": "2026-12-29",
  "baseline": false,
- "total": 7258,
- "unique_names": 6072,
+ "total": 7261,
+ "unique_names": 6075,
  "categories": {
-  "development": 1078,
-  "utilities": 991,
-  "ai-research": 714,
-  "web-development": 463,
+  "development": 1077,
+  "utilities": 998,
+  "ai-research": 711,
+  "web-development": 466,
   "general": 461,
-  "productivity": 345,
+  "productivity": 344,
   "security": 300,
   "design": 285,
   "data": 242,
   "ai-agents": 233,
-  "scientific": 209,
-  "video": 193,
+  "scientific": 210,
+  "video": 192,
   "business-marketing": 185,
   "business": 157,
   "media": 133,
@@ -26,12 +26,12 @@
   "creative-design": 111,
   "testing": 105,
   "mobile": 93,
-  "media-news": 76,
   "marketing": 76,
   "devops": 76,
+  "media-news": 75,
   "dev-tools": 60,
   "enterprise-communication": 34,
-  "everyday-assistant": 30,
+  "everyday-assistant": 29,
   "agency-delivery": 23,
   "workflow-automation": 22,
   "career": 21,
@@ -74,27 +74,27 @@
   "visual-testing": 1
  },
  "platforms": {
-  "universal": 5889,
+  "universal": 5892,
   "claude": 2299,
   "copilot": 2278,
   "cursor": 1621,
   "gemini": 1370,
   "opencode": 1364,
   "windsurf": 1364,
-  "muse": 1022,
+  "muse": 1025,
   "codex": 911,
   "microsoft": 214,
   "huggingface": 23,
   "vercel": 9
  },
  "formats": {
-  "skill-md": 6308,
+  "skill-md": 6311,
   "mcp-server": 496,
   "cursor-rules": 257,
   "copilot-instructions": 197
  },
  "kinds": {
-  "skill": 6308,
+  "skill": 6311,
   "mcp": 496,
   "rule": 257,
   "instruction": 197
@@ -104,7 +104,7 @@
    "id": "local-installed",
    "label": "我哋已裝（本地自訂）",
    "repo": "local",
-   "count": 72,
+   "count": 75,
    "status": "ok",
    "license": "Local",
    "review": "installed-local",
@@ -119,7 +119,7 @@
    "license": "Per skill",
    "review": "source-curated",
    "error": "",
-   "seconds": 1.5
+   "seconds": 2.1
   },
   {
    "id": "awesome-muse-imports",
@@ -130,7 +130,7 @@
    "license": "Per skill",
    "review": "source-claimed-scanned",
    "error": "",
-   "seconds": 2.7
+   "seconds": 2.3
   },
   {
    "id": "anthropics-skills",
@@ -221,7 +221,7 @@
    "license": "Per skill",
    "review": "not-deep-checked",
    "error": "",
-   "seconds": 1.4
+   "seconds": 1.5
   },
   {
    "id": "github-awesome-copilot",
@@ -265,7 +265,7 @@
    "error": "HTTP 403 rate-limited, stopped this source; kept previous 7 entries"
   }
  ],
- "added_today": 38,
- "removed_today": 14,
- "installed_count": 72
+ "added_today": 14,
+ "removed_today": 11,
+ "installed_count": 75
 }

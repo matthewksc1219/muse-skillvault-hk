@@ -433,5 +433,110 @@
     "error": "HTTP 403 rate-limited, stopped this source; kept previous 7 entries"
    }
   ]
+ },
+ {
+  "date": "2026-12-29",
+  "total": 7261,
+  "baseline": false,
+  "added": 14,
+  "removed": 11,
+  "sources": [
+   {
+    "id": "local-installed",
+    "count": 75,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "awesome-muse-originals",
+    "count": 950,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "awesome-muse-imports",
+    "count": 2420,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "anthropics-skills",
+    "count": 20,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 20 entries"
+   },
+   {
+    "id": "vercel-agent-skills",
+    "count": 9,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 9 entries"
+   },
+   {
+    "id": "openai-skills",
+    "count": 43,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 43 entries"
+   },
+   {
+    "id": "microsoft-skills",
+    "count": 214,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 214 entries"
+   },
+   {
+    "id": "gemini-skills",
+    "count": 6,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 6 entries"
+   },
+   {
+    "id": "huggingface-skills",
+    "count": 23,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 23 entries"
+   },
+   {
+    "id": "claude-code-templates",
+    "count": 915,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 915 entries"
+   },
+   {
+    "id": "harshsinghmp-skills",
+    "count": 265,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 265 entries"
+   },
+   {
+    "id": "voltagent-awesome",
+    "count": 868,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "github-awesome-copilot",
+    "count": 700,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 700 entries"
+   },
+   {
+    "id": "awesome-cursorrules",
+    "count": 257,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 257 entries"
+   },
+   {
+    "id": "mcp-registry",
+    "count": 489,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "mcp-reference",
+    "count": 7,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 7 entries"
+   }
+  ]
  }
 ]
