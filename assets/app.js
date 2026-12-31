@@ -1,30 +1,29 @@
 "use strict";
 const I18N = {
-"zh-Hant":{skip:"跳去目錄",brand:"智能體寶庫",heroEyebrow:"AI Agent 綜合目錄 · 每日掃描更新",heroPicks:"睇按用途精選",heroLearn:"點安裝先安全？",picksEyebrow:"編輯精選",catalogEyebrow:"技能寶庫 SkillVault 專區",catsEyebrow:"索引",sourcesEyebrow:"數據來源",installedEyebrow:"本地對照",learnEyebrow:"入門指南",logEyebrow:"透明紀錄",compareEyebrow:"定位",faqEyebrow:"答疑",favEyebrow:"個人清單",settingsEyebrow:"無障礙",navHome:"首頁",navPicks:"精選",navCatalog:"目錄",navCats:"分類",navSources:"來源",navInstalled:"已裝",navLearn:"教學",navLog:"掃描日誌",navFav:"收藏",
+"zh-Hant":{skip:"跳去目錄",brand:"智能體寶庫",heroEyebrow:"AI Agent 綜合目錄 · 每日掃描更新",heroPicks:"睇按用途精選",heroLearn:"點安裝先安全？",picksEyebrow:"編輯精選",catalogEyebrow:"技能寶庫 SkillVault 專區",catsEyebrow:"索引",sourcesEyebrow:"數據來源",learnEyebrow:"入門指南",logEyebrow:"透明紀錄",compareEyebrow:"定位",faqEyebrow:"答疑",favEyebrow:"個人清單",settingsEyebrow:"無障礙",navHome:"首頁",navPicks:"精選",navCatalog:"目錄",navCats:"分類",navSources:"來源",navLearn:"教學",navLog:"掃描日誌",navFav:"收藏",
 heroTitle:"搵啱用嘅 Agent 技能同工具，一處睇晒",heroSub:"跨平台 Skills、MCP 工具、Rules 同 Instructions，每日掃描整理。只做目錄同安全標示，唔會自動安裝或連接任何第三方工具。",
 searchLabel:"搜尋技能",searchBtn:"搜尋",searchPh:"例如：video、考試、保安…",offlineNote:"首次開啟需要網絡載入目錄；之後可離線睇已載入內容。",
 picksTitle:"按用途精選",picksSub:"按常用範疇分組；每項都係目錄入面真實存在嘅技能。",catalogTitle:"技能目錄",
 descNote:"技能原名同簡介保留原文（多數英文），介面同說明提供繁／簡／英。",
 fSearch:"關鍵字",fCat:"分類",fSource:"來源",fLicense:"授權",fSafety:"安全標示",fSort:"排序",sortName:"名稱",sortCat:"分類",sortNew:"最近新增",
-fInstalled:"只睇已裝",fFav:"只睇收藏",more:"顯示更多",catsTitle:"分類瀏覽",sourcesTitle:"掃描來源",
+fFav:"只睇收藏",more:"顯示更多",catsTitle:"分類瀏覽",sourcesTitle:"掃描來源",
 sourcesSub:"每日約 07:45（香港時間）掃描；只讀 metadata 同 SKILL.md 開頭簡介，唔下載或執行第三方腳本。",
-installedTitle:"我哋已裝",learnTitle:"教學",logTitle:"每日掃描日誌",compareTitle:"同其他目錄比較",faqTitle:"常見問題",
+learnTitle:"教學",logTitle:"每日掃描日誌",compareTitle:"同其他目錄比較",faqTitle:"常見問題",
 favTitle:"我嘅收藏",favSub:"收藏只存喺你部裝置，唔會上傳。",exportFav:"匯出收藏清單",settingsTitle:"顯示設定",
 bigText:"大字體",contrast:"高對比",reduceMotion:"減少動畫",
 footer1:"智能體寶庫 AgentVault HK（技能寶庫 SkillVault 為站內專區）— 免費、冇廣告、開源（MIT）。非任何 AI 平台官方產品；各商標屬其持有者。新名未正式查冊。",
 footer2:"引入嘅技能各自保留原授權，安裝前請睇清楚來源頁同授權。安全標示係 metadata 層面提示，唔等於深度安全審核。",
 modeGeneral:"一般模式",modeAdvanced:"進階模式",modeGeneralShort:"一般",modeAdvancedShort:"進階",clearFilters:"清除篩選",filterBtn:"篩選",backTop:"返去頂部",clearSearch:"清除搜尋",all:"全部",results:n=>`搵到 ${fmtNum(n)} 個技能`,showing:(a,b)=>`顯示緊 ${fmtNum(a)} / ${fmtNum(b)}`,
 noResults:"搵唔到符合嘅技能，試下改關鍵字或清除篩選。",noFav:"未有收藏。喺技能卡撳「收藏」就會加到呢度。",
-detail:"詳情",favAdd:"☆ 收藏",favRemove:"★ 已收藏",installedTag:"已裝",localTag:"本地",cautionTag:"需留意",newTag:"今日新增",
-statTotal:"技能總數",statUnique:"不重複名稱",statSources:"掃描來源",statCats:"分類",statInstalled:"我哋已裝",statAdded:"今日新增",
+detail:"詳情",favAdd:"☆ 收藏",favRemove:"★ 已收藏",cautionTag:"需留意",newTag:"今日新增",
+statTotal:"技能總數",statUnique:"不重複名稱",statSources:"掃描來源",statCats:"分類",statMcp:"MCP 工具",statAdded:"今日新增",
 lastScan:t=>`最後掃描 ${t} HKT`,baseline:"· 今日基準日，新增/移除聽日開始計",
 srcCount:n=>`${fmtNum(n)} 個技能`,srcOk:"掃描成功",srcFail:"掃描失敗",srcLicense:"授權",srcReview:"標示級別",
-installedInfo:(n,pub)=>`本地已裝 ${n} 個自訂技能，其中 ${pub} 個已公開 GitHub（卡片有連結）；目錄入面同名嘅會標示「已裝」。`,
 dSource:"來源",dAuthor:"作者",dLicense:"授權",dCategory:"分類",dSafety:"安全標示",dFirstSeen:"首次掃描到",
-copyPrompt:"複製安裝指示（貼俾 Muse）",copyNpx:"複製 npx 指令",openSource:"開來源頁",openRepo:"開 GitHub 倉庫",publicTag:"已公開 GitHub",heroIndex:"我哋公開 Skills 總索引",installedIndex:"睇公開 Skills 總索引（GitHub）",copied:"已複製，去貼上啦",copyFail:"複製失敗，請手動選取文字。",
+copyPrompt:"複製安裝指示（貼俾 Muse）",copyNpx:"複製 npx 指令",openSource:"開來源頁",copied:"已複製，去貼上啦",copyFail:"複製失敗，請手動選取文字。",
 safetyNote:"安裝前提醒：先開來源頁睇完整 SKILL.md，檢查有冇可疑網絡連線、讀私人資料、要額外 API Key 或安裝腳本；唔肯定就唔好裝。",
 installPrompt:s=>`請先幫我檢查呢個技能安唔安全（可疑網絡連線／私人資料／額外 API Key／安裝腳本），檢查通過先安裝，唔好直接執行任何腳本：${s.name}（來源：${s.repo} ${s.url||""}）。簡介原文：${s.description}`,
-safety:{"installed-local":"已裝本地版","source-curated":"來源策展（未逐個深查）","source-claimed-scanned":"來源標示已掃描（未逐個深查）","caution-keywords":"需留意關鍵字","not-deep-checked":"未逐個深查"},
+safety:{"source-curated":"來源策展（未逐個深查）","source-claimed-scanned":"來源標示已掃描（未逐個深查）","caution-keywords":"需留意關鍵字","not-deep-checked":"未逐個深查"},
 logDate:"日期",logTotal:"總數",logAdded:"新增",logRemoved:"移除",logSources:"各來源",baselineTag:"基準日",
 exported:"收藏清單已匯出",updateReady:"有新版本，撳呢度更新",loading:"載入目錄中…",loadFail:"載入目錄失敗，請檢查網絡後重新整理。",
 pickWhy:"點解揀：",navRoadmap:"路線圖",mascotAlt:"小智庫，智能體寶庫吉祥物：青綠色小管家戴主播耳機，拎住鎖匙同書",mascotCap:"小智庫 · 寶庫小管家",
@@ -54,31 +53,30 @@ safetyList:["Skill 安裝前：查腳本、網絡連線、私人資料讀取同 
 "私人資料：唔好餵入唔信任嘅工具；輸出要核實，尤其新聞、醫療、法律、財務。",
 "版權授權：引入內容各自保留原授權，商用前睇清楚來源頁。"],
 cats:{}},
-"zh-Hans":{skip:"跳到目录",brand:"智能体宝库",heroEyebrow:"AI Agent 综合目录 · 每日扫描更新",heroPicks:"看按用途精选",heroLearn:"怎样安装才安全？",picksEyebrow:"编辑精选",catalogEyebrow:"技能宝库 SkillVault 专区",catsEyebrow:"索引",sourcesEyebrow:"数据来源",installedEyebrow:"本地对照",learnEyebrow:"入门指南",logEyebrow:"透明纪录",compareEyebrow:"定位",faqEyebrow:"答疑",favEyebrow:"个人清单",settingsEyebrow:"无障碍",navHome:"首页",navPicks:"精选",navCatalog:"目录",navCats:"分类",navSources:"来源",navInstalled:"已装",navLearn:"教学",navLog:"扫描日志",navFav:"收藏",
+"zh-Hans":{skip:"跳到目录",brand:"智能体宝库",heroEyebrow:"AI Agent 综合目录 · 每日扫描更新",heroPicks:"看按用途精选",heroLearn:"怎样安装才安全？",picksEyebrow:"编辑精选",catalogEyebrow:"技能宝库 SkillVault 专区",catsEyebrow:"索引",sourcesEyebrow:"数据来源",learnEyebrow:"入门指南",logEyebrow:"透明纪录",compareEyebrow:"定位",faqEyebrow:"答疑",favEyebrow:"个人清单",settingsEyebrow:"无障碍",navHome:"首页",navPicks:"精选",navCatalog:"目录",navCats:"分类",navSources:"来源",navLearn:"教学",navLog:"扫描日志",navFav:"收藏",
 heroTitle:"找对用的 Agent 技能和工具，一处看完",heroSub:"跨平台 Skills、MCP 工具、Rules 和 Instructions，每日扫描整理。只做目录和安全标示，不会自动安装或连接任何第三方工具。",
 searchLabel:"搜索技能",searchBtn:"搜索",searchPh:"例如：video、考试、保安…",offlineNote:"首次打开需要网络载入目录；之后可离线看已载入内容。",
 picksTitle:"按用途精选",picksSub:"按常用范畴分组；每项都是目录里真实存在的技能。",catalogTitle:"技能目录",
 descNote:"技能原名和简介保留原文（多为英文），界面和说明提供繁／简／英。",
 fSearch:"关键词",fCat:"分类",fSource:"来源",fLicense:"授权",fSafety:"安全标示",fSort:"排序",sortName:"名称",sortCat:"分类",sortNew:"最近新增",
-fInstalled:"只看已装",fFav:"只看收藏",more:"显示更多",catsTitle:"分类浏览",sourcesTitle:"扫描来源",
+fFav:"只看收藏",more:"显示更多",catsTitle:"分类浏览",sourcesTitle:"扫描来源",
 sourcesSub:"每日约 07:45（香港时间）扫描；只读 metadata 和 SKILL.md 开头简介，不下载或执行第三方脚本。",
-installedTitle:"我们已装",learnTitle:"教学",logTitle:"每日扫描日志",compareTitle:"与其他目录比较",faqTitle:"常见问题",
+learnTitle:"教学",logTitle:"每日扫描日志",compareTitle:"与其他目录比较",faqTitle:"常见问题",
 favTitle:"我的收藏",favSub:"收藏只存在你的装置，不会上传。",exportFav:"导出收藏清单",settingsTitle:"显示设置",
 bigText:"大字体",contrast:"高对比",reduceMotion:"减少动画",
 footer1:"智能体宝库 AgentVault HK（技能宝库 SkillVault 为站内专区）— 免费、无广告、开源（MIT）。非任何 AI 平台官方产品；各商标属其持有者。新名未正式查册。",
 footer2:"引入的技能各自保留原授权，安装前请看清来源页和授权。安全标示是 metadata 层面提示，不等于深度安全审核。",
 modeGeneral:"一般模式",modeAdvanced:"进阶模式",modeGeneralShort:"一般",modeAdvancedShort:"进阶",clearFilters:"清除筛选",filterBtn:"筛选",backTop:"回到顶部",clearSearch:"清除搜索",all:"全部",results:n=>`找到 ${fmtNum(n)} 个技能`,showing:(a,b)=>`显示中 ${fmtNum(a)} / ${fmtNum(b)}`,
 noResults:"找不到符合的技能，试试改关键词或清除筛选。",noFav:"未有收藏。在技能卡按「收藏」就会加到这里。",
-detail:"详情",favAdd:"☆ 收藏",favRemove:"★ 已收藏",installedTag:"已装",localTag:"本地",cautionTag:"需留意",newTag:"今日新增",
-statTotal:"技能总数",statUnique:"不重复名称",statSources:"扫描来源",statCats:"分类",statInstalled:"我们已装",statAdded:"今日新增",
+detail:"详情",favAdd:"☆ 收藏",favRemove:"★ 已收藏",cautionTag:"需留意",newTag:"今日新增",
+statTotal:"技能总数",statUnique:"不重复名称",statSources:"扫描来源",statCats:"分类",statMcp:"MCP 工具",statAdded:"今日新增",
 lastScan:t=>`最后扫描 ${t} HKT`,baseline:"· 今日基准日，新增/移除明天开始计",
 srcCount:n=>`${fmtNum(n)} 个技能`,srcOk:"扫描成功",srcFail:"扫描失败",srcLicense:"授权",srcReview:"标示级别",
-installedInfo:(n,pub)=>`本地已装 ${n} 个自订技能，其中 ${pub} 个已公开 GitHub（卡片有链接）；目录里同名的会标示「已装」。`,
 dSource:"来源",dAuthor:"作者",dLicense:"授权",dCategory:"分类",dSafety:"安全标示",dFirstSeen:"首次扫描到",
-copyPrompt:"复制安装指示（贴给 Muse）",copyNpx:"复制 npx 指令",openSource:"开来源页",openRepo:"打开 GitHub 仓库",publicTag:"已公开 GitHub",heroIndex:"我们公开 Skills 总索引",installedIndex:"看公开 Skills 总索引（GitHub）",copied:"已复制，去贴上吧",copyFail:"复制失败，请手动选取文字。",
+copyPrompt:"复制安装指示（贴给 Muse）",copyNpx:"复制 npx 指令",openSource:"开来源页",copied:"已复制，去贴上吧",copyFail:"复制失败，请手动选取文字。",
 safetyNote:"安装前提醒：先开来源页看完整 SKILL.md，检查有无可疑网络连线、读私人资料、要额外 API Key 或安装脚本；不肯定就不要装。",
 installPrompt:s=>`请先帮我检查这个技能是否安全（可疑网络连线／私人资料／额外 API Key／安装脚本），检查通过才安装，不要直接执行任何脚本：${s.name}（来源：${s.repo} ${s.url||""}）。简介原文：${s.description}`,
-safety:{"installed-local":"已装本地版","source-curated":"来源策展（未逐个深查）","source-claimed-scanned":"来源标示已扫描（未逐个深查）","caution-keywords":"需留意关键词","not-deep-checked":"未逐个深查"},
+safety:{"source-curated":"来源策展（未逐个深查）","source-claimed-scanned":"来源标示已扫描（未逐个深查）","caution-keywords":"需留意关键词","not-deep-checked":"未逐个深查"},
 logDate:"日期",logTotal:"总数",logAdded:"新增",logRemoved:"移除",logSources:"各来源",baselineTag:"基准日",
 exported:"收藏清单已导出",updateReady:"有新版本，按这里更新",loading:"载入目录中…",loadFail:"载入目录失败，请检查网络后重新整理。",
 pickWhy:"为何选：",navRoadmap:"路线图",mascotAlt:"小智库，智能体宝库吉祥物：青绿色小管家戴主播耳机，拿着钥匙和书",mascotCap:"小智库 · 宝库小管家",
@@ -108,31 +106,30 @@ safetyList:["Skill 安装前：查脚本、网络连线、私人资料读取和 
 "私人资料：不要喂入不信任的工具；输出要核实，尤其新闻、医疗、法律、财务。",
 "版权授权：引入内容各自保留原授权，商用前看清来源页。"],
 cats:{}},
-"en":{skip:"Skip to catalog",brand:"AgentVault",heroEyebrow:"AI agent directory · scanned daily",heroPicks:"Browse picks by use case",heroLearn:"How to install safely",picksEyebrow:"Editor’s picks",catalogEyebrow:"SkillVault zone",catsEyebrow:"Index",sourcesEyebrow:"Data sources",installedEyebrow:"Local comparison",learnEyebrow:"Getting started",logEyebrow:"Transparency",compareEyebrow:"Positioning",faqEyebrow:"Questions",favEyebrow:"Your list",settingsEyebrow:"Accessibility",navHome:"Home",navPicks:"Picks",navCatalog:"Catalog",navCats:"Categories",navSources:"Sources",navInstalled:"Installed",navLearn:"Guide",navLog:"Scan log",navFav:"Favorites",
+"en":{skip:"Skip to catalog",brand:"AgentVault",heroEyebrow:"AI agent directory · scanned daily",heroPicks:"Browse picks by use case",heroLearn:"How to install safely",picksEyebrow:"Editor’s picks",catalogEyebrow:"SkillVault zone",catsEyebrow:"Index",sourcesEyebrow:"Data sources",learnEyebrow:"Getting started",logEyebrow:"Transparency",compareEyebrow:"Positioning",faqEyebrow:"Questions",favEyebrow:"Your list",settingsEyebrow:"Accessibility",navHome:"Home",navPicks:"Picks",navCatalog:"Catalog",navCats:"Categories",navSources:"Sources",navLearn:"Guide",navLog:"Scan log",navFav:"Favorites",
 heroTitle:"Find the right agent skill or tool, all in one place",heroSub:"Cross-platform skills, MCP tools, rules and instructions, scanned daily. Catalog and safety labels only — nothing is auto-installed or connected.",
 searchLabel:"Search skills",searchBtn:"Search",searchPh:"e.g. video, exam, security…",offlineNote:"First open needs a network connection to load the catalog; afterwards loaded content works offline.",
 picksTitle:"Picks by use case",picksSub:"Grouped by common needs; every pick is a real skill in the catalog.",catalogTitle:"Skill catalog",
 descNote:"Skill names and descriptions stay in their original language (mostly English); the interface is in Traditional Chinese, Simplified Chinese and English.",
 fSearch:"Keyword",fCat:"Category",fSource:"Source",fLicense:"License",fSafety:"Safety label",fSort:"Sort",sortName:"Name",sortCat:"Category",sortNew:"Recently added",
-fInstalled:"Installed only",fFav:"Favorites only",more:"Show more",catsTitle:"Browse categories",sourcesTitle:"Scan sources",
+fFav:"Favorites only",more:"Show more",catsTitle:"Browse categories",sourcesTitle:"Scan sources",
 sourcesSub:"Scanned daily around 07:45 HKT; metadata and SKILL.md frontmatter only — no third-party scripts are downloaded or run.",
-installedTitle:"Installed here",learnTitle:"Guide",logTitle:"Daily scan log",compareTitle:"Compared with other catalogs",faqTitle:"FAQ",
+learnTitle:"Guide",logTitle:"Daily scan log",compareTitle:"Compared with other catalogs",faqTitle:"FAQ",
 favTitle:"My favorites",favSub:"Favorites stay on your device and are never uploaded.",exportFav:"Export favorites",settingsTitle:"Display settings",
 bigText:"Large text",contrast:"High contrast",reduceMotion:"Reduce motion",
 footer1:"AgentVault HK (SkillVault is the skills zone inside) — free, no ads, open source (MIT). Not an official product of any AI platform; trademarks belong to their owners. New name not yet trademark-searched.",
 footer2:"Imported skills keep their own licenses — check the source page before installing. Safety labels are metadata-level hints, not a deep security audit.",
 modeGeneral:"Simple mode",modeAdvanced:"Advanced mode",modeGeneralShort:"Simple",modeAdvancedShort:"Advanced",clearFilters:"Clear filters",filterBtn:"Filters",backTop:"Back to top",clearSearch:"Clear search",all:"All",results:n=>`${fmtNum(n)} skills found`,showing:(a,b)=>`Showing ${fmtNum(a)} / ${fmtNum(b)}`,
 noResults:"No matching skills. Try another keyword or clear filters.",noFav:"No favorites yet. Tap “Favorite” on a skill card to add one.",
-detail:"Details",favAdd:"☆ Favorite",favRemove:"★ Favorited",installedTag:"Installed",localTag:"Local",cautionTag:"Caution",newTag:"New today",
-statTotal:"Total skills",statUnique:"Unique names",statSources:"Sources scanned",statCats:"Categories",statInstalled:"Installed here",statAdded:"Added today",
+detail:"Details",favAdd:"☆ Favorite",favRemove:"★ Favorited",cautionTag:"Caution",newTag:"New today",
+statTotal:"Total skills",statUnique:"Unique names",statSources:"Sources scanned",statCats:"Categories",statMcp:"MCP tools",statAdded:"Added today",
 lastScan:t=>`Last scan ${t} HKT`,baseline:"· baseline day; changes counted from tomorrow",
 srcCount:n=>`${fmtNum(n)} skills`,srcOk:"Scan OK",srcFail:"Scan failed",srcLicense:"License",srcReview:"Label level",
-installedInfo:(n,pub)=>`${n} custom skills installed locally, ${pub} of them public on GitHub (linked on their cards); same-name catalog entries are marked “Installed”.`,
 dSource:"Source",dAuthor:"Author",dLicense:"License",dCategory:"Category",dSafety:"Safety label",dFirstSeen:"First seen",
-copyPrompt:"Copy install prompt (paste to Muse)",copyNpx:"Copy npx command",openSource:"Open source page",openRepo:"Open GitHub repo",publicTag:"Public on GitHub",heroIndex:"Our public skills index",installedIndex:"View the public skills index (GitHub)",copied:"Copied — ready to paste",copyFail:"Copy failed; please select the text manually.",
+copyPrompt:"Copy install prompt (paste to Muse)",copyNpx:"Copy npx command",openSource:"Open source page",copied:"Copied — ready to paste",copyFail:"Copy failed; please select the text manually.",
 safetyNote:"Before installing: open the source page, read the full SKILL.md, and check for suspicious network calls, private-data access, extra API keys or install scripts. If unsure, do not install.",
 installPrompt:s=>`Please first check whether this skill is safe (suspicious network calls / private data / extra API keys / install scripts); install only if it passes, and do not run any scripts directly: ${s.name} (source: ${s.repo} ${s.url||""}). Original description: ${s.description}`,
-safety:{"installed-local":"Installed local version","source-curated":"Source-curated (not deep-checked)","source-claimed-scanned":"Source claims scanned (not deep-checked)","caution-keywords":"Caution keywords","not-deep-checked":"Not deep-checked"},
+safety:{"source-curated":"Source-curated (not deep-checked)","source-claimed-scanned":"Source claims scanned (not deep-checked)","caution-keywords":"Caution keywords","not-deep-checked":"Not deep-checked"},
 logDate:"Date",logTotal:"Total",logAdded:"Added",logRemoved:"Removed",logSources:"Per source",baselineTag:"Baseline",
 exported:"Favorites exported",updateReady:"New version available — tap to update",loading:"Loading catalog…",loadFail:"Could not load the catalog. Check your connection and reload.",
 pickWhy:"Why: ",navRoadmap:"Roadmap",mascotAlt:"Xiao Zhiku, the AgentVault mascot: a teal keeper with a presenter headset holding a key and a book",mascotCap:"Xiao Zhiku · vault keeper",
@@ -197,7 +194,7 @@ const CONTENT={
 <h3>點寫自己嘅 Skill？</h3><p>開一個資料夾，放 <code>SKILL.md</code>：第一行 <code>---</code>，寫 <code>name</code> 同 <code>description</code>（講清幾時觸發），再 <code>---</code>，之後用 Markdown 寫步驟、規則同好例子。寫得越具體，助手跟得越準。先由一個成日重複嘅工作開始，試用幾次再改。</p>`,
 compare:`<p>本站借鑑公開目錄嘅模式（搜尋、分類、一撳複製），但唔抄任何網站嘅設計或文案。</p>
 <table><tr><th>目錄</th><th>強項</th><th>缺口</th><th>本站定位</th></tr>
-<tr><td>Awesome Muse Skills 官網</td><td>3,400+ 技能、全文預覽、一撳複製</td><td>英文介面、單一來源、冇已裝對照</td><td>繁簡英三語、多來源合併、已裝對照</td></tr>
+<tr><td>Awesome Muse Skills 官網</td><td>3,400+ 技能、全文預覽、一撳複製</td><td>英文介面、單一來源</td><td>繁簡英三語、多來源合併、平台篩選</td></tr>
 <tr><td>skills.sh</td><td>指令安裝去多個編程助手</td><td>偏開發者、唔係畀一般用戶瀏覽</td><td>一般模式大字大掣、新手長者都用到</td></tr>
 <tr><td>aitmpl 等模板目錄</td><td>數量多、分類細</td><td>安全標示弱、授權唔清晰</td><td>安全分級標示、逐項標來源同授權</td></tr></table>
 <p>本站缺口（如實講）：技能簡介未逐個翻譯、未逐個深查安全、未有評分同用家評論。呢啲排入之後優化，唔會扮已經做到。</p>`,
@@ -213,7 +210,7 @@ faq:`<h3>呢個站會唔會自動幫我安裝技能？</h3><p>唔會。只做目
 <h3>怎样写自己的 Skill？</h3><p>开一个文件夹，放 <code>SKILL.md</code>：第一行 <code>---</code>，写 <code>name</code> 和 <code>description</code>（讲清何时触发），再 <code>---</code>，之后用 Markdown 写步骤、规则和好例子。写得越具体，助手跟得越准。先由一个经常重复的工作开始，试用几次再改。</p>`,
 compare:`<p>本站借鉴公开目录的模式（搜索、分类、一按复制），但不抄任何网站的设计或文案。</p>
 <table><tr><th>目录</th><th>强项</th><th>缺口</th><th>本站定位</th></tr>
-<tr><td>Awesome Muse Skills 官网</td><td>3,400+ 技能、全文预览、一按复制</td><td>英文界面、单一来源、没有已装对照</td><td>繁简英三语、多来源合并、已装对照</td></tr>
+<tr><td>Awesome Muse Skills 官网</td><td>3,400+ 技能、全文预览、一按复制</td><td>英文界面、单一来源</td><td>繁简英三语、多来源合并、平台筛选</td></tr>
 <tr><td>skills.sh</td><td>指令安装到多个编程助手</td><td>偏开发者、不是给一般用户浏览</td><td>一般模式大字大按钮、新手长者都能用</td></tr>
 <tr><td>aitmpl 等模板目录</td><td>数量多、分类细</td><td>安全标示弱、授权不清晰</td><td>安全分级标示、逐项标来源和授权</td></tr></table>
 <p>本站缺口（如实讲）：技能简介未逐个翻译、未逐个深查安全、未有评分和用户评论。这些排入之后优化，不会扮已经做到。</p>`,
@@ -229,7 +226,7 @@ faq:`<h3>这个站会不会自动帮我安装技能？</h3><p>不会。只做目
 <h3>Writing your own skill</h3><p>Create a folder with <code>SKILL.md</code>: start with <code>---</code>, write <code>name</code> and <code>description</code> (say clearly when it should trigger), close with <code>---</code>, then write steps, rules and good examples in Markdown. The more specific, the better the assistant follows it. Start with one repeated task, try it a few times, then refine.</p>`,
 compare:`<p>This site borrows the catalog pattern (search, categories, one-tap copy) from public directories without copying any site's design or copy.</p>
 <table><tr><th>Catalog</th><th>Strengths</th><th>Gaps</th><th>Our positioning</th></tr>
-<tr><td>Awesome Muse Skills site</td><td>3,400+ skills, full preview, one-tap copy</td><td>English UI, single source, no installed comparison</td><td>Trilingual UI, multi-source, installed comparison</td></tr>
+<tr><td>Awesome Muse Skills site</td><td>3,400+ skills, full preview, one-tap copy</td><td>English UI, single source</td><td>Trilingual UI, multi-source, platform filters</td></tr>
 <tr><td>skills.sh</td><td>CLI install into many coding assistants</td><td>Developer-focused, not for general browsing</td><td>Simple mode with big text and buttons for beginners and elders</td></tr>
 <tr><td>Template catalogs (e.g. aitmpl)</td><td>Large counts, fine categories</td><td>Weak safety labels, unclear licenses</td><td>Graded safety labels, per-skill source and license</td></tr></table>
 <p>Our gaps, honestly: descriptions are not individually translated, skills are not individually deep-audited, and there are no ratings or reviews yet. These are queued for later — we will not pretend they are done.</p>`,
@@ -306,12 +303,12 @@ function buildFilters(){
   fillSelect($("#fSafety"),Object.keys(t().safety),v=>t().safety[v]);
   fillSelect($("#fFormat"),Object.keys((DATA.meta&&DATA.meta.formats)||{}),v=>`${t().formatLabels[v]||v} (${fmtNum(DATA.meta.formats[v])})`);
   fillSelect($("#fCompat"),Object.keys(t().compatLabels),v=>t().compatLabels[v]);
-  for(const [id,label] of [["fInstalled",t().fInstalled],["fFav",t().fFav]]){
+  for(const [id,label] of [["fFav",t().fFav]]){
     const el=$("#"+id),cur=el.value;
     el.innerHTML=`<option value="">${esc(t().all)}</option><option value="1">${esc(label)}</option>`;
     el.value=cur;}
 }
-function safetyClass(s){return s.safety==="caution-keywords"?"warn":s.safety==="installed-local"?"":"neutral"}
+function safetyClass(s){return s.safety==="caution-keywords"?"warn":"neutral"}
 function cardHTML(s){
   const fav=favs.has(keyOf(s));
   const isNew=DATA.meta&&!DATA.meta.baseline&&s.first_seen===DATA.meta.date;
@@ -319,12 +316,10 @@ function cardHTML(s){
   <div class="card-top"><span class="card-cat">${esc(catLabel(s.category))}</span>
   <span class="safety-dot ${safetyClass(s)}">${esc(t().safety[s.safety]||s.safety)}</span></div>
   <h3>${esc(s.name)}</h3><p>${esc(s.description||"—")}</p>
-  <div class="tags"><span class="tag kind-${esc(s.kind||"skill")}">${esc(t().kindLabels[s.kind||"skill"]||s.kind)}</span>${(s.platforms||[]).slice(0,3).map(x=>`<span class="tag plat">${esc(t().platformLabels[x]||x)}</span>`).join("")}${(s.platforms||[]).length>3?`<span class="tag plat">+${s.platforms.length-3}</span>`:""}<span class="tag">${esc(t().formatLabels[s.format]||s.format||"SKILL.md")}</span><span class="tag compat-${esc(s.compatibility||"unverified")}">${esc(t().compatLabels[s.compatibility||"unverified"])}</span><span class="tag">${esc(s.repo==="local"?t().localTag:s.repo)}</span>${s.license&&s.license.toLowerCase()!==String(s.repo).toLowerCase()?`<span class="tag">${esc(s.license)}</span>`:""}
-  ${s.installed?`<span class="tag gold">${esc(t().installedTag)}</span>`:""}
-  ${s.publicUrl?`<span class="tag gold">${esc(t().publicTag)}</span>`:""}
+  <div class="tags"><span class="tag kind-${esc(s.kind||"skill")}">${esc(t().kindLabels[s.kind||"skill"]||s.kind)}</span>${(s.platforms||[]).slice(0,3).map(x=>`<span class="tag plat">${esc(t().platformLabels[x]||x)}</span>`).join("")}${(s.platforms||[]).length>3?`<span class="tag plat">+${s.platforms.length-3}</span>`:""}<span class="tag">${esc(t().formatLabels[s.format]||s.format||"SKILL.md")}</span><span class="tag compat-${esc(s.compatibility||"unverified")}">${esc(t().compatLabels[s.compatibility||"unverified"])}</span><span class="tag">${esc(s.repo)}</span>${s.license&&s.license.toLowerCase()!==String(s.repo).toLowerCase()?`<span class="tag">${esc(s.license)}</span>`:""}
   ${isNew?`<span class="tag gold">${esc(t().newTag)}</span>`:""}</div>
   <div class="card-actions"><button class="primary" data-detail="${esc(keyOf(s))}">${esc(t().detail)}</button>
-  <button data-fav="${esc(keyOf(s))}" aria-pressed="${fav}">${esc(fav?t().favRemove:t().favAdd)}</button>${s.publicUrl?`<a href="${esc(s.publicUrl)}" target="_blank" rel="noopener"><button type="button">${esc(t().openRepo)}</button></a>`:""}</div></article>`;
+  <button data-fav="${esc(keyOf(s))}" aria-pressed="${fav}">${esc(fav?t().favRemove:t().favAdd)}</button></div></article>`;
 }
 function bindCards(root){
   root.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>openDetail(b.dataset.detail));
@@ -347,7 +342,6 @@ function applyFilters(){
       if(saf&&s.safety!==saf)return false;
       if(fmt&&(s.format||"skill-md")!==fmt)return false;
       if(comp&&(s.compatibility||"unverified")!==comp)return false;
-      if($("#fInstalled").value==="1"&&!s.installed)return false;
       if($("#fFav").value==="1"&&!favs.has(keyOf(s)))return false;
     }
     return true;});
@@ -373,7 +367,6 @@ function updateMiniSummary(){
   if(cat)parts.push(catLabel(cat));
   if(src){const s=DATA.meta&&DATA.meta.sources.find(x=>x.id===src);if(s)parts.push(s.label)}
   if(mode==="advanced"){
-    if($("#fInstalled").value==="1")parts.push(t().fInstalled);
     if($("#fFav").value==="1")parts.push(t().fFav);
   }
   $("#miniSummary").textContent=(parts.length?parts.join(" · ")+" · ":"")+fmtNum(filtered.length);
@@ -382,7 +375,7 @@ function renderStats(){
   const m=DATA.meta;
   const stats=[[fmtNum(m.total),t().statTotal],[fmtNum(m.unique_names),t().statUnique],
     [m.sources.filter(s=>s.status==="ok").length+"/"+m.sources.length,t().statSources],
-    [Object.keys(m.categories).length,t().statCats],[fmtNum(m.installed_count),t().statInstalled],
+    [Object.keys(m.categories).length,t().statCats],[fmtNum((m.formats&&m.formats["mcp-server"])||0),t().statMcp],
     [m.baseline?"—":fmtNum(m.added_today),t().statAdded]];
   $("#stats").innerHTML=stats.map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
   $("#scanInfo").textContent=t().lastScan(m.generated_at.replace("T"," ").slice(0,16))+(m.baseline?" "+t().baseline:"");
@@ -413,18 +406,12 @@ function renderSources(){
     <div class="source-meta"><b>${esc(t().srcCount(s.count))}</b> ·
     <span class="${s.status==="ok"?"status-ok":"status-fail"}">${esc(s.status==="ok"?t().srcOk:t().srcFail+(s.error?": "+s.error:""))}</span><br>
     ${esc(t().srcLicense)}: ${esc(s.license)} · ${esc(t().srcReview)}: ${esc(t().safety[s.review]||s.review)}</div>
-    ${s.repo!=="local"?`<a href="https://github.com/${esc(s.repo)}" target="_blank" rel="noopener"><button type="button" class="open-btn">${esc(t().openSource)}</button></a>`:"<span></span>"}
+    <a href="https://github.com/${esc(s.repo)}" target="_blank" rel="noopener"><button type="button" class="open-btn">${esc(t().openSource)}</button></a>
     </div>`).join("");
-}
-function renderInstalled(){
-  const local=DATA.skills.filter(s=>s.source==="local-installed");
-  $("#installedInfo").textContent=t().installedInfo(local.length,local.filter(x=>x.publicUrl).length);
-  $("#installedGrid").innerHTML=local.map(cardHTML).join("");
-  bindCards($("#installedGrid"));
 }
 function renderLog(){
   if(!HISTORY.length){$("#logBody").innerHTML="";return}
-  const rows=[...HISTORY].reverse().slice(0,14).map(h=>`<tr><td>${esc(h.date)}${h.baseline?" ("+esc(t().baselineTag)+")":""}</td>
+  const rows=[...HISTORY].reverse().slice(0,14).map(h=>`<tr><td>${esc(h.date)}${h.baseline?" ("+esc(t().baselineTag)+")":""}${h.note?`<br>${esc(h.note)}`:""}</td>
     <td>${fmtNum(h.total)}</td><td>${h.baseline?"—":fmtNum(h.added)}</td><td>${h.baseline?"—":fmtNum(h.removed)}</td>
     <td>${h.sources.map(s=>`${esc(s.id)}: ${s.status==="ok"?s.count:esc(t().srcFail)}`).join("<br>")}</td></tr>`).join("");
   $("#logBody").innerHTML=`<div class="table-wrap"><table><tr><th>${esc(t().logDate)}</th><th>${esc(t().logTotal)}</th>
@@ -438,16 +425,16 @@ function renderFavs(){
 function openDetail(k){
   const s=DATA.skills.find(x=>keyOf(x)===k);if(!s)return;
   const src=DATA.meta.sources.find(x=>x.id===s.source);
-  const npx=s.publicUrl?`npx skills add ${s.publicUrl.replace("https://github.com/","")} --skill ${s.name.replace(/_/g,"-")}`:s.repo&&s.repo!=="local"?`npx skills add ${s.repo} --skill ${s.name}`:"";
-  const calloutCls=s.safety==="caution-keywords"?"warn":s.safety==="installed-local"?"ok":"";
-  $("#dBody").innerHTML=`<div class="d-head"><span class="card-cat">${esc(catLabel(s.category))} · ${esc(s.repo==="local"?t().localTag:s.repo)}</span>
+  const npx=s.repo?`npx skills add ${s.repo} --skill ${s.name}`:"";
+  const calloutCls=s.safety==="caution-keywords"?"warn":"";
+  $("#dBody").innerHTML=`<div class="d-head"><span class="card-cat">${esc(catLabel(s.category))} · ${esc(s.repo)}</span>
   <h3 id="dName">${esc(s.name)}</h3><p>${esc(s.description||"—")}</p></div>
   <div class="d-body">
-  <div class="tags">${s.installed?`<span class="tag gold">${esc(t().installedTag)}</span>`:""}
+  <div class="tags">
   <span class="tag${s.safety==="caution-keywords"?" warn":""}">${esc(t().safety[s.safety]||s.safety)}</span>
   ${s.license&&s.license.toLowerCase()!==String(s.repo).toLowerCase()?`<span class="tag">${esc(s.license)}</span>`:""}</div>
   <table>
-  <tr><th>${esc(t().dSource)}</th><td>${esc(src?src.label:s.source)}${s.repo!=="local"?` (${esc(s.repo)})`:""}</td></tr>
+  <tr><th>${esc(t().dSource)}</th><td>${esc(src?src.label:s.source)} (${esc(s.repo)})</td></tr>
   <tr><th>${esc(t().dAuthor)}</th><td>${esc(s.author)}</td></tr>
   <tr><th>${esc(t().dLicense)}</th><td>${esc(s.license)}</td></tr>
   <tr><th>${esc(t().dCategory)}</th><td>${esc(catLabel(s.category))} (${esc(s.category)})</td></tr>
@@ -462,7 +449,7 @@ function openDetail(k){
   <div class="safety-callout ${calloutCls}">${esc(t().safetyNote)}</div>
   <div class="row"><button class="primary" id="dCopyPrompt">${esc(t().copyPrompt)}</button>
   ${npx?`<button id="dCopyNpx">${esc(t().copyNpx)}</button>`:""}
-  ${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.publicUrl?t().openRepo:t().openSource)}</a>`:""}
+  ${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(t().openSource)}</a>`:""}
   <button id="dFav">${esc(favs.has(k)?t().favRemove:t().favAdd)}</button>
   <button id="dRead">${esc(t().readAloud)}</button></div></div>`;
   $("#dCopyPrompt").onclick=()=>copyText(t().installPrompt(s));
@@ -483,26 +470,17 @@ function renderAll(refilter=true){
   applySettings();
   if(!DATA.meta)return;
   buildFilters();buildChips();renderRoadmap();renderStats();renderPicks();renderCats();renderSources();
-  renderInstalled();renderLog();renderFavs();
+  renderLog();renderFavs();
   if(refilter)applyFilters();else{const keep=shown;shown=0;renderResults();while(shown<keep&&shown<filtered.length)renderResults()}
 }
 async function load(){
   $("#resultInfo").textContent=t().loading;
   try{
-    const [d1,d2,h,pub]=await Promise.all([
+    const [d1,d2,h]=await Promise.all([
       fetch("data/skills-1.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),
       fetch("data/skills-2.json").then(r=>r.ok?r.json():{skills:[]}).catch(()=>({skills:[]})),
-      fetch("data/history.json").then(r=>r.ok?r.json():[]).catch(()=>[]),
-      fetch("data/public-repos.json").then(r=>r.ok?r.json():null).catch(()=>null)]);
-    // Public-repo links live in data/public-repos.json, maintained separately
-    // from the daily scan (scan.py never writes it), so reruns keep the links.
+      fetch("data/history.json").then(r=>r.ok?r.json():[]).catch(()=>[])]);
     const d={meta:d1.meta,skills:[...(d1.skills||[]),...(d2.skills||[])]};
-    const repos=(pub&&pub.repos)||{};
-    for(const sk of d.skills){
-      if(sk.source!=="local-installed")continue;
-      const url=repos[sk.name.replace(/_/g,"-")];
-      if(url){sk.publicUrl=url;sk.url=url;}
-    }
     DATA=d;HISTORY=h;renderAll();
   }catch(e){$("#resultInfo").textContent=t().loadFail}
 }
@@ -521,11 +499,11 @@ for(const id of ["heroQ","q","miniQ"]){
   $("#"+id).addEventListener("input",e=>{syncSearch(e.target);
     clearTimeout(debounce);debounce=setTimeout(applyFilters,180)});}
 $$(".clear-btn").forEach(b=>b.onclick=()=>{const el=$("#"+b.dataset.clear);el.value="";syncSearch(el);applyFilters();el.focus()});
-["fCat","fSource","fLicense","fSafety","fSort","fInstalled","fFav","fFormat","fCompat"].forEach(id=>$("#"+id).addEventListener("change",applyFilters));
+["fCat","fSource","fLicense","fSafety","fSort","fFav","fFormat","fCompat"].forEach(id=>$("#"+id).addEventListener("change",applyFilters));
 $("#clearFilters").onclick=()=>{
   for(const id of ["heroQ","q","miniQ"])$("#"+id).value="";
   syncSearch($("#q"));
-  for(const id of ["fCat","fSource","fLicense","fSafety","fInstalled","fFav","fFormat","fCompat"])$("#"+id).value="";
+  for(const id of ["fCat","fSource","fLicense","fSafety","fFav","fFormat","fCompat"])$("#"+id).value="";
   platformFilter="";kindFilter="";buildChips();
   $("#fSort").value="name";applyFilters();};
 $("#moreBtn").onclick=renderResults;
@@ -559,7 +537,7 @@ const sectionObs=new IntersectionObserver(entries=>{
     navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+en.target.id;
       a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
   }}},{rootMargin:"-30% 0px -60% 0px"});
-["picks","catalog","categories","sources","installed","learn","log","fav","roadmap"].forEach(id=>{
+["picks","catalog","categories","sources","learn","log","fav","roadmap"].forEach(id=>{
   const el=document.getElementById(id);if(el)sectionObs.observe(el)});
 $("#exportBtn").onclick=()=>{
   const list=DATA.skills.filter(s=>favs.has(keyOf(s))).map(s=>({name:s.name,source:s.source,repo:s.repo,license:s.license,url:s.url}));

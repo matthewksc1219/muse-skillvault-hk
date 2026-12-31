@@ -1,32 +1,32 @@
 {
- "generated_at": "2026-12-31T07:55:36+08:00",
+ "generated_at": "2026-12-31T17:30:45+08:00",
  "date": "2026-12-31",
  "baseline": false,
- "total": 7270,
- "unique_names": 6085,
+ "total": 7190,
+ "unique_names": 6016,
  "categories": {
-  "development": 1097,
-  "utilities": 939,
-  "ai-research": 720,
-  "web-development": 476,
+  "development": 1096,
+  "utilities": 907,
+  "ai-research": 718,
+  "web-development": 473,
   "general": 461,
-  "productivity": 344,
-  "security": 305,
+  "productivity": 343,
+  "security": 304,
   "design": 288,
   "data": 242,
   "ai-agents": 233,
-  "scientific": 210,
-  "video": 194,
-  "business-marketing": 189,
+  "scientific": 208,
+  "business-marketing": 186,
+  "video": 180,
   "business": 157,
   "media": 133,
   "writing": 128,
   "web-dev": 122,
-  "education": 121,
-  "creative-design": 113,
+  "education": 109,
+  "creative-design": 107,
   "testing": 106,
   "mobile": 93,
-  "media-news": 80,
+  "media-news": 77,
   "marketing": 76,
   "devops": 76,
   "dev-tools": 60,
@@ -73,42 +73,32 @@
   "visual-testing": 1
  },
  "platforms": {
-  "universal": 5899,
+  "universal": 5819,
   "claude": 2301,
   "copilot": 2279,
   "cursor": 1621,
   "gemini": 1370,
   "opencode": 1364,
   "windsurf": 1364,
-  "muse": 1031,
+  "muse": 951,
   "codex": 911,
   "microsoft": 214,
   "huggingface": 23,
   "vercel": 9
  },
  "formats": {
-  "skill-md": 6320,
+  "skill-md": 6240,
   "mcp-server": 496,
   "cursor-rules": 257,
   "copilot-instructions": 197
  },
  "kinds": {
-  "skill": 6320,
+  "skill": 6240,
   "mcp": 496,
   "rule": 257,
   "instruction": 197
  },
  "sources": [
-  {
-   "id": "local-installed",
-   "label": "我哋已裝（本地自訂）",
-   "repo": "local",
-   "count": 80,
-   "status": "ok",
-   "license": "Local",
-   "review": "installed-local",
-   "error": ""
-  },
   {
    "id": "awesome-muse-originals",
    "label": "Awesome Muse Skills（原創）",
@@ -273,7 +263,6 @@
    "seconds": 4.6
   }
  ],
- "added_today": 12,
- "removed_today": 8,
- "installed_count": 80
+ "added_today": 9,
+ "removed_today": 8
 }

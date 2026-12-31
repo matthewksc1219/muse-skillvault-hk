@@ -748,5 +748,105 @@
     "error": ""
    }
   ]
+ },
+ {
+  "date": "2026-12-31",
+  "total": 7190,
+  "baseline": false,
+  "added": 0,
+  "removed": 80,
+  "note": "站長決定：本站只收 GitHub 來源，移除站長自己 80 個本地 Skills（非掃描移除，倉庫本身保留）",
+  "sources": [
+   {
+    "id": "awesome-muse-originals",
+    "count": 951,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "awesome-muse-imports",
+    "count": 2420,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "anthropics-skills",
+    "count": 20,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "vercel-agent-skills",
+    "count": 9,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "openai-skills",
+    "count": 43,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "microsoft-skills",
+    "count": 214,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "gemini-skills",
+    "count": 6,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "huggingface-skills",
+    "count": 23,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 23 entries"
+   },
+   {
+    "id": "claude-code-templates",
+    "count": 917,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "harshsinghmp-skills",
+    "count": 265,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "voltagent-awesome",
+    "count": 868,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "github-awesome-copilot",
+    "count": 701,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "awesome-cursorrules",
+    "count": 257,
+    "status": "failed",
+    "error": "HTTP 403 rate-limited, stopped this source; kept previous 257 entries"
+   },
+   {
+    "id": "mcp-registry",
+    "count": 489,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "mcp-reference",
+    "count": 7,
+    "status": "ok",
+    "error": ""
+   }
+  ]
  }
 ]

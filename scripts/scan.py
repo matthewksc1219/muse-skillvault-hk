@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """AgentVault HK daily scanner (技能寶庫 SkillVault zone).
 
-Reads ONLY metadata: upstream JSON indexes, GitHub repo trees, and the
-YAML frontmatter (name/description) at the top of SKILL.md files.
+Reads ONLY metadata from the GitHub sources registered in sources.json:
+upstream JSON indexes, GitHub repo trees, and the YAML frontmatter
+(name/description) at the top of SKILL.md files. The site owner's own
+skills are never catalogued here (Kenny, 2026-12-31).
 Never downloads or executes third-party scripts. Never installs anything.
 On HTTP 429 / rate-limit for a source: stop that source, record it, move on.
-Output: data/skills.json, data/meta.json, data/history.json
+Output: data/skills-1.json, data/skills-2.json, data/meta.json, data/history.json
 """
 import json, re, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
@@ -15,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 HKT = timezone(timedelta(hours=8))
-UA = {"User-Agent": "AgentVaultHK-scanner/1.4 (metadata only)"}
+UA = {"User-Agent": "AgentVaultHK-scanner/1.4.1 (metadata only)"}
 CAUTION = ["api key", "apikey", "password", "credential", "secret token",
            "private key", "shell command", "execute code", "run scripts",
            "install script", "download and run", "bypass", "scraping",
@@ -50,12 +52,10 @@ def infer_category(name, desc, path=""):
             return cat
     return "utilities"
 
-def safety_flags(name, desc, review, installed):
+def safety_flags(name, desc, review):
     text = f"{name} {desc}".lower()
     hits = [k for k in CAUTION if k in text]
-    if installed:
-        level = "installed-local"
-    elif hits:
+    if hits:
         level = "caution-keywords"
     elif review in ("source-curated", "source-claimed-scanned"):
         level = review
@@ -70,7 +70,6 @@ def norm_name(n):
 # Judged from source, path and frontmatter only. Unknown stays "unverified";
 # sharing the SKILL.md format never proves every platform can run a skill.
 SOURCE_CLASS = {
-    "local-installed": (["muse", "universal"], "skill-md", "native", "skill"),
     "awesome-muse-originals": (["muse", "universal"], "skill-md", "universal", "skill"),
     "awesome-muse-imports": (["universal"], "skill-md", "unverified", "skill"),
     "anthropics-skills": (["claude", "universal"], "skill-md", "native", "skill"),
@@ -280,26 +279,6 @@ def scan_mcp_reference(src):
                     "path": f"src/{name}"})
     return out
 
-def scan_local():
-    base = Path.home() / "workspace" / "custom-skills"
-    out = []
-    if not base.exists():
-        return out
-    for d in sorted(base.iterdir()):
-        f = d / "SKILL.md"
-        if not f.is_file():
-            continue
-        fm = parse_frontmatter(f.read_text(encoding="utf-8", errors="replace")[:8192])
-        out.append({
-            "name": fm.get("name") or d.name,
-            "description": (fm.get("description") or "")[:600],
-            "category": infer_category(d.name, fm.get("description", "")),
-            "source": "local-installed", "repo": "local",
-            "author": "Kenny / Muse 本地版", "license": "Local",
-            "url": "", "path": f"custom-skills/{d.name}",
-        })
-    return out
-
 def main():
     today = datetime.now(HKT).strftime("%Y-%m-%d")
     registry = json.loads((ROOT / "scripts" / "sources.json").read_text())
@@ -317,19 +296,14 @@ def main():
             prev_items = json.loads((DATA / "skills.json").read_text()).get("skills", [])
         except Exception:
             prev_items = []
+    # Only the registered GitHub sources count. Any legacy entries from
+    # sources no longer registered are ignored for diff purposes, so a
+    # deliberate catalog-scope change never fakes removals.
+    registered = {src["id"] for src in registry["sources"]}
     for s in prev_items:
-        prev[(s["source"], norm_name(s["name"]))] = s
-    local = scan_local()
-    local_names = {norm_name(s["name"]) for s in local}
+        if s["source"] in registered:
+            prev[(s["source"], norm_name(s["name"]))] = s
     all_skills, source_status = [], []
-    for s in local:
-        classify(s, "local-installed")
-        s["installed"] = True
-        s["safety"], s["caution"] = safety_flags(s["name"], s["description"], "local", True)
-        all_skills.append(s)
-    source_status.append({"id": "local-installed", "label": "我哋已裝（本地自訂）",
-                          "repo": "local", "count": len(local), "status": "ok",
-                          "license": "Local", "review": "installed-local", "error": ""})
     for src in registry["sources"]:
         started = time.time()
         try:
@@ -351,9 +325,9 @@ def main():
                     continue
                 seen.add(k)
                 classify(it, src["id"])
-                it["installed"] = k in local_names and it.get("kind") == "skill"
+                it.pop("installed", None)
                 it["safety"], it["caution"] = safety_flags(
-                    it["name"], it["description"], src["review"], it["installed"])
+                    it["name"], it["description"], src["review"])
                 kept.append(it)
             all_skills.extend(kept)
             source_status.append({"id": src["id"], "label": src["label"], "repo": src["repo"],
@@ -373,10 +347,9 @@ def main():
             for s in carried:
                 s.pop("first_seen", None)
                 classify(s, src["id"])  # backfill v1.4 fields on old data
-                s["installed"] = (norm_name(s["name"]) in local_names
-                                  and s.get("kind") == "skill")
+                s.pop("installed", None)
                 s["safety"], s["caution"] = safety_flags(
-                    s["name"], s["description"], src["review"], s["installed"])
+                    s["name"], s["description"], src["review"])
             all_skills.extend(carried)
             if carried:
                 msg += f"; kept previous {len(carried)} entries"
@@ -416,7 +389,6 @@ def main():
         "sources": source_status,
         "added_today": 0 if baseline else added,
         "removed_today": 0 if baseline else removed,
-        "installed_count": len(local),
     }
     DATA.mkdir(exist_ok=True)
     # Split into two halves: a single file outgrew the GitHub snapshot
@@ -440,7 +412,7 @@ def main():
     history = [h for h in history if h["date"] != today] + [entry]
     hist_file.write_text(json.dumps(history[-90:], ensure_ascii=False, indent=1))
     print(json.dumps({k: meta[k] for k in
-          ("total", "unique_names", "added_today", "removed_today", "installed_count")}))
+          ("total", "unique_names", "added_today", "removed_today")}))
     return 0
 
 if __name__ == "__main__":
