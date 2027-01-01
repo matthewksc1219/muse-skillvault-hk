@@ -848,5 +848,104 @@
     "error": ""
    }
   ]
+ },
+ {
+  "date": "2027-01-01",
+  "total": 7231,
+  "baseline": false,
+  "added": 72,
+  "removed": 31,
+  "sources": [
+   {
+    "id": "awesome-muse-originals",
+    "count": 953,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "awesome-muse-imports",
+    "count": 2420,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "anthropics-skills",
+    "count": 20,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "vercel-agent-skills",
+    "count": 9,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "openai-skills",
+    "count": 43,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "microsoft-skills",
+    "count": 214,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "gemini-skills",
+    "count": 6,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "huggingface-skills",
+    "count": 23,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "claude-code-templates",
+    "count": 917,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "harshsinghmp-skills",
+    "count": 265,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "voltagent-awesome",
+    "count": 899,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "github-awesome-copilot",
+    "count": 701,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "awesome-cursorrules",
+    "count": 257,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "mcp-registry",
+    "count": 497,
+    "status": "ok",
+    "error": ""
+   },
+   {
+    "id": "mcp-reference",
+    "count": 7,
+    "status": "ok",
+    "error": ""
+   }
+  ]
  }
 ]
